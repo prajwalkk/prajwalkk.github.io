@@ -81,6 +81,10 @@ capitalizeListTitles = false  # keep tags as written: wsl, not Wsl
   name = "linkedin"
   label = "LinkedIn"
   url = "https://www.linkedin.com/in/prajwalkkammardi/"
+[[params.socialIcons]]
+  name = "email"
+  label = "Email"
+  url = "mailto:prajwalkkammardi@gmail.com"
 
 [[menus.main]]
   name = "System design"
