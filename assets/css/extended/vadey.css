@@ -703,7 +703,10 @@ h1,h2,h3,.post-title {
 
 /* Phones can't hover, so on touch screens each section name flips to its kitchen name and back once, one at a time, as the page loads */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-    .menu .vl-nick { z-index: 1; padding: 0 6px; border-radius: 4px; background: var(--board); }
+    /* Both names share one grid cell, so each item is as wide as its longer name and nothing overlaps */
+    .menu .vl-swap { display: inline-grid; justify-items: center; }
+    .menu .vl-swap > span { grid-area: 1 / 1; }
+    .menu .vl-nick { position: static; translate: none; white-space: nowrap; }
     .menu .vl-plain { animation: vl-plain-out 1.6s ease-in-out .8s both; }
     .menu .vl-nick { animation: vl-nick-in 1.6s ease-in-out .8s both; }
     .menu li:nth-child(2) :is(.vl-plain, .vl-nick) { animation-delay: 2.2s; }
