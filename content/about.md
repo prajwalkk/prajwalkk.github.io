@@ -31,4 +31,4 @@ Opinions here are mine, not my employer's.
 
 ## Say hi
 
-Find me on [LinkedIn](https://www.linkedin.com/in/prajwalkkammardi/) or see my code on [GitHub](https://github.com/prajwalkk).
+Find me on [Twitter](https://x.com/prajwalkk95) and [LinkedIn](https://www.linkedin.com/in/prajwalkkammardi/), or see my code on [GitHub](https://github.com/prajwalkk).

@@ -102,10 +102,10 @@ code, pre, kbd, samp { font-family: var(--mono); }
 h1, h2, h3 { text-wrap: balance; }
 .post-content p, .post-content li { text-wrap: pretty; }
 
-/* Logo: symbol and name share a baseline. Flat ends and stroke weight match the font */
+/* Logo: the ವಡೆ gamepad loop and the name share a baseline */
 .logo a { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; align-items: baseline; column-gap: 0.34em; }
-.logo a .vl-mark { height: 1.12em; width: 1.202em; border-radius: 0; }
-.vl-ring { fill: var(--vada); fill-rule: nonzero; }
+.logo a .vl-mark { height: 1.25em; width: 1.645em; border-radius: 0; overflow: visible; }
+.vl-loop { stroke: var(--paint); }
 .menu .active { text-decoration-color: var(--paint); }
 .menu a:hover { color: var(--accent); }
 
@@ -292,7 +292,7 @@ h1,h2,h3,.post-title {
 .vl-board {
     background: var(--board);
     color: var(--chalk);
-    padding: 56px 0 40px;
+    padding: 48px 0 52px;
 }
 .vl-wide,.vl-counter {
     max-width: 1188px;
@@ -301,12 +301,12 @@ h1,h2,h3,.post-title {
 }
 .vl-hero {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 380px;
+    grid-template-columns: minmax(0,1fr) 440px;
     gap: 48px;
     align-items: center;
 }
 .vl-hero h1 {
-    font-size: clamp(2.75rem,7vw,5.6rem);
+    font-size: clamp(2.6rem,5.4vw,4.25rem);
     line-height: .98;
     font-weight: 800;
     font-stretch: 104%;
@@ -323,55 +323,6 @@ h1,h2,h3,.post-title {
     width: 100%;
     height: auto;
     display: block;
-}
-.vl-dishes {
-    list-style: none;
-    margin: 48px 0 0;
-    padding: 0;
-}
-.vl-dishes a {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: baseline;
-    column-gap: 16px;
-    padding: 18px 0 16px;
-    border-top: 2px solid var(--board-line);
-}
-.vl-dishes b {
-    font: 800 34px/1.1 var(--sign);
-    font-stretch: 100%;
-    color: var(--paint);
-}
-.vl-dishes i {
-    border-bottom: 3px dotted #4E8270;
-    transform: translateY(-6px);
-    min-width: 24px;
-}
-.vl-dishes em {
-    font: 600 24px/1.1 var(--sign);
-    font-style: normal;
-    color: var(--chalk);
-}
-.vl-dishes span {
-    grid-column: 1/-1;
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    margin-top: 6px;
-    font-size: 17px;
-    line-height: 1.5;
-    color: #D6DBC6;
-}
-.vl-dishes small {
-    font-size: 16px;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
-.vl-dishes a:hover b {
-    color: #fff;
-}
-.vl-dishes a:hover i {
-    border-color: var(--paint);
 }
 .vl-counter {
     padding-top: 56px;
@@ -535,9 +486,51 @@ h1,h2,h3,.post-title {
 .footer {
     color: var(--secondary);
 }
+/* footer: where to find me */
+.vl-foot {
+    max-width: 1188px;
+    padding: 40px 24px 48px;
+    border-top: 2px solid var(--border);
+    font-size: 15px;
+    line-height: 1.6;
+}
+.vl-foot ul {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 28px;
+}
+.vl-foot ul a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+}
+.vl-foot svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+.vl-foot ul a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+.vl-foot p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+}
 @media(max-width:900px) {
     .vl-hero {
-        grid-template-columns: minmax(0,1fr) 240px;
+        grid-template-columns: minmax(0,1fr) 300px;
         gap: 24px;
     }
 }
@@ -553,30 +546,11 @@ h1,h2,h3,.post-title {
         display: block;
     }
     .vl-plate {
-        width: 210px;
+        width: 250px;
         margin: 24px auto 0;
     }
     .vl-hero p {
         font-size: 18px;
-    }
-    .vl-dishes {
-        margin-top: 32px;
-    }
-    .vl-dishes b {
-        font-size: 27px;
-    }
-    .vl-dishes em {
-        font-size: 19px;
-    }
-    .vl-dishes a {
-        column-gap: 10px;
-    }
-    .vl-dishes span {
-        display: block;
-    }
-    .vl-dishes small {
-        display: block;
-        margin-top: 2px;
     }
     .vl-serving {
         display: block;
@@ -593,8 +567,18 @@ h1,h2,h3,.post-title {
     .vl-serving li {
         display: inline;
     }
-    .vl-serving li+dd::before {
+    .vl-serving li+li::before {
         content: " · ";
+    }
+    .vl-foot {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+    .vl-foot ul {
+        gap: 0 14px;
+    }
+    .vl-foot ul a {
+        font-size: 15px;
     }
     .vl-slip {
         padding: 22px 16px 26px;
@@ -716,3 +700,15 @@ h1,h2,h3,.post-title {
 .vl-comments { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--primary); }
 .vl-comments h2 { font: 800 30px/1.1 var(--sign); }
 .vl-comments p { margin: 8px 0 16px; color: var(--secondary); }
+
+/* Phones can't hover, so on touch screens each section name flips to its kitchen name and back once, one at a time, as the page loads */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .menu .vl-nick { z-index: 1; padding: 0 6px; border-radius: 4px; background: var(--board); }
+    .menu .vl-plain { animation: vl-plain-out 1.6s ease-in-out .8s both; }
+    .menu .vl-nick { animation: vl-nick-in 1.6s ease-in-out .8s both; }
+    .menu li:nth-child(2) :is(.vl-plain, .vl-nick) { animation-delay: 2.2s; }
+    .menu li:nth-child(3) :is(.vl-plain, .vl-nick) { animation-delay: 3.6s; }
+    .menu li:nth-child(4) :is(.vl-plain, .vl-nick) { animation-delay: 5s; }
+}
+@keyframes vl-plain-out { 0%, 100% { opacity: 1; } 15%, 85% { opacity: 0; } }
+@keyframes vl-nick-in { 0%, 100% { opacity: 0; } 15%, 85% { opacity: 1; } }
