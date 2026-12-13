@@ -55,6 +55,10 @@ capitalizeListTitles = false  # keep tags as written: wsl, not Wsl
   Title = "Crisp outside, nerdy inside."
   Content = "Fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping. *Vadey* (ವಡೆ) is Kannada for vada, so each section has a kitchen name too."
 
+# Search engine ownership checks (Google Search Console; Bing can import from it)
+[params.analytics.google]
+  SiteVerificationTag = "4bM3KGd7dbcbYmEpS5eC_MB3lZZldzUoJ91u6nAW6Lg"
+
 [params.footer]
   text = "ವಡೆ"
 
