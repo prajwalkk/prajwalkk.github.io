@@ -1,0 +1,28 @@
+{{- /* Comments, stored as GitHub Discussions in the blog's repository (giscus.app) */ -}}
+{{- with site.Params.giscus }}
+<section class="vl-comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <p>Sign in with GitHub to comment. Comments are public.</p>
+  <script>
+    (() => {
+      const dark = document.documentElement.dataset.theme === 'dark' ||
+        (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      const s = document.createElement('script');
+      Object.entries({
+        src: 'https://giscus.app/client.js', 'data-repo': '{{ .repo }}', 'data-repo-id': '{{ .repoId }}',
+        'data-category': '{{ .category }}', 'data-category-id': '{{ .categoryId }}', 'data-mapping': 'pathname',
+        'data-strict': '1', 'data-reactions-enabled': '1', 'data-emit-metadata': '0', 'data-input-position': 'top',
+        'data-theme': dark ? 'noborder_dark' : 'noborder_light', 'data-lang': 'en', 'data-loading': 'lazy',
+        crossorigin: 'anonymous', async: '',
+      }).forEach(([k, v]) => s.setAttribute(k, v));
+      document.currentScript.after(s);
+      // Follow the site's light/dark switch
+      new MutationObserver(() => {
+        const frame = document.querySelector('iframe.giscus-frame');
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'noborder_dark' : 'noborder_light';
+        frame?.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
+  </script>
+</section>
+{{- end }}

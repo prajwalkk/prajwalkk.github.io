@@ -1,0 +1,91 @@
+baseURL = "https://prajwalkk.github.io/"
+locale = "en-IN"
+enableRobotsTXT = true
+title = "Vadey Loop"
+theme = "PaperMod"
+capitalizeListTitles = false  # keep tags as written: wsl, not Wsl
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  page = ["HTML", "markdown"]  # every post also has a plain Markdown copy
+
+[taxonomies]
+  tag = "tags"
+
+# Lets a picture on its own line become a figure with a caption
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.highlight]
+  noClasses = false
+
+[params]
+  # Picture shown when the home page or a section is shared
+  images = ["share.png"]
+  # Comments under posts (giscus.app). Needs the giscus app installed on the repository.
+  comments = true
+  # Visitor counts (goatcounter.com). Put your GoatCounter code here, e.g. "vadeyloop". Empty turns it off.
+  goatcounter = ""
+  description = "Crisp outside, nerdy inside. Systems, side quests and games."
+  author = "Prajwal"
+  # Sections whose posts appear on the home page
+  mainSections = ["system-design", "tech-escapades", "gaming", "life"]
+  ShowReadingTime = true
+  ShowToc = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  ShowRssButtonInSectionTermList = true
+
+[params.label]
+  text = "Vadey Loop"
+  # The symbol, inline so it follows the light/dark switch. The name beside it is `text`. Source: static/logo.svg
+  iconSVG = '''<svg class="vl-mark" viewBox="16 34 220 205" aria-hidden="true" focusable="false"><path fill="currentColor" d="M33 59L177 59L177 93L33 93ZM236 34A59 59 0 0 1 177 93L177 59A25 25 0 0 0 202 34L236 34ZM117 59A117 117 0 0 1 234 176L200 176A83 83 0 0 0 117 93L117 59ZM234 176A63 63 0 0 1 108 176L142 176A29 29 0 0 0 200 176L234 176Z"/><path class="vl-ring" d="M16 176A63 63 0 1 1 142 176A63 63 0 1 1 16 176ZM50 176A29 29 0 1 0 108 176A29 29 0 1 0 50 176Z"/></svg>'''
+
+[params.assets]
+  theme_color = "#0E3B2C"
+  favicon = "/favicon.svg"
+  favicon16x16 = "/favicon-16x16.png"
+  favicon32x32 = "/favicon-32x32.png"
+  apple_touch_icon = "/apple-touch-icon.png"
+
+# Text above the section guide on the home page (layouts/_partials/home_info.html)
+[params.homeInfoParams]
+  Title = "Crisp outside, nerdy inside."
+  Content = "Fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping. *Vadey* (ವಡೆ) is Kannada for vada, so each section has a kitchen name too."
+
+[params.footer]
+  text = "ವಡೆ"
+
+# Plain names in the menu. The kitchen names live in each section's _index.md
+[[menus.main]]
+  name = "System design"
+  pageRef = "/system-design"
+  weight = 10
+
+[[menus.main]]
+  name = "Tech escapades"
+  pageRef = "/tech-escapades"
+  weight = 20
+
+[[menus.main]]
+  name = "Gaming"
+  pageRef = "/gaming"
+  weight = 30
+
+[[menus.main]]
+  name = "Life"
+  pageRef = "/life"
+  weight = 40
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 50
+
+[params.giscus]
+  repo = "prajwalkk/prajwalkk.github.io"
+  repoId = "MDEwOlJlcG9zaXRvcnkzMjg3NzAxODM="
+  category = "Announcements"
+  categoryId = "DIC_kwDOE5iih84DNVad"

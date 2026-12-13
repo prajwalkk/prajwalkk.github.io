@@ -1,0 +1,11 @@
+public/
+resources/
+.hugo_build.lock
+incoming/
+notes/
+PRODUCT.md
+# Private: rules for AI helpers (mention visa and work rules)
+CLAUDE.md
+AGENTS.md
+.claude/
+.opencode/

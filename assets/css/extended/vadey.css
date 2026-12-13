@@ -1,0 +1,718 @@
+/* Vadey Loop: colours and layout on top of PaperMod */
+
+/* Atkinson Hyperlegible: drawn so similar letters (0 O, 1 l I) are easy to tell apart */
+@font-face {
+    font-family: "Atkinson Next";
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../../fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Atkinson Next";
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../../fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113;
+}
+@font-face {
+    font-family: "Atkinson Mono";
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../../fonts/atkinson-hyperlegible-mono-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Atkinson Mono";
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../../fonts/atkinson-hyperlegible-mono-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113;
+}
+/* Signboard lettering. Also draws Kannada */
+@font-face {
+    font-family: "Anek";
+    font-weight: 600 800;
+    font-stretch: 100% 108%;
+    font-display: swap;
+    src: url("../../fonts/anek-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+    font-family: "Anek";
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../../fonts/anek-kannada.woff2") format("woff2");
+    unicode-range: U+0C80-0CF3, U+200C-200D;
+}
+/* A darshini: painted menu board, warm wall, printed bill */
+:root {
+    --main-width: 800px;
+    --nav-width: 1140px;
+    --sans: "Atkinson Next", "Anek", "Segoe UI", system-ui, sans-serif;
+    --mono: "Atkinson Mono", ui-monospace, Consolas, monospace;
+    --sign: "Anek", "Atkinson Next", sans-serif;
+    --theme: #FCF0C4;
+    --entry: #FFFBEA;
+    --primary: #20190F;
+    --content: #2B2317;
+    --secondary: #65583A;
+    --tertiary: #CDBB82;
+    --border: #DFCD95;
+    --code-bg: #F3E2A8;
+    --code-block-bg: #10261E;
+    --vada: #CB6F12;
+    --raw: #EBD795;
+    --accent: #99290F;
+    --accent-soft: #FFFBEA;
+    --accent-line: #DFCD95;
+    --board: #0E3B2C;
+    --board-line: #1D5341;
+    --paint: #FFCB3D;
+    --chalk: #F6EFD8;
+    --slip: #FFFEF8;
+}
+:root[data-theme="dark"] {
+    --theme: #111A16;
+    --entry: #18241F;
+    --primary: #F3EDD9;
+    --content: #DDD8C6;
+    --secondary: #A9AE9B;
+    --tertiary: #465549;
+    --border: #2B3A33;
+    --code-bg: #22312A;
+    --code-block-bg: #0A120E;
+    --vada: #E3922F;
+    --raw: #4B4A35;
+    --accent: #FFC55A;
+    --accent-soft: #18241F;
+    --accent-line: #2B3A33;
+    --board: #0A2A1F;
+    --board-line: #1A4435;
+    --slip: #EFE8D2;
+}
+.list { background: var(--theme); }
+
+body, button, input { font-family: var(--sans); }
+code, pre, kbd, samp { font-family: var(--mono); }
+
+/* Browser surfaces */
+::selection { background: var(--vada); color: #1B120B; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; }
+.post-content p, .post-content li { text-wrap: pretty; }
+
+/* Logo: symbol and name share a baseline. Flat ends and stroke weight match the font */
+.logo a { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; align-items: baseline; column-gap: 0.34em; }
+.logo a .vl-mark { height: 1.12em; width: 1.202em; border-radius: 0; }
+.vl-ring { fill: var(--vada); fill-rule: nonzero; }
+.menu .active { text-decoration-color: var(--paint); }
+.menu a:hover { color: var(--accent); }
+
+/* Posts */
+.post-content { font-size: 18px; line-height: 1.65; }
+.post-content code { font-size: 0.89em; }
+.md-content pre code { font-size: 15px; }
+.post-content :is(h2, h3, h4) { scroll-margin-top: 24px; }
+
+/* Outline: a commit graph of the post. The section being read is a vada ring. */
+.vl-outline { display: none; }
+@media (min-width: 1100px) {
+    .main:has(.vl-outline) { max-width: calc(var(--nav-width) + var(--gap) * 2); }
+    .post-single:has(.vl-outline) {
+        display: grid;
+        grid-template-columns: 250px minmax(0, var(--main-width));
+        column-gap: 90px;
+    }
+    .post-single:has(.vl-outline) > * { grid-column: 2; min-width: 0; }
+    .post-single > details.toc { display: none; }
+    .post-single > .vl-outline {
+        display: block;
+        grid-column: 1;
+        grid-row: 1 / span 6;
+        align-self: start;
+        position: sticky;
+        top: 24px;
+        max-height: calc(100vh - 48px);
+        margin-top: 24px;
+        padding: 4px 0 4px 4px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--tertiary) transparent;
+    }
+}
+.vl-outline p { margin-bottom: 8px; font-size: 15px; font-weight: 700; }
+.vl-outline ul { list-style: none; margin: 0; padding: 0; }
+.vl-outline > ul { position: relative; }
+.vl-outline > ul::before {
+    content: "";
+    position: absolute;
+    inset: 14px auto 14px 6px;
+    width: 1px;
+    background: var(--tertiary);
+}
+.vl-outline li { position: relative; }
+.vl-outline a {
+    display: block;
+    padding: 5px 0 5px 26px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--secondary);
+}
+.vl-outline a::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    box-sizing: border-box;
+    border: 2px solid var(--tertiary);
+    border-radius: 50%;
+    background: var(--theme);
+}
+.vl-outline li li a { padding-left: 38px; font-size: 14px; }
+.vl-outline li li a::before { top: 11px; left: 3px; width: 7px; height: 7px; border: 0; background: var(--tertiary); }
+.vl-outline.is-live li > ul { display: none; }
+.vl-outline.is-live li.is-open > ul { display: block; }
+.vl-outline a:hover { color: var(--accent); }
+.vl-outline .is-read > a::before { background: var(--tertiary); }
+.vl-outline .is-open > a { color: var(--primary); }
+.vl-outline .is-open > a::before { border: 4px solid var(--vada); background: var(--theme); }
+.vl-outline li li.is-open > a::before { border: 0; background: var(--vada); }
+.vl-outline a[aria-current] { color: var(--primary); font-weight: 700; }
+.post-title { line-height: 1.2; letter-spacing: -0.015em; }
+.page-header .post-description { max-width: 62ch; line-height: 1.6; color: var(--content); }
+.md-content h2 { margin: 48px 0 16px; font-size: 28px; }
+.md-content h3 { margin: 32px 0 12px; font-size: 21px; }
+.md-content a:not(.anchor) { color: var(--accent); text-decoration-thickness: 1px; }
+.md-content a:not(.anchor):hover { text-decoration-thickness: 2px; }
+.md-content table { display: block; overflow-x: auto; }
+
+/* Code: say which shell or language a block is for */
+.md-content pre code { padding: 12px 10px; line-height: 1.6; word-break: normal; }
+.md-content pre code[data-lang]:not([data-lang="text"])::before {
+    content: attr(data-lang);
+    display: block;
+    padding: 0 10px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #A9ADBF;
+    user-select: none;
+}
+/* Always visible, so keyboard and touch readers can use it too */
+.copy-code { display: block; min-height: 28px; padding: 0 9px; font-size: 13px; color: #fff; background: #4A4B52; }
+.copy-code:hover { background: #5E5F68; }
+.post-tags a { color: var(--content); }
+details.toc .inner { margin: 0 1.2rem; }
+details.toc ul { list-style: none; padding: 0; }
+details.toc ul ul { margin-inline-start: 18px; }
+.toc li a { display: block; padding: 4px 0; line-height: 1.4; }
+
+/* Notes and diagrams */
+.vl-note {
+    margin: 24px 0;
+    padding: 16px 20px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+}
+.vl-note-title { font-weight: 700; color: var(--accent); }
+.md-content .vl-note p:not(:last-child) { margin-bottom: 6px; }
+.goat { margin: 24px 0; overflow-x: auto; }
+.goat svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+
+/* 404: the vada turns into a loading spinner */
+.vl-404 { padding: 64px 0; text-align: center; }
+.vl-404 svg { margin: 0 auto 24px; }
+.vl-404 p { margin-top: 12px; line-height: 1.6; }
+.vl-404 a { display: inline-block; padding: 4px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 0.3rem; }
+.vada-spin { transform-origin: 79px 176px; animation: vada-spin 1.4s linear infinite; }
+@keyframes vada-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vada-spin { animation: none; } }
+
+@media (max-width: 600px) {
+    .menu { flex-wrap: wrap; column-gap: 14px; line-height: 36px; padding-bottom: 8px; }
+    .menu a { font-size: 15px; }
+    .post-title { font-size: 30px; }
+    .post-content { font-size: 17px; }
+}
+
+/* Menu: the section name turns into its kitchen name on hover or keyboard focus.
+   The kitchen name is centred over the plain one, so nothing else in the menu moves */
+.vl-swap { position: relative; display: inline-block; }
+.vl-nick { position: absolute; left: 50%; top: 0; translate: -50% 0; opacity: 0; pointer-events: none; }
+.menu .active .vl-swap > span { text-decoration: underline 2px var(--paint); text-underline-offset: 0.3rem; }
+@media (min-width: 769px) { .menu { column-gap: 36px; } }
+@media (hover: hover) and (min-width: 769px) {
+    .vl-plain, .vl-nick { transition: opacity 0.15s; }
+    .menu a:is(:hover, :focus-visible) .vl-plain { opacity: 0; }
+    .menu a:is(:hover, :focus-visible) .vl-nick { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .vl-plain, .vl-nick { transition: none; } }
+
+/* Wider column, so slightly larger text keeps the lines easy to follow */
+@media (min-width: 901px) { .post-content { font-size: 19px; } }
+/* Hugo places each diagram letter 8px apart, so the size has to stay fixed */
+.goat text { font-family: var(--mono); font-size: 13px !important; }
+
+/* the board runs across the top of every page */
+.header {
+    background: var(--board);
+    color: var(--chalk);
+    --primary: var(--chalk);
+    --vada: #F0992E;
+}
+.header-nav {
+    max-width: 1188px;
+}
+.logo a {
+    font-family: var(--sign);
+    font-stretch: 108%;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--chalk);
+}
+.menu a,.theme-toggle {
+    color: var(--chalk);
+}
+.menu a:hover {
+    color: var(--paint);
+}
+.menu .active .vl-swap>span {
+    text-decoration-color: var(--paint);
+}
+.header :focus-visible,.vl-board :focus-visible {
+    outline-color: var(--paint);
+}
+h1,h2,h3,.post-title {
+    font-family: var(--sign);
+}
+/* home */
+.vl-board {
+    background: var(--board);
+    color: var(--chalk);
+    padding: 56px 0 40px;
+}
+.vl-wide,.vl-counter {
+    max-width: 1188px;
+    margin: auto;
+    padding: 0 24px;
+}
+.vl-hero {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 380px;
+    gap: 48px;
+    align-items: center;
+}
+.vl-hero h1 {
+    font-size: clamp(2.75rem,7vw,5.6rem);
+    line-height: .98;
+    font-weight: 800;
+    font-stretch: 104%;
+    letter-spacing: -.025em;
+    color: var(--paint);
+}
+.vl-hero p {
+    margin-top: 24px;
+    max-width: 54ch;
+    font-size: 19px;
+    line-height: 1.6;
+}
+.vl-plate {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.vl-dishes {
+    list-style: none;
+    margin: 48px 0 0;
+    padding: 0;
+}
+.vl-dishes a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    column-gap: 16px;
+    padding: 18px 0 16px;
+    border-top: 2px solid var(--board-line);
+}
+.vl-dishes b {
+    font: 800 34px/1.1 var(--sign);
+    font-stretch: 100%;
+    color: var(--paint);
+}
+.vl-dishes i {
+    border-bottom: 3px dotted #4E8270;
+    transform: translateY(-6px);
+    min-width: 24px;
+}
+.vl-dishes em {
+    font: 600 24px/1.1 var(--sign);
+    font-style: normal;
+    color: var(--chalk);
+}
+.vl-dishes span {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #D6DBC6;
+}
+.vl-dishes small {
+    font-size: 16px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.vl-dishes a:hover b {
+    color: #fff;
+}
+.vl-dishes a:hover i {
+    border-color: var(--paint);
+}
+.vl-counter {
+    padding-top: 56px;
+    padding-bottom: 72px;
+}
+.vl-counter > h2 {
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+.vl-serving {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 8px 48px;
+    padding: 24px 0;
+    border-top: 2px solid var(--primary);
+}
+.vl-serving :is(h2, h3) {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+}
+.vl-serving :is(h2, h3) a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-decoration-thickness: 2px;
+}
+.vl-serving p {
+    max-width: 66ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--content);
+}
+.vl-serving ul {
+    list-style: none;
+    padding: 0;
+    grid-column: 2;
+    grid-row: 1/span 2;
+    margin: 4px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: right;
+    color: var(--secondary);
+}
+.vl-serving li {
+    margin: 0;
+}
+ {
+    color: var(--accent);
+    font-weight: 700;
+}
+/* post */
+.main {
+    padding-top: 24px;
+}
+.post-title {
+    font-size: clamp(2.1rem,5vw,3.4rem);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.md-content h2 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+.md-content h3 {
+    font-size: 25px;
+    font-weight: 700;
+}
+.post-single:has(.vl-slip) .post-header .post-meta {
+    display: none;
+}
+.vl-slip {
+    position: relative;
+    max-width: 600px;
+    margin: 28px 0 40px;
+    padding: 26px 28px 30px;
+    background: var(--slip);
+    color: #2A2619;
+    font: 400 15.5px/1.5 var(--mono);
+    -webkit-mask: conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 6px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 12px) no-repeat;
+}
+.vl-bill {
+    filter: drop-shadow(0 5px 7px rgb(60 40 0/.18));
+}
+.vl-slip header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #B9AE8C;
+}
+.vl-slip header b {
+    font: 800 22px/1 var(--sign);
+}
+.vl-slip dl {
+    margin: 10px 0 0;
+}
+.vl-slip dl>div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 12px;
+    padding: 4px 0;
+}
+.vl-slip dt {
+    color: #665D42;
+}
+.vl-slip dd,.vl-slip ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.vl-slip footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 2px dashed #B9AE8C;
+    font-weight: 700;
+}
+.vl-slip a {
+    color: #99290F;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.vl-fry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.vl-fry p {
+    margin: 0;
+    font: 800 19px/1.1 var(--sign);
+}
+.vl-fry span {
+    display: block;
+    font: 400 14px/1.4 var(--sans);
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+.vl-fry svg {
+    width: 52px;
+    height: 52px;
+    flex: none;
+    transform: rotate(-90deg);
+}
+.vl-fry circle {
+    fill: none;
+    stroke: var(--raw);
+    stroke-width: 13;
+}
+.vl-fry .done {
+    stroke: var(--vada);
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--done, 0));
+}
+.footer {
+    color: var(--secondary);
+}
+@media(max-width:900px) {
+    .vl-hero {
+        grid-template-columns: minmax(0,1fr) 240px;
+        gap: 24px;
+    }
+}
+@media(max-width:600px) {
+    .vl-board {
+        padding: 24px 0 24px;
+    }
+    .vl-wide,.vl-counter {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+    .vl-hero {
+        display: block;
+    }
+    .vl-plate {
+        width: 210px;
+        margin: 24px auto 0;
+    }
+    .vl-hero p {
+        font-size: 18px;
+    }
+    .vl-dishes {
+        margin-top: 32px;
+    }
+    .vl-dishes b {
+        font-size: 27px;
+    }
+    .vl-dishes em {
+        font-size: 19px;
+    }
+    .vl-dishes a {
+        column-gap: 10px;
+    }
+    .vl-dishes span {
+        display: block;
+    }
+    .vl-dishes small {
+        display: block;
+        margin-top: 2px;
+    }
+    .vl-serving {
+        display: block;
+    }
+    .vl-serving :is(h2, h3) {
+        font-size: 25px;
+    }
+    .vl-serving p {
+        margin: 8px 0;
+    }
+    .vl-serving ul {
+        text-align: left;
+    }
+    .vl-serving li {
+        display: inline;
+    }
+    .vl-serving li+dd::before {
+        content: " · ";
+    }
+    .vl-slip {
+        padding: 22px 16px 26px;
+        font-size: 14.5px;
+    }
+    .vl-slip dl>div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .md-content h2 {
+        font-size: 29px;
+    }
+}
+.logo a {
+    line-height: 1.6;
+    transform: translateY(4px);
+}
+.breadcrumbs {
+    margin-bottom: 12px;
+}
+.main:has(.vl-counter) {
+    max-width: none;
+    padding: 0;
+}
+.vl-counter:not(.vl-board + *) {
+    padding-top: 40px;
+}
+.vl-counter .page-header {
+    margin-bottom: 32px;
+}
+.page-header h1 {
+    font-size: clamp(2.6rem,6vw,4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+}
+.vl-serving small {
+    font: 600 15px/1 var(--sans);
+    color: var(--secondary);
+}
+.vl-empty {
+    padding: 24px 0;
+    border-top: 2px solid var(--primary);
+    font-size: 18px;
+    color: var(--content);
+}
+.vl-pages {
+    display: flex;
+    gap: 32px;
+    padding-top: 24px;
+    border-top: 2px solid var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+}
+.vl-pages a:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+.post-tags a {
+    background: var(--entry);
+    border-color: var(--border);
+}
+.paginav {
+    background: var(--entry);
+    border-color: var(--border);
+}
+.paginav a:hover {
+    background: var(--code-bg);
+}
+.vl-serving .vl-in {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* Pictures: a paper frame, caption below. On a shelf they share one height */
+.md-content .vl-photo {
+    width: fit-content;
+    max-width: 100%;
+    margin: 32px 0;
+}
+.md-content .vl-photo img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 440px;
+    margin: 0;
+    border-radius: 6px;
+}
+.md-content .vl-photo > figcaption {
+    max-width: 62ch;
+    margin: 10px 0 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: start;
+    color: var(--secondary);
+}
+.md-content .vl-shelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 20px;
+    margin: 32px 0;
+}
+.md-content .vl-shelf .vl-photo {
+    flex: calc(var(--w) / var(--h)) 1 calc(var(--w) / var(--h) * 250px);
+    max-width: calc(var(--w) / var(--h) * 420px);
+    margin: 0;
+}
+.md-content .vl-shelf .vl-photo img { width: 100%; max-height: none; }
+@media (max-width: 600px) {
+    .md-content .vl-shelf { gap: 20px 14px; }
+    .md-content .vl-shelf .vl-photo { flex-basis: calc(var(--w) / var(--h) * 190px); max-width: 100%; }
+    .md-content .vl-photo > figcaption { font-size: 14px; }
+}
+
+/* Comments */
+.vl-comments { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--primary); }
+.vl-comments h2 { font: 800 30px/1.1 var(--sign); }
+.vl-comments p { margin: 8px 0 16px; color: var(--secondary); }

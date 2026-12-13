@@ -1,0 +1,48 @@
+{{- /* Home, section and tag pages. Overrides PaperMod. */ -}}
+{{- define "main" }}
+{{- $pages := union .RegularPages .Sections }}
+{{- if .IsHome }}
+{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- end }}
+{{- $paginator := .Paginate $pages }}
+
+{{- if and .IsHome (eq $paginator.PageNumber 1) }}
+{{- partial "home_info.html" . }}
+{{- end }}
+
+<div class="vl-wide vl-counter">
+  {{- if .IsHome }}
+  {{- with $paginator.Pages }}<h2>Fresh off the stove</h2>{{ end }}
+  {{- else }}
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>
+      {{ .Title }}
+      {{- with .OutputFormats.Get "rss" }}
+      <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" height="23"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></svg>
+      </a>
+      {{- end }}
+    </h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . | markdownify }}</div>
+    {{- end }}
+  </header>
+  {{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{ end }}
+  {{- end }}
+
+  {{- range $paginator.Pages }}
+  {{ partial "serving.html" . }}
+  {{- else }}
+  {{- if not .IsHome }}<p class="vl-empty">Nothing on the plate yet. The first post is still in the kitchen.</p>{{ end }}
+  {{- end }}
+
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="vl-pages" aria-label="More posts">
+    {{- with $paginator.Prev }}<a href="{{ .URL | relURL }}">Newer posts</a>{{ end }}
+    {{- with $paginator.Next }}<a href="{{ .URL | relURL }}">Older posts</a>{{ end }}
+  </nav>
+  {{- end }}
+</div>
+{{- end }}

@@ -1,0 +1,6 @@
+<link rel="preload" href="{{ "fonts/atkinson-hyperlegible-next-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/anek-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* Visitor counts, only on the live site */ -}}
+{{- with site.Params.goatcounter }}{{ if hugo.IsProduction }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}{{ end }}

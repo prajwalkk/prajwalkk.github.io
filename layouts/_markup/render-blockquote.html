@@ -1,0 +1,8 @@
+{{- if eq .Type "alert" -}}
+<div class="vl-note vl-note-{{ .AlertType }}" role="note">
+  <p class="vl-note-title">{{ with .AlertTitle }}{{ . }}{{ else }}{{ title $.AlertType }}{{ end }}</p>
+  {{ .Text }}
+</div>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

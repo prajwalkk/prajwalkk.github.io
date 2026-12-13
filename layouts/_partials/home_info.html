@@ -1,0 +1,28 @@
+{{- /* Home: the menu board. Each section is a dish, with its kitchen name where the price would be. */ -}}
+<section class="vl-board">
+  <div class="vl-wide">
+    {{- with site.Params.homeInfoParams }}
+    <div class="vl-hero">
+      <div>
+        <h1>{{ .Title | markdownify }}</h1>
+        <p>{{ .Content | markdownify }}</p>
+      </div>
+      {{ partial "plate.html" . }}
+    </div>
+    {{- end }}
+    <nav aria-label="Sections">
+      <ul class="vl-dishes">
+        {{- range site.Home.Sections.ByWeight }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            <b>{{ .Title }}</b>
+            <i></i>
+            <em>{{ .Params.kitchen }}</em>
+            <span>{{ .Params.about }} <small>{{ with len .RegularPagesRecursive }}{{ . }} {{ cond (eq . 1) "post" "posts" }}{{ else }}No posts yet{{ end }}</small></span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</section>
