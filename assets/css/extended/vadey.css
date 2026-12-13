@@ -45,50 +45,50 @@
     src: url("../../fonts/anek-kannada.woff2") format("woff2");
     unicode-range: U+0C80-0CF3, U+200C-200D;
 }
-/* A darshini: painted menu board, warm wall, printed bill */
+/* A darshini: red oxide board, walls and floor, printed bill */
 :root {
     --main-width: 50rem;
     --nav-width: 71.25rem;
     --sans: "Atkinson Next", "Anek", "Segoe UI", system-ui, sans-serif;
     --mono: "Atkinson Mono", ui-monospace, Consolas, monospace;
     --sign: "Anek", "Atkinson Next", sans-serif;
-    --theme: #FCF0C4;
-    --entry: #FFFBEA;
-    --primary: #20190F;
-    --content: #2B2317;
-    --secondary: #65583A;
-    --tertiary: #CDBB82;
-    --border: #DFCD95;
-    --code-bg: #F3E2A8;
-    --code-block-bg: #10261E;
+    --theme: #F4D9CB;
+    --entry: #FAEAE1;
+    --primary: #25100A;
+    --content: #2F1710;
+    --secondary: #6B3A2B;
+    --tertiary: #D69D86;
+    --border: #E3B6A2;
+    --code-bg: #EDC8B6;
+    --code-block-bg: #2A0F0A;
     --vada: #CB6F12;
-    --raw: #EBD795;
-    --accent: #99290F;
-    --accent-soft: #FFFBEA;
-    --accent-line: #DFCD95;
-    --board: #0E3B2C;
-    --board-line: #1D5341;
+    --raw: #E6B9A4;
+    --accent: #8A1C0C;
+    --accent-soft: #FAEAE1;
+    --accent-line: #E3B6A2;
+    --board: #7A2215;
+    --board-line: #93321F;
     --paint: #FFCB3D;
-    --chalk: #F6EFD8;
+    --chalk: #FBEDE2;
     --slip: #FFFEF8;
 }
 :root[data-theme="dark"] {
-    --theme: #111A16;
-    --entry: #18241F;
-    --primary: #F3EDD9;
-    --content: #DDD8C6;
-    --secondary: #A9AE9B;
-    --tertiary: #465549;
-    --border: #2B3A33;
-    --code-bg: #22312A;
-    --code-block-bg: #0A120E;
+    --theme: #1B0E0B;
+    --entry: #26140F;
+    --primary: #F6E6DD;
+    --content: #E4D1C6;
+    --secondary: #C29C8C;
+    --tertiary: #6A3B2E;
+    --border: #3C211A;
+    --code-bg: #311A14;
+    --code-block-bg: #120806;
     --vada: #E3922F;
-    --raw: #4B4A35;
+    --raw: #4E2A20;
     --accent: #FFC55A;
-    --accent-soft: #18241F;
-    --accent-line: #2B3A33;
-    --board: #0A2A1F;
-    --board-line: #1A4435;
+    --accent-soft: #26140F;
+    --accent-line: #3C211A;
+    --board: #4A160D;
+    --board-line: #64231A;
     --slip: #EFE8D2;
 }
 .list { background: var(--theme); }
@@ -269,7 +269,7 @@ details.toc ul ul { margin-inline-start: 1.125rem; }
     position: sticky;
     top: 0;
     z-index: 20;
-    box-shadow: 0 0.25rem 0.75rem rgb(2 16 9 / .18);
+    box-shadow: 0 0.25rem 0.75rem rgb(40 8 4 / .22);
     background: var(--board);
     color: var(--chalk);
     --primary: var(--chalk);
@@ -727,3 +727,21 @@ h1,h2,h3,.post-title {
 }
 @keyframes vl-plain-out { 0%, 100% { opacity: 1; } 15%, 85% { opacity: 0; } }
 @keyframes vl-nick-in { 0%, 100% { opacity: 0; } 15%, 85% { opacity: 1; } }
+
+/* The floor: polished red oxide tiles under every page */
+.vl-foot {
+    max-width: none;
+    margin: 0;
+    padding: 2.5rem max(1.5rem, calc((100% - 71.25rem) / 2)) 3rem;
+    border-top: 0;
+    --primary: var(--chalk);
+    --secondary: #EBCBBC;
+    color: var(--secondary);
+    background:
+        linear-gradient(160deg, rgb(255 255 255 / .10), rgb(255 255 255 / 0) 40%),
+        linear-gradient(rgb(0 0 0 / .22) 0.0625rem, transparent 0.0625rem) 0 0 / 6rem 6rem,
+        linear-gradient(90deg, rgb(0 0 0 / .22) 0.0625rem, transparent 0.0625rem) 0 0 / 6rem 6rem,
+        var(--board);
+}
+.vl-foot ul a:hover { color: var(--paint); }
+.vl-foot a:focus-visible { outline-color: var(--paint); }

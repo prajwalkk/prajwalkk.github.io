@@ -44,7 +44,7 @@ capitalizeListTitles = false  # keep tags as written: wsl, not Wsl
   iconSVG = '''<svg class="vl-mark" viewBox="10 -14 300 228" aria-hidden="true" focusable="false"><g fill="none" class="vl-loop" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"><path d="M160 118C176 96 186 74 204 62"/><path d="M272 62C286 82 294 116 294 152C294 186 280 202 262 202C246 202 236 188 228 172C222 160 214 156 204 156C186 156 172 140 160 118"/><path d="M160 118C144 96 134 74 116 62"/><path d="M48 62C34 82 26 116 26 152C26 186 40 202 58 202C74 202 84 188 92 172C98 160 106 156 116 156C134 156 148 140 160 118"/><path d="M194 62H282"/><path d="M38 62H126"/><path d="M116 62C126 52 132 40 128 24"/><path d="M256 62C278 60 292 46 290 28C288 10 264 4 254 17C246 28 254 40 268 37"/></g><path d="M47 120H77M62 105V135" stroke="#F0AC45" stroke-width="11" stroke-linecap="round"/><g fill="#F0AC45"><circle cx="258" cy="107" r="6.5"/><circle cx="271" cy="120" r="6.5"/><circle cx="258" cy="133" r="6.5"/><circle cx="245" cy="120" r="6.5"/></g></svg>'''
 
 [params.assets]
-  theme_color = "#0E3B2C"
+  theme_color = "#7A2215"
   favicon = "/favicon.svg"
   favicon16x16 = "/favicon-16x16.png"
   favicon32x32 = "/favicon-32x32.png"
