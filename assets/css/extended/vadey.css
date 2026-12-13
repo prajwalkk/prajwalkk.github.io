@@ -47,8 +47,8 @@
 }
 /* A darshini: painted menu board, warm wall, printed bill */
 :root {
-    --main-width: 800px;
-    --nav-width: 1140px;
+    --main-width: 50rem;
+    --nav-width: 71.25rem;
     --sans: "Atkinson Next", "Anek", "Segoe UI", system-ui, sans-serif;
     --mono: "Atkinson Mono", ui-monospace, Consolas, monospace;
     --sign: "Anek", "Atkinson Next", sans-serif;
@@ -98,31 +98,33 @@ code, pre, kbd, samp { font-family: var(--mono); }
 
 /* Browser surfaces */
 ::selection { background: var(--vada); color: #1B120B; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 0.125rem solid var(--accent); outline-offset: 0.1875rem; border-radius: 0.25rem; }
 h1, h2, h3 { text-wrap: balance; }
 .post-content p, .post-content li { text-wrap: pretty; }
 
 /* Logo: the ವಡೆ gamepad loop and the name share a baseline */
-.logo a { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; align-items: baseline; column-gap: 0.34em; }
+.logo a { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.015em; align-items: baseline; column-gap: 0.34em; }
 .logo a .vl-mark { height: 1.25em; width: 1.645em; border-radius: 0; overflow: visible; }
 .vl-loop { stroke: var(--paint); }
 .menu .active { text-decoration-color: var(--paint); }
 .menu a:hover { color: var(--accent); }
 
 /* Posts */
-.post-content { font-size: 18px; line-height: 1.65; }
+.post-content { font-size: 1.125rem; line-height: 1.65; }
 .post-content code { font-size: 0.89em; }
-.md-content pre code { font-size: 15px; }
-.post-content :is(h2, h3, h4) { scroll-margin-top: 24px; }
+.md-content pre code { font-size: 0.9375rem; }
+/* the header stays on screen, so jumps to a heading land below it */
+:root { --vl-head: 3.75rem; }
+html { scroll-padding-top: calc(var(--vl-head) + 1rem); }
 
 /* Outline: a commit graph of the post. The section being read is a vada ring. */
 .vl-outline { display: none; }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
     .main:has(.vl-outline) { max-width: calc(var(--nav-width) + var(--gap) * 2); }
     .post-single:has(.vl-outline) {
         display: grid;
-        grid-template-columns: 250px minmax(0, var(--main-width));
-        column-gap: 90px;
+        grid-template-columns: 15.625rem minmax(0, var(--main-width));
+        column-gap: 5.625rem;
     }
     .post-single:has(.vl-outline) > * { grid-column: 2; min-width: 0; }
     .post-single > details.toc { display: none; }
@@ -132,119 +134,125 @@ h1, h2, h3 { text-wrap: balance; }
         grid-row: 1 / span 6;
         align-self: start;
         position: sticky;
-        top: 24px;
-        max-height: calc(100vh - 48px);
-        margin-top: 24px;
-        padding: 4px 0 4px 4px;
+        top: calc(var(--vl-head) + 1.5rem);
+        max-height: calc(100vh - var(--vl-head) - 3rem);
+        margin-top: 1.5rem;
+        padding: 0.25rem 0 0.25rem 0.25rem;
         overflow-y: auto;
         scrollbar-width: thin;
         scrollbar-color: var(--tertiary) transparent;
     }
 }
-.vl-outline p { margin-bottom: 8px; font-size: 15px; font-weight: 700; }
+.vl-outline p { margin-bottom: 0.5rem; font-size: 0.9375rem; font-weight: 700; }
 .vl-outline ul { list-style: none; margin: 0; padding: 0; }
 .vl-outline > ul { position: relative; }
 .vl-outline > ul::before {
     content: "";
     position: absolute;
-    inset: 14px auto 14px 6px;
-    width: 1px;
+    inset: 0.875rem auto 0.875rem 0.375rem;
+    width: 0.0625rem;
     background: var(--tertiary);
 }
 .vl-outline li { position: relative; }
 .vl-outline a {
     display: block;
-    padding: 5px 0 5px 26px;
-    font-size: 15px;
+    padding: 0.3125rem 0 0.3125rem 1.625rem;
+    font-size: 0.9375rem;
     line-height: 1.35;
     color: var(--secondary);
 }
 .vl-outline a::before {
     content: "";
     position: absolute;
-    top: 9px;
+    top: 0.5625rem;
     left: 0;
-    width: 13px;
-    height: 13px;
+    width: 0.8125rem;
+    height: 0.8125rem;
     box-sizing: border-box;
-    border: 2px solid var(--tertiary);
+    border: 0.125rem solid var(--tertiary);
     border-radius: 50%;
     background: var(--theme);
 }
-.vl-outline li li a { padding-left: 38px; font-size: 14px; }
-.vl-outline li li a::before { top: 11px; left: 3px; width: 7px; height: 7px; border: 0; background: var(--tertiary); }
+.vl-outline li li a { padding-left: 2.375rem; font-size: 0.875rem; }
+.vl-outline li li a::before { top: 0.6875rem; left: 0.1875rem; width: 0.4375rem; height: 0.4375rem; border: 0; background: var(--tertiary); }
 .vl-outline.is-live li > ul { display: none; }
 .vl-outline.is-live li.is-open > ul { display: block; }
 .vl-outline a:hover { color: var(--accent); }
 .vl-outline .is-read > a::before { background: var(--tertiary); }
 .vl-outline .is-open > a { color: var(--primary); }
-.vl-outline .is-open > a::before { border: 4px solid var(--vada); background: var(--theme); }
+.vl-outline .is-open > a::before { border: 0.25rem solid var(--vada); background: var(--theme); }
 .vl-outline li li.is-open > a::before { border: 0; background: var(--vada); }
 .vl-outline a[aria-current] { color: var(--primary); font-weight: 700; }
 .post-title { line-height: 1.2; letter-spacing: -0.015em; }
 .page-header .post-description { max-width: 62ch; line-height: 1.6; color: var(--content); }
-.md-content h2 { margin: 48px 0 16px; font-size: 28px; }
-.md-content h3 { margin: 32px 0 12px; font-size: 21px; }
-.md-content a:not(.anchor) { color: var(--accent); text-decoration-thickness: 1px; }
-.md-content a:not(.anchor):hover { text-decoration-thickness: 2px; }
+.md-content h2 { margin: 3rem 0 1rem; font-size: 1.75rem; }
+.md-content h3 { margin: 2rem 0 0.75rem; font-size: 1.3125rem; }
+.md-content a:not(.anchor) { color: var(--accent); text-decoration-thickness: 0.0625rem; }
+.md-content a:not(.anchor):hover { text-decoration-thickness: 0.125rem; }
 .md-content table { display: block; overflow-x: auto; }
 
 /* Code: say which shell or language a block is for */
-.md-content pre code { padding: 12px 10px; line-height: 1.6; word-break: normal; }
+.md-content pre code { padding: 0.75rem 0.625rem; line-height: 1.6; word-break: normal; }
 .md-content pre code[data-lang]:not([data-lang="text"])::before {
     content: attr(data-lang);
     display: block;
-    padding: 0 10px;
-    margin-bottom: 6px;
-    font-size: 12px;
+    padding: 0 0.625rem;
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
     color: #A9ADBF;
     user-select: none;
 }
 /* Always visible, so keyboard and touch readers can use it too */
-.copy-code { display: block; min-height: 28px; padding: 0 9px; font-size: 13px; color: #fff; background: #4A4B52; }
+.copy-code { display: block; min-height: 1.75rem; padding: 0 0.5625rem; font-size: 0.8125rem; color: #fff; background: #4A4B52; }
 .copy-code:hover { background: #5E5F68; }
 .post-tags a { color: var(--content); }
 details.toc .inner { margin: 0 1.2rem; }
 details.toc ul { list-style: none; padding: 0; }
-details.toc ul ul { margin-inline-start: 18px; }
-.toc li a { display: block; padding: 4px 0; line-height: 1.4; }
+details.toc ul ul { margin-inline-start: 1.125rem; }
+.toc li a { display: block; padding: 0.25rem 0; line-height: 1.4; }
 
 /* Notes and diagrams */
 .vl-note {
-    margin: 24px 0;
-    padding: 16px 20px;
-    border: 1px solid var(--accent-line);
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 0.0625rem solid var(--accent-line);
     border-radius: var(--radius);
     background: var(--accent-soft);
 }
 .vl-note-title { font-weight: 700; color: var(--accent); }
-.md-content .vl-note p:not(:last-child) { margin-bottom: 6px; }
-.goat { margin: 24px 0; overflow-x: auto; }
-.goat svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+.md-content .vl-note p:not(:last-child) { margin-bottom: 0.375rem; }
+.goat { margin: 1.5rem 0; overflow-x: auto; }
+.goat svg { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; }
 
 /* 404: the vada turns into a loading spinner */
-.vl-404 { padding: 64px 0; text-align: center; }
-.vl-404 svg { margin: 0 auto 24px; }
-.vl-404 p { margin-top: 12px; line-height: 1.6; }
-.vl-404 a { display: inline-block; padding: 4px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 0.3rem; }
-.vada-spin { transform-origin: 79px 176px; animation: vada-spin 1.4s linear infinite; }
+.vl-404 { padding: 4rem 0; text-align: center; }
+.vl-404 svg { margin: 0 auto 1.5rem; }
+.vl-404 p { margin-top: 0.75rem; line-height: 1.6; }
+.vl-404 a { display: inline-block; padding: 0.25rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: 0.3rem; }
+.vada-spin { transform-origin: 4.9375rem 11rem; animation: vada-spin 1.4s linear infinite; }
 @keyframes vada-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .vada-spin { animation: none; } }
 
-@media (max-width: 600px) {
-    .menu { flex-wrap: wrap; column-gap: 14px; line-height: 36px; padding-bottom: 8px; }
-    .menu a { font-size: 15px; }
-    .post-title { font-size: 30px; }
-    .post-content { font-size: 17px; }
+@media (max-width: 37.5em) {
+    /* one row that scrolls sideways, so the sticky header stays short on phones */
+    :root { --vl-head: 5.8125rem; }
+    .menu { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; column-gap: 0.875rem; line-height: 2.25rem; padding-bottom: 0.5rem; }
+    .menu::-webkit-scrollbar { display: none; }
+    .menu { mask-image: linear-gradient(to right, #000 85%, transparent); }
+    .menu:has(li:last-child a:focus-visible) { mask-image: none; }
+    .menu li { flex: none; }
+    .menu a { font-size: 0.9375rem; }
+    .post-title { font-size: 1.875rem; }
+    .post-content { font-size: 1.0625rem; }
 }
 
 /* Menu: the section name turns into its kitchen name on hover or keyboard focus.
    The kitchen name is centred over the plain one, so nothing else in the menu moves */
 .vl-swap { position: relative; display: inline-block; }
 .vl-nick { position: absolute; left: 50%; top: 0; translate: -50% 0; opacity: 0; pointer-events: none; }
-.menu .active .vl-swap > span { text-decoration: underline 2px var(--paint); text-underline-offset: 0.3rem; }
-@media (min-width: 769px) { .menu { column-gap: 36px; } }
-@media (hover: hover) and (min-width: 769px) {
+.menu .active .vl-swap > span { text-decoration: underline 0.125rem var(--paint); text-underline-offset: 0.3rem; }
+@media (min-width: 48.0625em) { .menu { column-gap: 2.25rem; } }
+@media (hover: hover) and (min-width: 48.0625em) {
     .vl-plain, .vl-nick { transition: opacity 0.15s; }
     .menu a:is(:hover, :focus-visible) .vl-plain { opacity: 0; }
     .menu a:is(:hover, :focus-visible) .vl-nick { opacity: 1; }
@@ -252,19 +260,23 @@ details.toc ul ul { margin-inline-start: 18px; }
 @media (prefers-reduced-motion: reduce) { .vl-plain, .vl-nick { transition: none; } }
 
 /* Wider column, so slightly larger text keeps the lines easy to follow */
-@media (min-width: 901px) { .post-content { font-size: 19px; } }
-/* Hugo places each diagram letter 8px apart, so the size has to stay fixed */
-.goat text { font-family: var(--mono); font-size: 13px !important; }
+@media (min-width: 56.3125em) { .post-content { font-size: 1.1875rem; } }
+/* Hugo places each diagram letter 0.5rem apart, so the size has to stay fixed */
+.goat text { font-family: var(--mono); font-size: 0.8125rem !important; }
 
 /* the board runs across the top of every page */
 .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 0.25rem 0.75rem rgb(2 16 9 / .18);
     background: var(--board);
     color: var(--chalk);
     --primary: var(--chalk);
     --vada: #F0992E;
 }
 .header-nav {
-    max-width: 1188px;
+    max-width: 74.25rem;
 }
 .logo a {
     font-family: var(--sign);
@@ -292,17 +304,17 @@ h1,h2,h3,.post-title {
 .vl-board {
     background: var(--board);
     color: var(--chalk);
-    padding: 48px 0 52px;
+    padding: 3rem 0 3.25rem;
 }
 .vl-wide,.vl-counter {
-    max-width: 1188px;
+    max-width: 74.25rem;
     margin: auto;
-    padding: 0 24px;
+    padding: 0 1.5rem;
 }
 .vl-hero {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 400px;
-    gap: 48px;
+    grid-template-columns: minmax(0,1fr) 25rem;
+    gap: 3rem;
     align-items: center;
 }
 .vl-hero h1 {
@@ -314,9 +326,9 @@ h1,h2,h3,.post-title {
     color: var(--paint);
 }
 .vl-hero p {
-    margin-top: 24px;
+    margin-top: 1.5rem;
     max-width: 54ch;
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.6;
 }
 .vl-plate {
@@ -325,23 +337,23 @@ h1,h2,h3,.post-title {
     display: block;
 }
 .vl-counter {
-    padding-top: 56px;
-    padding-bottom: 72px;
+    padding-top: 3.5rem;
+    padding-bottom: 4.5rem;
 }
 .vl-counter > h2 {
-    font-size: 34px;
+    font-size: 2.125rem;
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 0.5rem;
 }
 .vl-serving {
     display: grid;
     grid-template-columns: minmax(0,1fr) auto;
-    gap: 8px 48px;
-    padding: 24px 0;
-    border-top: 2px solid var(--primary);
+    gap: 0.5rem 3rem;
+    padding: 1.5rem 0;
+    border-top: 0.125rem solid var(--primary);
 }
 .vl-serving :is(h2, h3) {
-    font-size: 30px;
+    font-size: 1.875rem;
     line-height: 1.15;
     font-weight: 700;
 }
@@ -349,11 +361,11 @@ h1,h2,h3,.post-title {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: .2em;
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 0.125rem;
 }
 .vl-serving p {
     max-width: 66ch;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.6;
     color: var(--content);
 }
@@ -362,8 +374,8 @@ h1,h2,h3,.post-title {
     padding: 0;
     grid-column: 2;
     grid-row: 1/span 2;
-    margin: 4px 0 0;
-    font-size: 16px;
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
     line-height: 1.7;
     text-align: right;
     color: var(--secondary);
@@ -377,7 +389,7 @@ h1,h2,h3,.post-title {
 }
 /* post */
 .main {
-    padding-top: 24px;
+    padding-top: 1.5rem;
 }
 .post-title {
     font-size: clamp(2.1rem,5vw,3.4rem);
@@ -386,12 +398,12 @@ h1,h2,h3,.post-title {
     letter-spacing: -.02em;
 }
 .md-content h2 {
-    font-size: 34px;
+    font-size: 2.125rem;
     font-weight: 800;
     line-height: 1.1;
 }
 .md-content h3 {
-    font-size: 25px;
+    font-size: 1.5625rem;
     font-weight: 700;
 }
 .post-single:has(.vl-slip) .post-header .post-meta {
@@ -399,36 +411,36 @@ h1,h2,h3,.post-title {
 }
 .vl-slip {
     position: relative;
-    max-width: 600px;
-    margin: 28px 0 40px;
-    padding: 26px 28px 30px;
+    max-width: 37.5rem;
+    margin: 1.75rem 0 2.5rem;
+    padding: 1.625rem 1.75rem 1.875rem;
     background: var(--slip);
     color: #2A2619;
-    font: 400 15.5px/1.5 var(--mono);
-    -webkit-mask: conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 6px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 12px) no-repeat;
+    font: 400 0.9688rem/1.5 var(--mono);
+    -webkit-mask: conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/0.75rem 0.375rem repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/0.75rem 0.375rem repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 0.75rem) no-repeat;
 }
 .vl-bill {
-    filter: drop-shadow(0 5px 7px rgb(60 40 0/.18));
+    filter: drop-shadow(0 0.3125rem 0.4375rem rgb(60 40 0/.18));
 }
 .vl-slip header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 16px;
-    padding-bottom: 12px;
-    border-bottom: 2px dashed #B9AE8C;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.125rem dashed #B9AE8C;
 }
 .vl-slip header b {
-    font: 800 22px/1 var(--sign);
+    font: 800 1.375rem/1 var(--sign);
 }
 .vl-slip dl {
-    margin: 10px 0 0;
+    margin: 0.625rem 0 0;
 }
 .vl-slip dl>div {
     display: grid;
     grid-template-columns: 8.5rem 1fr;
-    gap: 12px;
-    padding: 4px 0;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
 }
 .vl-slip dt {
     color: #665D42;
@@ -441,35 +453,35 @@ h1,h2,h3,.post-title {
 .vl-slip footer {
     display: flex;
     justify-content: space-between;
-    margin-top: 10px;
-    padding-top: 12px;
-    border-top: 2px dashed #B9AE8C;
+    margin-top: 0.625rem;
+    padding-top: 0.75rem;
+    border-top: 0.125rem dashed #B9AE8C;
     font-weight: 700;
 }
 .vl-slip a {
     color: #99290F;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 0.1875rem;
 }
 .vl-fry {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
 }
 .vl-fry p {
     margin: 0;
-    font: 800 19px/1.1 var(--sign);
+    font: 800 1.1875rem/1.1 var(--sign);
 }
 .vl-fry span {
     display: block;
-    font: 400 14px/1.4 var(--sans);
+    font: 400 0.875rem/1.4 var(--sans);
     color: var(--secondary);
     font-variant-numeric: tabular-nums;
 }
 .vl-fry svg {
-    width: 52px;
-    height: 52px;
+    width: 3.25rem;
+    height: 3.25rem;
     flex: none;
     transform: rotate(-90deg);
 }
@@ -488,33 +500,33 @@ h1,h2,h3,.post-title {
 }
 /* footer: where to find me */
 .vl-foot {
-    max-width: 1188px;
-    padding: 40px 24px 48px;
-    border-top: 2px solid var(--border);
-    font-size: 15px;
+    max-width: 74.25rem;
+    padding: 2.5rem 1.5rem 3rem;
+    border-top: 0.125rem solid var(--border);
+    font-size: 0.9375rem;
     line-height: 1.6;
 }
 .vl-foot ul {
     list-style: none;
-    margin: 0 0 20px;
+    margin: 0 0 1.25rem;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px 28px;
+    gap: 0.25rem 1.75rem;
 }
 .vl-foot ul a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-size: 16px;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--primary);
 }
 .vl-foot svg {
-    width: 18px;
-    height: 18px;
+    width: 1.125rem;
+    height: 1.125rem;
     fill: currentColor;
 }
 .vl-foot ul a:hover {
@@ -526,40 +538,40 @@ h1,h2,h3,.post-title {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px 16px;
+    gap: 0.25rem 1rem;
 }
-@media(max-width:900px) {
+@media(max-width:56.25em) {
     .vl-hero {
-        grid-template-columns: minmax(0,1fr) 280px;
-        gap: 24px;
+        grid-template-columns: minmax(0,1fr) 17.5rem;
+        gap: 1.5rem;
     }
 }
-@media(max-width:600px) {
+@media(max-width:37.5em) {
     .vl-board {
-        padding: 24px 0 24px;
+        padding: 1.5rem 0 1.5rem;
     }
     .vl-wide,.vl-counter {
-        padding-left: 14px;
-        padding-right: 14px;
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
     }
     .vl-hero {
         display: block;
     }
     .vl-plate {
-        width: 250px;
-        margin: 24px auto 0;
+        width: 15.625rem;
+        margin: 1.5rem auto 0;
     }
     .vl-hero p {
-        font-size: 18px;
+        font-size: 1.125rem;
     }
     .vl-serving {
         display: block;
     }
     .vl-serving :is(h2, h3) {
-        font-size: 25px;
+        font-size: 1.5625rem;
     }
     .vl-serving p {
-        margin: 8px 0;
+        margin: 0.5rem 0;
     }
     .vl-serving ul {
         text-align: left;
@@ -571,43 +583,43 @@ h1,h2,h3,.post-title {
         content: " · ";
     }
     .vl-foot {
-        padding-left: 14px;
-        padding-right: 14px;
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
     }
     .vl-foot ul {
-        gap: 0 14px;
+        gap: 0 0.875rem;
     }
     .vl-foot ul a {
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
     .vl-slip {
-        padding: 22px 16px 26px;
-        font-size: 14.5px;
+        padding: 1.375rem 1rem 1.625rem;
+        font-size: 0.9062rem;
     }
     .vl-slip dl>div {
         grid-template-columns: 1fr;
         gap: 0;
     }
     .md-content h2 {
-        font-size: 29px;
+        font-size: 1.8125rem;
     }
 }
 .logo a {
     line-height: 1.6;
-    transform: translateY(4px);
+    transform: translateY(0.25rem);
 }
 .breadcrumbs {
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
 }
 .main:has(.vl-counter) {
     max-width: none;
     padding: 0;
 }
 .vl-counter:not(.vl-board + *) {
-    padding-top: 40px;
+    padding-top: 2.5rem;
 }
 .vl-counter .page-header {
-    margin-bottom: 32px;
+    margin-bottom: 2rem;
 }
 .page-header h1 {
     font-size: clamp(2.6rem,6vw,4.2rem);
@@ -616,21 +628,21 @@ h1,h2,h3,.post-title {
     letter-spacing: -.02em;
 }
 .vl-serving small {
-    font: 600 15px/1 var(--sans);
+    font: 600 0.9375rem/1 var(--sans);
     color: var(--secondary);
 }
 .vl-empty {
-    padding: 24px 0;
-    border-top: 2px solid var(--primary);
-    font-size: 18px;
+    padding: 1.5rem 0;
+    border-top: 0.125rem solid var(--primary);
+    font-size: 1.125rem;
     color: var(--content);
 }
 .vl-pages {
     display: flex;
-    gap: 32px;
-    padding-top: 24px;
-    border-top: 2px solid var(--primary);
-    font-size: 18px;
+    gap: 2rem;
+    padding-top: 1.5rem;
+    border-top: 0.125rem solid var(--primary);
+    font-size: 1.125rem;
     font-weight: 700;
     color: var(--accent);
 }
@@ -658,21 +670,21 @@ h1,h2,h3,.post-title {
 .md-content .vl-photo {
     width: fit-content;
     max-width: 100%;
-    margin: 32px 0;
+    margin: 2rem 0;
 }
 .md-content .vl-photo img {
     display: block;
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: 440px;
+    max-height: 27.5rem;
     margin: 0;
-    border-radius: 6px;
+    border-radius: 0.375rem;
 }
 .md-content .vl-photo > figcaption {
     max-width: 62ch;
-    margin: 10px 0 0;
-    font-size: 15px;
+    margin: 0.625rem 0 0;
+    font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.45;
     text-align: start;
@@ -681,25 +693,25 @@ h1,h2,h3,.post-title {
 .md-content .vl-shelf {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px 20px;
-    margin: 32px 0;
+    gap: 1.5rem 1.25rem;
+    margin: 2rem 0;
 }
 .md-content .vl-shelf .vl-photo {
-    flex: calc(var(--w) / var(--h)) 1 calc(var(--w) / var(--h) * 250px);
-    max-width: calc(var(--w) / var(--h) * 420px);
+    flex: calc(var(--w) / var(--h)) 1 calc(var(--w) / var(--h) * 15.625rem);
+    max-width: calc(var(--w) / var(--h) * 26.25rem);
     margin: 0;
 }
 .md-content .vl-shelf .vl-photo img { width: 100%; max-height: none; }
-@media (max-width: 600px) {
-    .md-content .vl-shelf { gap: 20px 14px; }
-    .md-content .vl-shelf .vl-photo { flex-basis: calc(var(--w) / var(--h) * 190px); max-width: 100%; }
-    .md-content .vl-photo > figcaption { font-size: 14px; }
+@media (max-width: 37.5em) {
+    .md-content .vl-shelf { gap: 1.25rem 0.875rem; }
+    .md-content .vl-shelf .vl-photo { flex-basis: calc(var(--w) / var(--h) * 11.875rem); max-width: 100%; }
+    .md-content .vl-photo > figcaption { font-size: 0.875rem; }
 }
 
 /* Comments */
-.vl-comments { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--primary); }
-.vl-comments h2 { font: 800 30px/1.1 var(--sign); }
-.vl-comments p { margin: 8px 0 16px; color: var(--secondary); }
+.vl-comments { margin-top: 3rem; padding-top: 1.5rem; border-top: 0.125rem solid var(--primary); }
+.vl-comments h2 { font: 800 1.875rem/1.1 var(--sign); }
+.vl-comments p { margin: 0.5rem 0 1rem; color: var(--secondary); }
 
 /* Phones can't hover, so on touch screens each section name flips to its kitchen name and back once, one at a time, as the page loads */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
