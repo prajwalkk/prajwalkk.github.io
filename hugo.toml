@@ -26,7 +26,7 @@ capitalizeListTitles = false  # keep tags as written: wsl, not Wsl
   # Comments under posts (giscus.app). Needs the giscus app installed on the repository.
   comments = true
   # Visitor counts (goatcounter.com). Put your GoatCounter code here, e.g. "vadeyloop". Empty turns it off.
-  goatcounter = ""
+  goatcounter = "prajwalkk"
   description = "Crisp outside, nerdy inside. Systems, side quests and games."
   author = "Prajwal"
   # Sections whose posts appear on the home page
