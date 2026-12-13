@@ -301,7 +301,7 @@ h1,h2,h3,.post-title {
 }
 .vl-hero {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 440px;
+    grid-template-columns: minmax(0,1fr) 400px;
     gap: 48px;
     align-items: center;
 }
@@ -530,7 +530,7 @@ h1,h2,h3,.post-title {
 }
 @media(max-width:900px) {
     .vl-hero {
-        grid-template-columns: minmax(0,1fr) 300px;
+        grid-template-columns: minmax(0,1fr) 280px;
         gap: 24px;
     }
 }
