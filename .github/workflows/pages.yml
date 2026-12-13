@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      urls: ${{ steps.changed.outputs.urls }}
     env:
       HUGO_VERSION: 0.172.2
       HUGO_ENVIRONMENT: production
@@ -36,6 +38,14 @@ jobs:
           sudo dpkg -i "${{ runner.temp }}/hugo.deb"
       - name: Build
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      # Compare with the sitemap that is live right now, so only new or changed pages get sent to IndexNow
+      - name: List new or changed pages
+        id: changed
+        run: |
+          curl -fsSL "${{ steps.pages.outputs.base_url }}/sitemap.xml" -o "${{ runner.temp }}/old-sitemap.xml" || true
+          urls=$(python3 .github/indexnow.py changed "${{ runner.temp }}/old-sitemap.xml" public/sitemap.xml | paste -sd' ')
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+          echo "New or changed: ${urls:-none}"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
@@ -49,3 +59,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # After the new pages are live, tell Bing and other IndexNow search engines about them
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.urls != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Send new or changed pages to IndexNow
+        env:
+          INDEXNOW_KEY: 73183c87ed8f693d6dd4926db1c5d1f2   # public by design; the site serves it at /73183c87ed8f693d6dd4926db1c5d1f2.txt
+        run: python3 .github/indexnow.py submit prajwalkk.github.io "$INDEXNOW_KEY" ${{ needs.build.outputs.urls }}
