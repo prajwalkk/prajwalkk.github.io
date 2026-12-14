@@ -12,8 +12,22 @@ import { chromium } from 'playwright';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
-const PAGES = ['/', '/blog/', '/tech-escapades/', '/gaming/', '/tech-escapades/nokia-to-android/', '/about/', '/work/', '/resume/', '/tags/', '/tags/android/', '/404.html'];
-const WIDTHS = [320, 390, 768, 1360];
+// Every page in the sitemap, plus the 404 and the empty section pages it leaves out
+function sitePages() {
+  const map = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  const listed = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  return [...new Set([...listed, '/system-design/', '/tech-escapades/', '/gaming/', '/life/', '/404.html'])];
+}
+const WIDTHS = [320, 390, 768, 1360, 1920, 2560, 3840];
+// Extra passes, light theme only: what the plain run doesn't cover (DESIGN.md §10)
+const PASSES = [
+  ...[390, 768, 1360].map((width) => ({ name: 'motion on', width, context: { reducedMotion: 'no-preference' } })),
+  ...[390, 1360].map((width) => ({ name: 'forced colours', width, context: { forcedColors: 'active' } })),
+  // Half the window in CSS pixels, twice the pixels: what 200% zoom does to a 1280x720 screen
+  { name: '200% zoom', width: 640, height: 360, context: { deviceScaleFactor: 2 } },
+  { name: '2x screen', width: 390, context: { deviceScaleFactor: 2 } },
+  { name: 'print', width: 768, media: 'print' },
+];
 const THEMES = ['light', 'dark'];
 // Only these may scroll sideways on their own: code blocks, the terminal and the row of section chips on phones.
 const MAY_SCROLL_X = '.code pre, .code, .term pre, .term-out, pre, .filters ul';
@@ -65,53 +79,67 @@ function inspect({ MAY_SCROLL_X, MIN_TAP }) {
   return out;
 }
 
-export async function checkBrowser({ pages = PAGES, widths = WIDTHS, themes = THEMES } = {}) {
+/** One context: every page at one width and theme, then (in the plain runs) the jump menu. */
+async function run(browser, base, pages, { theme = 'light', width, height = 800, context = {}, media, name }, problems) {
+  const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', colorScheme: theme, locale: 'en-IN', timezoneId: 'UTC', serviceWorkers: 'block', ...context });
+  // Analytics and comments would make the result depend on the network
+  await ctx.route((url) => url.origin !== base, (route) => route.abort());
+  await ctx.addInitScript((t) => localStorage.setItem('pref-theme', t), theme);
+  const page = await ctx.newPage();
+  if (media) await page.emulateMedia({ media });
+  const label = `@${width} ${theme}${name ? ` (${name})` : ''}`;
+  for (const path of pages) {
+    await page.goto(base + path, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    // With motion on, measure once the entrances have finished
+    if (context.reducedMotion === 'no-preference') await page.waitForTimeout(1500);
+    // Nobody taps paper
+    for (const p of await page.evaluate(inspect, { MAY_SCROLL_X, MIN_TAP: media === 'print' ? 0 : MIN_TAP })) problems.push(`${path} ${label}: ${p}`);
+  }
+  if (!name) await jumpMenu(page, base, width, label, problems);
+  await ctx.close();
+}
+
+/** Open the jump menu, type nothing and then something long, and make sure nothing scrolls sideways. */
+async function jumpMenu(page, base, width, label, problems) {
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  // The menu listens for "/" once its island has hydrated (Astro then drops the ssr attribute)
+  await page.waitForFunction(() => !document.querySelector('astro-island[client="idle"][ssr]'));
+  await page.evaluate(() => document.fonts.ready);
+  await page.keyboard.press('/');
+  const dlg = page.locator('dialog.jump[open]');
+  if (!(await dlg.count())) return problems.push(`jump menu ${label}: did not open with "/"`);
+  for (const q of ['', 'nokia', 'a-very-long-query-that-matches-nothing-at-all-in-the-list']) {
+    await page.fill('#jq', q);
+    const bad = await dlg.evaluate((d) => [d, ...d.querySelectorAll('*')].filter((el) => el.scrollWidth > el.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)).map((el) => el.className || el.tagName));
+    if (bad.length) problems.push(`jump menu ${label} "${q}": scrolls sideways in ${bad.join(', ')}`);
+    const box = await dlg.boundingBox();
+    if (box && box.x + box.width > width + 1) problems.push(`jump menu ${label}: wider than the screen`);
+  }
+}
+
+export async function checkBrowser({ pages = sitePages(), widths = WIDTHS, themes = THEMES, passes = PASSES } = {}) {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await launch();
   const problems = [];
   try {
-    for (const theme of themes) for (const width of widths) {
-      const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce', colorScheme: theme, locale: 'en-IN', timezoneId: 'UTC', serviceWorkers: 'block' });
-      // Analytics and comments would make the result depend on the network
-      await ctx.route((url) => url.origin !== base, (route) => route.abort());
-      await ctx.addInitScript((t) => localStorage.setItem('pref-theme', t), theme);
-      const page = await ctx.newPage();
-      for (const path of pages) {
-        await page.goto(base + path, { waitUntil: 'networkidle' });
-        await page.evaluate(() => document.fonts.ready);
-        for (const p of await page.evaluate(inspect, { MAY_SCROLL_X, MIN_TAP })) problems.push(`${path} @${width} ${theme}: ${p}`);
-      }
-      // The jump menu: open it, type nothing and then something long, and make sure nothing scrolls sideways.
-      await page.goto(base + '/', { waitUntil: 'networkidle' });
-      // The menu listens for "/" once its island has hydrated (Astro then drops the ssr attribute)
-      await page.waitForFunction(() => !document.querySelector('astro-island[client="idle"][ssr]'));
-      await page.evaluate(() => document.fonts.ready);
-      await page.keyboard.press('/');
-      const dlg = page.locator('dialog.jump[open]');
-      if (!(await dlg.count())) problems.push(`jump menu @${width} ${theme}: did not open with "/"`);
-      else {
-        for (const q of ['', 'nokia', 'a-very-long-query-that-matches-nothing-at-all-in-the-list']) {
-          await page.fill('#jq', q);
-          const bad = await dlg.evaluate((d) => [d, ...d.querySelectorAll('*')].filter((el) => el.scrollWidth > el.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)).map((el) => el.className || el.tagName));
-          if (bad.length) problems.push(`jump menu @${width} ${theme} "${q}": scrolls sideways in ${bad.join(', ')}`);
-          const box = await dlg.boundingBox();
-          if (box && box.x + box.width > width + 1) problems.push(`jump menu @${width} ${theme}: wider than the screen`);
-        }
-      }
-      await ctx.close();
-    }
+    const jobs = [...themes.flatMap((theme) => widths.map((width) => ({ theme, width }))), ...passes];
+    // A few at a time: quicker than one by one, without starving any page
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      for (let job; (job = jobs.shift());) await run(browser, base, pages, job, problems);
+    }));
   } finally {
     await browser.close();
     server.close();
   }
-  return problems;
+  return problems.sort();
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!existsSync(dist)) { console.error('No dist/ yet. Run `npm run build` first.'); process.exit(1); }
   const problems = await checkBrowser();
   for (const p of problems) console.error(p);
-  console.log(problems.length ? `\nBrowser: ${problems.length} problem(s).` : `Browser: ${PAGES.length} pages x ${WIDTHS.length} widths x ${THEMES.length} themes OK, jump menu OK`);
+  console.log(problems.length ? `\nBrowser: ${problems.length} problem(s).` : `Browser: ${sitePages().length} pages x ${WIDTHS.length} widths x ${THEMES.length} themes, plus ${PASSES.length} extra passes OK, jump menu OK`);
   process.exit(problems.length ? 1 : 0);
 }

@@ -474,6 +474,6 @@ main:has(.oops){display:grid;align-content:center}
   .layout{display:block}
   details.toc summary::after,summary .fry{display:none}
   details.toc::details-content{content-visibility:visible;display:block}
-  .text a[href^="http"]:not(.chip)::after{content:" (" attr(href) ")";font-size:var(--text-print)}
+  .text a[href^="http"]:not(.chip)::after{content:" (" attr(href) ")";font-size:var(--text-print);overflow-wrap:anywhere}
   img,figure,pre{break-inside:avoid}
 }
