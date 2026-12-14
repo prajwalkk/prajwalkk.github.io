@@ -28,7 +28,7 @@ p{margin:0}
 a{color:var(--accent)}
 img{max-width:100%;height:auto}
 ::selection{background:var(--vada);color:var(--select-ink)}
-:focus-visible{outline:0.125rem solid var(--accent);outline-offset:0.1875rem;border-radius:0.25rem}
+:focus-visible{outline:var(--stroke-2) solid var(--link);outline-offset:var(--focus-offset);border-radius:var(--radius-s)}
 [tabindex="-1"]:focus{outline:none}
 .wide{max-width:74.25rem;margin:0 auto;padding-inline:max(1.5rem,env(safe-area-inset-left))}
 code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:0.1em 0.3em;border-radius:0.25rem;overflow-wrap:anywhere}
@@ -39,7 +39,7 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 
 /* Header */
 .header{position:sticky;top:0;z-index:20;view-transition-name:header}
-.header :focus-visible,.board :focus-visible,.floor :focus-visible{outline-color:var(--paint)}
+.header :focus-visible,.board :focus-visible,.floor :focus-visible{outline-color:var(--accent-on-board)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;min-height:var(--head)}
 .logo{display:flex;align-items:center;gap:0.25rem}
 .logo a{display:inline-flex;align-items:center;column-gap:0.4em;min-height:2.75rem;font:700 1.375rem/1 var(--sign);letter-spacing:-0.02em;color:var(--chalk);text-decoration:none}
@@ -108,7 +108,7 @@ html:not(.js) .vl-paint .btns{opacity:1;transform:none}
 .tin label{color:var(--paint)}
 .tin input{flex:1;min-height:2.75rem;border:0;background:transparent;color:var(--term-ink);font:400 1rem/1 var(--mono);caret-color:var(--paint)}
 .tin input:focus-visible{outline:none}
-.tin:focus-within{box-shadow:inset 0 0.125rem 0 var(--paint)}
+.tin:focus-within{box-shadow:inset 0 var(--stroke-2) 0 var(--accent-on-board)}
 .tin input::placeholder{color:var(--term-placeholder)}
 /* Touch and narrow screens get a button for the terminal's help */
 .try{display:none;align-self:flex-start;min-height:2.75rem;margin:0 1rem 0.75rem;padding:0 0.75rem;border:0.0625rem solid var(--term-line);border-radius:0.25rem;background:none;color:var(--term-accent);font:400 var(--text-s)/1 var(--mono);cursor:pointer}
@@ -220,7 +220,7 @@ summary .fry svg{width:1.75rem;height:1.75rem}
 .graph::before{content:"";position:absolute;top:calc(var(--o-pad) + var(--o-line) / 2);bottom:calc(var(--o-pad) + var(--o-line) / 2);left:calc(var(--o-axis) - var(--stroke-1) / 2);width:var(--stroke-1);background:var(--dot)}
 .graph li{position:relative}
 .graph a{display:block;padding:var(--o-pad) 0 var(--o-pad) var(--tap)}
-.graph a:focus-visible{outline-offset:-0.125rem}
+.graph a:focus-visible{outline-offset:calc(-1 * var(--stroke-2))}
 .graph a::before{content:"";box-sizing:border-box;position:absolute;top:calc(var(--o-pad) + (var(--o-line) - var(--o-dot)) / 2);left:calc(var(--o-axis) - var(--o-dot) / 2);
   width:var(--o-dot);height:var(--o-dot);border:var(--stroke-2) solid var(--dot);border-radius:var(--radius-round);background:var(--theme)}
 .graph .read>a::before{background:var(--dot)}
@@ -278,7 +278,7 @@ figcaption a{padding-block:var(--space-s)}
 .code.has-file .code-tab{border-bottom:0.0625rem solid rgb(255 255 255/.08)}
 .code-file{font-weight:600;color:var(--code-ink)}
 .code pre{margin:0;padding:0.5rem 0 0.875rem;overflow-x:auto;font:400 var(--text-s)/1.6 var(--mono);background:transparent!important;counter-reset:ln;tab-size:2}
-.code pre:focus-visible{outline-offset:-0.125rem}
+.code pre:focus-visible{outline-offset:calc(-1 * var(--stroke-2))}
 .code pre code{background:none;padding:0;font-size:inherit;display:block;min-width:max-content}
 .code .line{display:inline-block;width:100%;padding-right:1.25rem}
 .code .line::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3rem;padding-right:1rem;text-align:right;color:var(--code-num);user-select:none}
@@ -375,7 +375,7 @@ figcaption a{padding-block:var(--space-s)}
 .jump-in input{flex:1;min-width:0;min-height:2.75rem;border:0;background:transparent;color:var(--term-ink);font:inherit;font-size:1rem;caret-color:var(--paint)}
 .jump-in input::placeholder{color:var(--term-placeholder)}
 .jump-in input:focus-visible{outline:none}
-.jump-in:focus-within{box-shadow:inset 0 -0.125rem 0 var(--paint)}
+.jump-in:focus-within{box-shadow:inset 0 calc(-1 * var(--stroke-2)) 0 var(--accent-on-board)}
 .jump-list{list-style:none;margin:0;padding:0.375rem 0;max-height:min(22rem,55vh);overflow:hidden auto;overscroll-behavior:contain}
 .jump-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;min-height:2.75rem;padding:0 1rem 0 2rem;position:relative;cursor:pointer}
 .jump-cmd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--term-accent)}
