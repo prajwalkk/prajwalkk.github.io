@@ -36,6 +36,7 @@ await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
+  env: { ...process.env, FONTCONFIG_FILE: join(here, 'fonts.conf') },
   args: ['--font-render-hinting=none', '--disable-font-subpixel-positioning', '--disable-lcd-antialiasing', '--force-color-profile=srgb'],
 });
 
