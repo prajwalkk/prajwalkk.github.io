@@ -259,7 +259,7 @@ blockquote{margin:0 0 var(--space-m);padding:0 0 0 var(--space-s);border-left:va
 .note-warning,.note-caution{border-left-color:var(--link)}
 figure{margin:0}
 /* Never drawn wider than its file, nor taller than 26.25rem */
-.text figure.photo{margin:var(--space-xl) 0;max-width:min(calc(var(--w,500) / 16 * calc(var(--container) + 2 * var(--container-pad))),calc(var(--w,500) / var(--h,500) * calc(var(--container) + 2 * var(--container-pad))))}
+.text figure.photo{margin:var(--space-xl) 0;max-width:min(calc(var(--w,500) * var(--file-px)),calc(var(--w,500) / var(--h,500) * var(--photo-height)))}
 .text figure.photo img{display:block;width:100%;height:auto;border-radius:var(--radius-s)}
 @media (min-width:64em){
   .text>figure.photo.portrait{float:left;width:40%;margin:var(--space-2xs) var(--space-xl) var(--space-s) 0}
@@ -267,7 +267,7 @@ figure{margin:0}
 }
 .text::after{content:"";display:block;clear:both}
 .shelf{display:flex;flex-wrap:wrap;gap:var(--space-l) var(--space-m);margin:var(--space-xl) 0}
-.shelf figure.photo{margin:0;flex:calc(var(--w)/var(--h)) 1 calc(var(--w)/var(--h)*var(--shelf-height));max-width:min(calc(var(--w) / 16 * var(--space-s)),calc(var(--w) / var(--h) * var(--photo-height)))}
+.shelf figure.photo{margin:0;flex:calc(var(--w)/var(--h)) 1 calc(var(--w)/var(--h)*var(--shelf-height));max-width:min(calc(var(--w) * var(--file-px)),calc(var(--w) / var(--h) * var(--photo-height)))}
 .shelf figure.photo img{aspect-ratio:var(--w)/var(--h)}
 figcaption{max-width:var(--measure-prose);margin-top:var(--space-xs);font-size:var(--text-s);line-height:1.45;color:var(--text-muted)}
 figcaption a{padding-block:var(--space-s)}
@@ -428,8 +428,8 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
   .board{padding:var(--space-s) 0}
   .hero{display:block}
   .hero p{margin-top:var(--space-xs)}
-  .hero-mark{width:var(--mark-hero);margin:var(--space-2xs) 0 var(--space-s)}
-  .term{margin-top:var(--space-m);min-height:var(--term-height);max-height:none}
+  .hero-mark{width:var(--mark-hero-narrow);margin:var(--space-2xs) 0 var(--space-s)}
+  .term{margin-top:var(--space-m);min-height:var(--term-min);max-height:none}
   .sections{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3xs) var(--space-s);margin-top:var(--space-xs);padding-top:var(--space-2xs);padding-bottom:var(--space-2xs)}
   .counter{padding-top:var(--space-m)}
   .card,.card.compact{padding:var(--space-s)}
