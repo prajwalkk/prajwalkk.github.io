@@ -31,8 +31,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Design rules (DESIGN.md)
+        run: npm run check:design
       - name: Check and build
         run: npm run build
+      - name: Tests
+        run: npm test
+      - name: Built pages (spelling, a11y, no email or ads)
+        run: npm run check:site
+      - name: Impeccable (AI tells and design anti-patterns)
+        run: npx impeccable detect src/ dist/ --no-advisory
+      - name: Browser checks (no sideways scroll, tap targets, jump menu)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run check:browser
       # Compare with the sitemap that is live right now, so only new or changed pages get sent to IndexNow
       - name: List new or changed pages
         id: changed

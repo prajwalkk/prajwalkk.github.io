@@ -56,7 +56,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const st = { trigger: block, start: 'top 85%', once: true };
     gsap.from(block.querySelectorAll('.line'), { x: -16, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.03, scrollTrigger: st });
     const hl = block.querySelectorAll('.highlighted');
-    if (hl.length) gsap.from(hl, { backgroundColor: 'rgba(255,203,61,.45)', duration: 1.6, delay: 0.6, scrollTrigger: st });
+    if (hl.length) gsap.from(hl, { backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--hl-flash').trim(), duration: 1.6, delay: 0.6, scrollTrigger: st });
   });
 
   // Prompt buttons lean towards a mouse pointer
