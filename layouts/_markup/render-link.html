@@ -1,5 +1,0 @@
-{{- /* Links to other sites open in a new tab. Links inside the blog stay in this one. */ -}}
-{{- $u := urls.Parse .Destination -}}
-{{- $away := and (in (slice "http" "https") $u.Scheme) (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
-<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $away }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
-{{- /* chomp */ -}}

@@ -1,0 +1,6 @@
+/* Vada-ring loader and 404 hero. Inline motion/vada-ring.svg with class="vl-ring". */
+.vl-ring{width:4rem;height:4rem;animation:vl-spin 1.1s cubic-bezier(.5,.1,.5,.9) infinite}
+.vl-ring.is-404{width:8rem;height:8rem;animation-duration:4s;animation-timing-function:linear}
+@keyframes vl-spin{to{transform:rotate(360deg)}}
+@keyframes vl-pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.vl-ring,.vl-ring.is-404{animation:vl-pulse 2s ease-in-out infinite}}

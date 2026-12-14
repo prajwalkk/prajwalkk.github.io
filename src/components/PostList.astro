@@ -1,0 +1,19 @@
+---
+import Ring from './Ring.astro';
+import { type Post, href, section, sectionSlug, longDate, minutes, vtName } from '~/lib/posts';
+interface Props { posts: Post[]; heading?: 'h2' | 'h3'; empty?: string }
+const { posts, empty = 'Nothing served here yet. The batter is resting.' } = Astro.props;
+---
+{posts.length === 0 && <p class="empty">{empty}</p>}
+{posts.map((p) => (
+  <article class="serving">
+    <h3><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></h3>
+    <p>{p.data.description}</p>
+    <ul>
+      <li class="in"><a href={`/${sectionSlug(p)}/`}>{section(p)?.title}</a></li>
+      <li><time datetime={p.data.date.toISOString()}>{longDate(p.data.date)}</time></li>
+      <li>{minutes(p)} min read</li>
+      <li><Ring status={p.data.status} /></li>
+    </ul>
+  </article>
+))}

@@ -1,0 +1,18 @@
+---
+import Base from '~/layouts/Base.astro';
+import VadaRing from '~/components/VadaRing.astro';
+import { edition } from '~/editions/current';
+---
+<Base title={edition.notFound.title} noindex>
+  <div class="wide">
+    <div class="oops">
+      <VadaRing size="hero" />
+      <div>
+        <p class="big4" aria-hidden="true">404</p>
+        <h1>{edition.notFound.title}</h1>
+        <p>{edition.notFound.text}</p>
+        <p class="cta"><a href="/">cd ~</a><a href="/blog/">read-the-blog</a></p>
+      </div>
+    </div>
+  </div>
+</Base>

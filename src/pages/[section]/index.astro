@@ -1,0 +1,24 @@
+---
+import { og } from '~/lib/brand';
+import Base from '~/layouts/Base.astro';
+import BlogBar from '~/components/BlogBar.astro';
+import PostList from '~/components/PostList.astro';
+import { sections, site } from '~/lib/site';
+import { getPosts } from '~/lib/posts';
+import { edition } from '~/editions/current';
+
+export function getStaticPaths() {
+  return sections.map((s) => ({ params: { section: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const posts = await getPosts(s.slug);
+const k = edition.kitchen[s.slug];
+---
+<Base title={`${s.title} | ${site.blog}`} description={s.about} image={og.blog} feed={{ title: `${site.blog}: ${s.title}`, href: `/${s.slug}/index.xml` }}>
+  <BlogBar current={s.slug} />
+  <section class="wide counter" aria-labelledby="h">
+    <h1 id="h">{s.title}</h1>
+    <p class="sub">{s.about}{k && <> Nicknamed <strong>{k.name}</strong>: {k.why}.</>}</p>
+    <PostList posts={posts} />
+  </section>
+</Base>

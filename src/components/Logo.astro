@@ -1,0 +1,12 @@
+---
+// The nav mark. Drawn here at its top-of-page size; src/scripts/logo-morph.ts takes over in the browser
+// and shrinks it towards ∞ as the page scrolls.
+import { CURL, CURL_SHORT, LOOP, STEM, VIEWBOX, stage } from '~/lib/logo';
+const SIZE = 56;
+const s = stage(SIZE);
+---
+<svg class="mark" id="mark" viewBox={VIEWBOX} aria-hidden="true" focusable="false" style={`width:${SIZE / 16}rem`}>
+  <path class="m-loop" d={LOOP} fill="none" stroke="var(--paint)" stroke-width={s.stroke} stroke-linejoin="round" />
+  <g class="m-stem" fill="none" stroke="var(--paint)" stroke-width={s.stroke} stroke-linecap="round" opacity={1 - s.stem}><path d={STEM} /><path class="m-curl" d={SIZE < 64 ? CURL_SHORT : CURL} /></g>
+  <g class="m-btns" opacity={1 - s.buttons}><path d="M49 124H77M63 110V138" stroke="#F0AC45" stroke-width="12" stroke-linecap="round" /><g fill="#F0AC45"><circle cx="258" cy="111" r="7.4" /><circle cx="271" cy="124" r="7.4" /><circle cx="258" cy="137" r="7.4" /><circle cx="245" cy="124" r="7.4" /></g></g>
+</svg>

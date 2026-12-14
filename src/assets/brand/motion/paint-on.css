@@ -1,0 +1,9 @@
+.vl-paint .m{stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.vl-paint.go .loop{animation:vl-draw 1.5s cubic-bezier(.45,.05,.35,1) forwards}
+.vl-paint.go .stem{animation:vl-draw .35s ease-out 1.45s forwards}
+.vl-paint.go .curl{animation:vl-draw .6s cubic-bezier(.3,.1,.2,1) 1.7s forwards}
+.vl-paint .btns{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6)}
+.vl-paint.go .btns{animation:vl-pop .35s cubic-bezier(.3,1.6,.5,1) 2.2s forwards}
+@keyframes vl-draw{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
+@keyframes vl-pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vl-paint .m{stroke-dashoffset:0;opacity:1}.vl-paint .btns{opacity:1;transform:none}.vl-paint.go .m,.vl-paint.go .btns{animation:none}}

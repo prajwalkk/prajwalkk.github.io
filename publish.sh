@@ -6,17 +6,16 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:$PATH"   
 msg=${1:-"Update the blog"}
 
-out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
-hugo --quiet --noBuildLock -e production -d "$out"
+npm run build --silent
 
 # Finished posts must not have leftover notes
-left=$(grep -rlE '\[OWNER|TODO' content --include='*.md' | xargs -r grep -LE '^draft: *true' || true)
+left=$(grep -rlE '\[OWNER|TODO' src/content --include='*.md*' | xargs -r grep -LE '^draft: *true' || true)
 if [ -n "$left" ]; then echo "Leftover [OWNER or TODO notes in:"; echo "$left"; exit 1; fi
 
 git add -A
 # Drafts stay on this PC: unstage each draft, with its whole folder if it is a page bundle
-{ grep -rlE '^draft: *true' content --include='*.md' || true; } | while read -r f; do
-  [ "$(basename "$f")" = index.md ] && f=$(dirname "$f")
+{ grep -rlE '^draft: *true' src/content --include='*.md*' || true; } | while read -r f; do
+  case "$(basename "$f")" in index.md|index.mdx) f=$(dirname "$f");; esac
   git reset -q -- "$f"
 done
 
