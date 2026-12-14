@@ -32,6 +32,11 @@ stop() {
   exit 1
 }
 
+# A real publish pushes main, so it has to run there
+if ! $dry_run && [ "$(git symbolic-ref --short -q HEAD)" != main ]; then
+  stop "publishing only works from the main branch (--dry-run works from any branch)."
+fi
+
 # Finished posts must not have leftover notes
 left=$(grep -rlE '\[OWNER|TODO' src/content --include='*.md*' | xargs -r grep -LE '^draft: *true' || true)
 if [ -n "$left" ]; then stop $'leftover [OWNER or TODO notes in:\n'"$left"$'\n'; fi
