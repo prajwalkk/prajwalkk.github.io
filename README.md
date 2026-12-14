@@ -7,7 +7,7 @@ npm install
 npm run dev        # http://localhost:4321, drafts included
 npm run build      # type check + static build into dist/
 npm run verify     # every check below, in order
-./publish.sh "Add the Pi-hole post"   # check, build, leave drafts out, commit and push
+./publish.sh "Add the Pi-hole post"   # verify, leave drafts out, commit and push (--dry-run: checks only)
 ```
 
 **Read [DESIGN.md](DESIGN.md) before changing anything.** It is the design language and the rules, and the checks below enforce it.
