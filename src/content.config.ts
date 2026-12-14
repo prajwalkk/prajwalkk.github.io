@@ -3,6 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { curl } from './plugins/curl.mjs';
 
+// The screenshot tests build from made-up content instead, so writing a post never changes them
+const root = process.env.VL_CONTENT ?? './src/content';
+
 // Front matter text that readers see, with typographic apostrophes
 const words = z.string().transform(curl);
 
@@ -11,7 +14,7 @@ const words = z.string().transform(curl);
 const blog = defineCollection({
   loader: glob({
     pattern: '*/*/index.{md,mdx}',
-    base: './src/content/blog',
+    base: `${root}/blog`,
     generateId: ({ entry }) => entry.replace(/\/index\.mdx?$/, ''),
   }),
   schema: ({ image }) =>
@@ -32,7 +35,7 @@ const blog = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: '*.{md,mdx}', base: './src/content/pages' }),
+  loader: glob({ pattern: '*.{md,mdx}', base: `${root}/pages` }),
   schema: z.object({ title: words, summary: words.optional() }),
 });
 
