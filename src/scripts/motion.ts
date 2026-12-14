@@ -43,13 +43,13 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       onEnter: (els) => { gsap.from(els, { y: 28, opacity: 0, duration: 0.9, ease, stagger: 0.06, overwrite: true }); },
     });
   }
-  all('.proj .chips').forEach((el) => gsap.from(el.children, { scale: 0.6, opacity: 0, duration: 0.5, ease: 'back.out(2)', stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
+  all('.proj .chips').forEach((el) => gsap.from(el.children, { scale: 0.6, opacity: 0, duration: 0.5, ease, stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
 
   // The bill prints out of the till
   if (has('.slip')) gsap.from('.slip', { clipPath: 'inset(0 0 100% 0)', y: -12, duration: 1.4, ease: 'steps(14)', delay: 0.2 });
 
   // Blog bar: kitchen names flip in under the plain names
-  if (has('.bb-menu a span')) gsap.from('.bb-menu a span', { rotateX: -90, opacity: 0, transformOrigin: '50% 0', duration: 0.8, ease: 'back.out(1.8)', stagger: 0.12, delay: 0.3 });
+  if (has('.bb-menu a span')) gsap.from('.bb-menu a span', { rotateX: -90, opacity: 0, transformOrigin: '50% 0', duration: 0.8, ease, stagger: 0.12, delay: 0.3 });
 
   // Code: lines slide in from the left, highlighted lines glow once
   all('.text .code').forEach((block) => {
