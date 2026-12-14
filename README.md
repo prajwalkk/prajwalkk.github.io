@@ -34,7 +34,7 @@ House rules: rem units, WCAG AA contrast, 2.75rem tap targets, visible focus, ho
 
 ## Logo
 
-The loop-controller mark comes in four masters in `public/brand/`: full-brush (128px and up: hero, About, social card), full (64 to 128px), compact (24 to 64px) and tiny, a clean ∞ for anything under 24px. Use the `-light` versions on cream, never the yellow ones. In the header, `src/scripts/logo-morph.ts` shrinks the mark as you scroll and morphs it into ∞ (lim logo_size → small = ∞); thresholds are in `src/lib/logo.ts`. The vada ring (`<VadaRing>`) is the loading spinner and the 404 hero; it pulses instead of spinning with reduced motion.
+The loop-controller mark comes in four masters in `public/brand/`: full-brush (128px and up: hero, About, social card), full (64 to 128px), compact (24 to 64px) and tiny, a clean ∞ for anything under 24px. Use the `-light` versions on cream, never the yellow ones. In the header, `src/scripts/logo-morph.ts` shrinks the mark as you scroll and morphs it into ∞ (lim logo_size → small = ∞); thresholds are in `src/lib/logo.ts`. Lockups (`<Lockup>`): horizontal in the blog bar, stacked on About. The vada ring (`<VadaRing>`) is the loading spinner and the 404 hero; it pulses instead of spinning with reduced motion.
 
 ## Deploying
 

@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '~/layouts/Base.astro';
-import BrushMark from '~/components/BrushMark.astro';
+import Lockup from '~/components/Lockup.astro';
 import { sections } from '~/lib/site';
 import { edition } from '~/editions/current';
 const about = (await getEntry('pages', 'about'))!;
@@ -9,7 +9,7 @@ const { Content } = await render(about);
 ---
 <Base title="About" description={about.data.summary}>
   <article class="wide page">
-    <BrushMark class="about-mark" />
+    <Lockup kind="stacked" class="about-mark" />
     <h1>About</h1>
     <div class="text"><Content /></div>
   </article>

@@ -1,5 +1,7 @@
 Vadey Loop logo kit (refresh of the loop-controller mark, December 2026)
 
+OVER-UNDER: both full versions weave at the crossing (the up-left stroke passes over). Compact and tiny stay solid.
+
 MASTERS (strokes outlined to filled shapes, so they scale and cut cleanly)
   vadey-loop-full-brush  128px and up (hero, About, social cards). Tapered broad-pen strokes, circuit node on the stem.
   vadey-loop-full      64 to 128px. Has the d-pad and buttons.
@@ -7,6 +9,11 @@ MASTERS (strokes outlined to filled shapes, so they scale and cut cleanly)
   vadey-loop-tiny      Below 24px. A clean infinity sign: lim logo_size -> 16px = ∞.
   Each comes in three colourways: default (yellow #FFCB3D + brass #F0AC45, for red or dark backgrounds),
   -light (red #7A2215 + burnt brass #B8541F, for cream, drawn 6% heavier), and -black (one colour).
+
+LOCKUPS (lockups/)
+  lockup-horizontal(-light)  compact mark + 'vadey loop' (Unbounded 700 + 300, outlined). Nav, footer, email.
+  lockup-stacked(-light)     brush mark over the wordmark. Social cards, About, title slides.
+  Text colour on red: #FBEDE2; on cream: #2A120C.
 
 COLOURS
   Paint yellow #FFCB3D · Brass #F0AC45 · Board red #7A2215 · Burnt brass #B8541F · Cream #F4D9CB
