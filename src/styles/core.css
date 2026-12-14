@@ -195,36 +195,36 @@ details.toc[open] summary::after{rotate:225deg;translate:0 0.125rem}
 @media (prefers-reduced-motion:no-preference){details.toc summary::after{transition:rotate .2s var(--ease)}}
 details.toc ul{list-style:none;margin:0;padding:0 var(--space-s) var(--space-xs)}
 details.toc a{display:block;min-height:var(--tap);padding:var(--space-xs) 0}
-.fry p,details.toc summary{font:700 var(--text-xl)/var(--lh-tight) var(--sign);color:var(--primary)}
-.graph a,details.toc a{font:400 var(--text-m)/var(--lh-ui) var(--sans);color:var(--secondary);text-decoration:none}
-:is(.graph,.toc) .open>a{color:var(--primary);font-weight:700}
-@media (hover:hover) and (pointer:fine){:is(.graph,.toc) li a:hover{color:var(--accent)}}
+.fry p,details.toc summary{font:700 var(--text-xl)/var(--lh-tight) var(--sign);color:var(--text-strong)}
+.graph a,details.toc a{font:400 var(--text-m)/var(--lh-ui) var(--sans);color:var(--text-muted);text-decoration:none}
+:is(.graph,.toc) .open>a{color:var(--text-strong);font-weight:700}
+@media (hover:hover) and (pointer:fine){:is(.graph,.toc) li a:hover{color:var(--link)}}
 @media (min-width:68.75em){
   .layout{grid-template-columns:15.625rem minmax(0,50rem);column-gap:5.625rem}
   .layout>*{grid-column:2}
-  .layout>.outline{display:block;grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:calc(var(--head) + 1.5rem);margin-top:1.5rem;
-    max-height:calc(100dvh - var(--head) - var(--foot) - 2rem);overflow-y:auto;overscroll-behavior:contain}
+  .layout>.outline{display:block;grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:calc(var(--head) + var(--space-l));margin-top:var(--space-l);
+    max-height:calc(100dvh - var(--head) - var(--foot) - var(--ring-outline));overflow-y:auto;overscroll-behavior:contain}
   details.toc{display:none}
 }
 /* The rail: ring, line and dots share one axis; headings and links share one text edge */
-.outline{--o-dot:0.8125rem;--o-axis:1rem;--o-pad:var(--space-xs);--o-line:calc(var(--lh-ui) * var(--text-m))}
+.outline{--o-dot:var(--dot-size);--o-axis:var(--space-s);--o-pad:var(--space-xs);--o-line:calc(var(--lh-ui) * var(--text-m))}
 .fry{display:flex;align-items:center;gap:var(--space-xs);margin-bottom:var(--space-xs)}
-.fry span{display:block;font:400 var(--text-s)/1.4 var(--sans);color:var(--secondary);font-variant-numeric:tabular-nums}
-.fry svg{width:2rem;height:2rem;flex:none;transform:rotate(-90deg)}
-.fry circle{fill:none;stroke:var(--dot);stroke-opacity:.45;stroke-width:8}
+.fry span{display:block;font:400 var(--text-s)/1.4 var(--sans);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.fry svg{width:var(--ring-outline);height:var(--ring-outline);flex:none;transform:rotate(-90deg)}
+.fry circle{fill:none;stroke:var(--border-strong);stroke-opacity:.45;stroke-width:8}
 .fry .done{stroke:var(--ring-done);stroke-opacity:1;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--done,0))}
 /* The closed contents card shows the same ring and how far you've read */
 summary .fry{margin:0 0 0 auto;gap:var(--space-2xs)}
-summary .fry svg{width:1.75rem;height:1.75rem}
+summary .fry svg{width:var(--ring-card);height:var(--ring-card)}
 .graph{list-style:none;margin:0;padding:0;position:relative}
-.graph::before{content:"";position:absolute;top:calc(var(--o-pad) + var(--o-line) / 2);bottom:calc(var(--o-pad) + var(--o-line) / 2);left:calc(var(--o-axis) - var(--stroke-1) / 2);width:var(--stroke-1);background:var(--dot)}
+.graph::before{content:"";position:absolute;top:calc(var(--o-pad) + var(--o-line) / 2);bottom:calc(var(--o-pad) + var(--o-line) / 2);left:calc(var(--o-axis) - var(--stroke-1) / 2);width:var(--stroke-1);background:var(--border-strong)}
 .graph li{position:relative}
 .graph a{display:block;padding:var(--o-pad) 0 var(--o-pad) var(--tap)}
 .graph a:focus-visible{outline-offset:calc(-1 * var(--stroke-2))}
 .graph a::before{content:"";box-sizing:border-box;position:absolute;top:calc(var(--o-pad) + (var(--o-line) - var(--o-dot)) / 2);left:calc(var(--o-axis) - var(--o-dot) / 2);
-  width:var(--o-dot);height:var(--o-dot);border:var(--stroke-2) solid var(--dot);border-radius:var(--radius-round);background:var(--theme)}
-.graph .read>a::before{background:var(--dot)}
-.graph .open>a::before{border:var(--stroke-3) solid var(--vada);background:var(--theme)}
+  width:var(--o-dot);height:var(--o-dot);border:var(--stroke-2) solid var(--border-strong);border-radius:var(--radius-round);background:var(--surface-page)}
+.graph .read>a::before{background:var(--border-strong)}
+.graph .open>a::before{border:var(--stroke-3) solid var(--highlight);background:var(--surface-page)}
 
 /* The bill (post facts). Its look is the edition's; its layout is core. */
 .slip{position:relative;max-width:37.5rem;margin:1rem 0 1.25rem;padding:1.125rem 1.75rem 1.25rem}
