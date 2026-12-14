@@ -92,7 +92,7 @@ async function run(browser, base, pages, { theme = 'light', width, height = 800,
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     // With motion on, measure once the entrances have finished
-    if (context.reducedMotion === 'no-preference') await page.waitForTimeout(1500);
+    if (context.reducedMotion === 'no-preference') await page.waitForTimeout(4000);
     // Nobody taps paper
     for (const p of await page.evaluate(inspect, { MAY_SCROLL_X, MIN_TAP: media === 'print' ? 0 : MIN_TAP })) problems.push(`${path} ${label}: ${p}`);
   }

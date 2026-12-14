@@ -7,6 +7,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const editions = fileURLToPath(new URL('../src/editions/', import.meta.url));
 
+// The brand SVGs are coloured through these, so no edition may be without them (src/components/BrandSvg.astro)
+const BRAND = ['--ring-ink', '--ring-dot', '--lockup-word', '--paint'];
+
 /** Names of the custom properties an edition declares, in its tokens and fonts files. */
 export function tokenNames(dir) {
   const css = ['tokens.css', 'fonts.css'].map((f) => join(dir, f)).filter(existsSync).map((f) => readFileSync(f, 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -15,10 +18,10 @@ export function tokenNames(dir) {
 
 export function checkTokens(root = editions) {
   const [first, ...rest] = readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
-  const want = tokenNames(join(root, first));
-  return rest.flatMap((name) => {
+  const want = new Set([...BRAND, ...tokenNames(join(root, first))]);
+  return [first, ...rest].flatMap((name) => {
     const have = tokenNames(join(root, name));
-    return [...want].filter((t) => !have.has(t)).map((t) => `src/editions/${name}: missing ${t} (defined by ${first})`);
+    return [...want].filter((t) => !have.has(t)).map((t) => `src/editions/${name}: missing ${t}`);
   });
 }
 

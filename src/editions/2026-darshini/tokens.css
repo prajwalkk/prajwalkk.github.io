@@ -40,7 +40,7 @@
   --stroke-1:.0625rem;--stroke-2:.125rem;--stroke-3:.25rem;
   --border-chip:var(--border-strong);
   /* Sizes: the smallest tap target, and the hero terminal (fixed, so nothing below it moves) */
-  --tap:2.75rem;--term-height:27rem;--term-min:18rem;
+  --tap:2.75rem;--shot-pad:.375rem;--term-height:27rem;--term-min:18rem;
   --rule-strong:var(--stroke-2) solid var(--text-strong);--rule-soft:var(--stroke-1) solid var(--border-subtle);
   /* Motion and layout */
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -49,7 +49,6 @@
   --dur-0:.2s;--dur-1:.35s;--dur-2:.6s;--dur-blink:1s;
   --z-sticky:20;--z-overlay:30;
   /* Depth: neutral black only; a tinted shadow reads as a glow on the dark theme */
-  --elev-1:0 .25rem .75rem rgb(0 0 0/.22);
   --elev-2:0 1rem 2.5rem rgb(0 0 0/.25);
   --elev-3:0 1.5rem 4rem rgb(0 0 0/.35);
   --elev-key:0 .1875rem 0 rgb(0 0 0/.5);--elev-key-down:0 .0625rem 0 rgb(0 0 0/.5);

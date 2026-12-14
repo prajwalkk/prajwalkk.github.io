@@ -77,10 +77,11 @@ test('media queries use the listed widths only', () => {
 
 test('every edition defines every token of the first one', () => {
   const dir = mkdtempSync(join(tmpdir(), 'editions-'));
-  for (const [name, css] of [['2026-a', ':root{--x:1;--y:2}'], ['2027-b', ':root{--x:3}']]) {
+  const brand = ':root{--ring-ink:0;--ring-dot:0;--lockup-word:0;--paint:0;';
+  for (const [name, css] of [['2026-a', `${brand}--x:1;--y:2}`], ['2027-b', `${brand}--x:3}`]]) {
     mkdirSync(join(dir, name));
     writeFileSync(join(dir, name, 'tokens.css'), css);
   }
-  assert.deepEqual(checkTokens(dir), ['src/editions/2027-b: missing --y (defined by 2026-a)']);
+  assert.deepEqual(checkTokens(dir), ['src/editions/2027-b: missing --y']);
   rmSync(dir, { recursive: true });
 });

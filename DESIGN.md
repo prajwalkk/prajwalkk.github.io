@@ -83,12 +83,20 @@ Every size, space, radius, stroke, shadow and time comes from the edition's `tok
 | Space | `--space-3xs` .25, `2xs` .5, `xs` .75, `s` 1, `m` 1.25, `l` 1.5, `xl` 2, `2xl` 3, `3xl` 4.5rem |
 | Corners | `--radius-s` .25, `--radius-m` .5, `--radius-l` .75rem, `--radius-round` |
 | Lines | `--stroke-1` .0625, `--stroke-2` .125, `--stroke-3` .25rem; `--rule-strong`, `--rule-soft` |
-| Depth | `--elev-1` to `--elev-3`, `--elev-key`; shades `--shade-1` to `--shade-3`, `--sheen` |
+| Depth | `--elev-2`, `--elev-3`, `--elev-key`; shades `--shade-1` to `--shade-3`, `--sheen` |
 | Motion | `--dur-0` .2s, `--dur-1` .35s, `--dur-2` .6s, `--dur-blink`, `--ease` |
 | Layers | `--z-sticky`, `--z-overlay` |
 | Layout | `--container`, `--container-pad`, `--measure-prose`, `--measure-ui`, `--tap` (2.75rem), and the component sizes listed after them |
 
 Fonts are the three roles `--sign`, `--sans` and `--mono`, declared with their files in the edition's `fonts.css`.
+
+Rules of the system:
+
+- Light and dark differ in token values only. A component doesn't restyle itself under `[data-theme=dark]` (swapping the toggle's icon is the one exception).
+- One component per job: `PostCard`, `Chip` (chips and pills), `BlogHeader`, the outline. A page picks a variant; it doesn't restyle one.
+- Decoration (shadows, textures, mask edges, gradients) belongs in the edition's `edition.css`, so next year can drop it.
+- The brand tokens `--ring-ink`, `--ring-dot`, `--lockup-word` and `--paint` colour the brand SVGs. Every edition needs them.
+- Anything that needs a rule broken is asked first and written down here in the same pull request.
 
 | Token | rem | Line height | Use |
 |---|---|---|---|

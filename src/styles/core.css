@@ -4,7 +4,7 @@
   @view-transition{navigation:auto}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-1)}
 }
-*{box-sizing:border-box;min-width:0}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--head) + var(--space-s));scroll-padding-bottom:var(--foot);-webkit-text-size-adjust:100%}
 /* Large screens: every size is in rem, so one rule scales the whole site. max() keeps a larger user setting. */
 @media (min-width:120em){html{font-size:max(100%,calc(100vw / 120))}}
@@ -18,7 +18,7 @@ p{margin:0}
 a{color:var(--link)}
 img{max-width:100%;height:auto}
 ::selection{background:var(--highlight);color:var(--select-ink)}
-:focus-visible{outline:var(--stroke-2) solid var(--link);outline-offset:var(--focus-offset);border-radius:var(--radius-s)}
+:focus-visible{outline:var(--stroke-2) solid var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--radius-s)}
 [tabindex="-1"]:focus{outline:none}
 .wide{max-width:calc(var(--container) + 2 * var(--container-pad));margin:0 auto;padding-inline:max(var(--space-l),env(safe-area-inset-left))}
 code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface-tint);padding:var(--code-pad);border-radius:var(--radius-s);overflow-wrap:anywhere}
@@ -29,7 +29,7 @@ code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface
 
 /* Header */
 .header{position:sticky;top:0;z-index:var(--z-sticky);view-transition-name:header}
-.header :focus-visible,.board :focus-visible,.floor :focus-visible{outline-color:var(--accent-on-board)}
+.header :focus-visible,.board :focus-visible,.floor :focus-visible{outline-color:var(--focus-ring-on-board)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--space-l);min-height:var(--head)}
 .logo{display:flex;align-items:center;gap:var(--space-3xs)}
 .logo a{display:inline-flex;align-items:center;column-gap:var(--space-2xs);min-height:var(--tap);font:700 var(--text-h3)/1 var(--sign);letter-spacing:var(--track-tight);color:var(--text-on-board);text-decoration:none}
