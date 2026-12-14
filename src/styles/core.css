@@ -71,6 +71,9 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .sections a{display:block;min-height:2.75rem;line-height:1.35;font-weight:700;color:var(--chalk);text-decoration:none}
 .sections span{display:block;font-size:0.875rem;font-weight:400;color:var(--paint)}
 
+/* No single word left on a last line */
+.hero p,.story p,.story dd,.comments>p{text-wrap:pretty}
+
 /* Terminal-prompt buttons: "> see-my-work _" */
 .cta{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.75rem!important}
 .cta a{display:inline-flex;align-items:center;gap:0.5rem;min-height:2.75rem;padding:0 1rem;border-radius:0.25rem;font:700 0.9375rem/1 var(--mono);text-decoration:none;color:var(--paint);background:rgb(0 0 0/.22)}
@@ -93,7 +96,7 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .tin label{color:var(--paint)}
 .tin input{flex:1;min-height:2.75rem;border:0;background:transparent;color:var(--term-ink);font:400 1rem/1 var(--mono);caret-color:var(--paint)}
 .tin input:focus-visible{outline:none}
-.tin:focus-within{box-shadow:inset 0 0.125rem 0 var(--board-line)}
+.tin:focus-within{box-shadow:inset 0 0.125rem 0 var(--paint)}
 .tin input::placeholder{color:var(--term-placeholder)}
 
 /* Lists of posts */
@@ -337,9 +340,9 @@ html{scrollbar-color:var(--dot) var(--theme)}
   .serving{display:block}
   .serving :is(h2,h3){font-size:1.5625rem}
   .serving p{margin:0.5rem 0}
-  .serving ul{text-align:left}
-  .serving li{display:inline}
-  .serving li+li::before{content:" · "}
+  .serving ul{display:flex;flex-wrap:wrap;align-items:center;column-gap:0.4em;text-align:left}
+  .serving li{white-space:nowrap}
+  .serving li:not(:last-child)::after{content:"·";margin-left:0.4em}
   .post{padding-top:0.75rem}
   .post-title{font-size:1.875rem}
   .text{font-size:1.0625rem}
