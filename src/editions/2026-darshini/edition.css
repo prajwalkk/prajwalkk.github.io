@@ -4,6 +4,9 @@
 .header,.board,.blogbar{background:var(--board);color:var(--chalk)}
 .header{box-shadow:0 0.25rem 0.75rem rgb(var(--shadow)/.22)}
 
+/* The mark on the board is always yellow */
+.board{--ring-ink:#FFCB3D;--ring-dot:#F0AC45}
+
 /* The printed bill: post facts on white paper with torn zigzag edges */
 .bill{filter:drop-shadow(0 0.3125rem 0.4375rem rgb(60 40 0/.18))}
 .slip{background:var(--slip);color:var(--slip-ink);font:400 0.9688rem/1.5 var(--mono);transform-origin:top center;
