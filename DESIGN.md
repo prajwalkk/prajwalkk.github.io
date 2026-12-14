@@ -59,6 +59,8 @@ Three families, self-hosted from `public/fonts/` under the SIL OFL:
 
 No other fonts. Don't bring back Atkinson Hyperlegible or Anek Latin.
 
+`public/fonts/anek-kannada.woff2` is subsetted to ವಡೆ (2.5 KB, down from 108 KB). `check:site` fails on any other Kannada letter. To add one, subset the full Anek Kannada font again with fontTools, and keep U+0CBC or the vowel signs stop joining: `pyftsubset full.woff2 --flavor=woff2 --layout-features='*' --layout-scripts='*' --text='ವಡೆ' --unicodes=U+0CBC`. Look at the result.
+
 ### Type scale
 
 Sizes come from the edition's `tokens.css`. Don't add one-off sizes.
@@ -74,7 +76,7 @@ Sizes come from the edition's `tokens.css`. Don't add one-off sizes.
 | `--text-s` | 0.875 | | Mono meta, chips, code, captions |
 | `--text-xs` | 0.8125 | | Pills and footer small print |
 
-Prose is at most `--measure-prose` (66ch) wide. Mono is for code, labels and slugs, never for item titles.
+From 120em, one rule on `html` scales every rem with the window. Prose is at most `--measure-prose` (66ch) wide. Mono is for code, labels and slugs, never for item titles.
 
 ## 4. Buttons and links
 
@@ -103,12 +105,18 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 - GSAP 3 + ScrollTrigger (`src/scripts/motion.ts`), cross-document View Transitions, and CSS for small things.
 - **Every motion has an intent and plays once:** entrances, the bill printing, the ring filling as you read, the theme spreading from its switch, and the nav mark morphing. Only loaders loop.
 - **Reduced motion:** every animation goes behind `prefers-reduced-motion: no-preference` (`gsap.matchMedia`) or has a reduce fallback. The paint-on shows the finished mark, the vada ring pulses instead of spinning, the terminal prints instantly, and the cursors don't blink.
-- Hover effects are for mice only (`@media (hover:hover) and (pointer:fine)`). Taps get an instant press state, so nothing sticks after a tap.
+- Hover effects are for mice only (`@media (hover:hover) and (pointer:fine)`). Everything you can press gets an instant press state, so nothing sticks after a tap. The hero's buttons only fade in: nothing you might click moves while the page loads.
 
 ## 7. Layout and accessibility
 
 - **Relative units only:** rem, em, %, ch and vw, never px in CSS, so everything follows the reader's text size. The one exception is SVG geometry.
 - **WCAG 2.1 AA:** tap targets of at least 2.75rem (44px), visible focus rings, a skip link, real headings in order, alt text on every picture, and `aria-current` on the active menu item.
+- **Headings:** h1 once, h2 for sections and post cards, h3 for Work projects and Resume roles.
+- **The "On this page" list** is one design in two shapes: a rail from 68.75em (one axis for ring, line and dots; capped to the window and scrolls by itself) and a closed card with a chevron below it.
+- **Short windows** (37.5em tall or less, including 200% zoom): neither bar is pinned.
+- **Without scripts:** the hero mark shows, and the terminal prints its intro as plain text.
+- **Forced colours** map the brand marks to `CanvasText`. **Print** drops bars and controls, shows everything an animation would hide, uses the light theme and writes out link addresses.
+- **Pictures** are never drawn wider than their file and ship 500, 1000 and 1500px versions; add originals at least 1500px wide where you can.
 - **Phones first:** there's no sideways scroll down to 320px, and on short landscape screens both bars scroll away. The one row that scrolls on its own is the section chips below 48em.
 - **Scrollbar:** `scrollbar-gutter: stable`, so nothing shifts between short and long pages.
 - **Footer:** the floor follows the page in a wrapped row, with the copyright line at every width. From 64em it stays pinned to the bottom.
@@ -116,9 +124,9 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 - **Dividers:** `--rule-strong` under a list page's header, `--rule-soft` between items.
 - **Work and Resume** share one grid (`.row`): dates, or status and place, in a 10rem column on the left; one column below 48em with that line first.
 - **One post card** (`PostCard.astro`, `.card`): `--entry` fill, soft edge, `--radius-l`, h3 title. Home uses `compact` (no cover); `/blog/`, sections and tags show the cover, beside the text from 64em and above it below.
-- **Blog lists** (`/blog/`, sections, tags): an editorial header (title, standfirst, lockup at the right from 64em, above the title below), post cards, then "Fresh batches via RSS". `/blog/` and section pages have the section chips: on `/blog/` they filter in place (plain links without JavaScript), on a section page the current one is selected and the rest are links. A section gets a chip and a sitemap entry only once it has a post. Tag pages end with chips for related tags; `/tags/` lists the post titles under each tag.
+- **Blog lists** (`/blog/`, sections, tags): an editorial header (title, standfirst, lockup at the right from 64em, above the title below), post cards, then "Fresh batches via RSS". `/blog/` and section pages have the section chips: on `/blog/` they filter in place (plain links without JavaScript), on a section page the current one is selected and the rest are links. A section gets a chip and a sitemap entry only once it has a post; until then its page offers the newest post. Tag pages end with chips for related tags; `/tags/` lists the post titles under each tag.
 - **Post facts** sit in one wrapping line, in cards and under a post's description: date and read time in muted mono, then a section chip and a status pill.
-- **A post page:** a quiet "« All posts" link, title, description, facts, the cover, a two-line bill strip (status and who it's written for), the text, then the full bill (status, audience, what it was tested with, when it was updated and the Markdown link). Below 68.75em the closed "On this page" card shows the reading ring.
+- **A post page:** a quiet "« All posts" link, title, description, facts, the cover, a two-line bill strip (status and who it's written for), the text, then the full bill (status, audience, what it was tested with, when it was updated and the Markdown link). The closed contents card shows the reading ring.
 - **Pictures on paper:** a picture on its own line becomes a figure, with the caption below giving author, licence and source. A tall picture floats beside its text from 64em. `<Shelf>` lines several up at one height.
 - **Code blocks:** a file tab (`title="…"`), the language, line numbers that never get copied, highlighted and diff lines, and a Copy button.
 

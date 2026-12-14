@@ -4,9 +4,8 @@
 import { Image } from 'astro:assets';
 import PostMeta from './PostMeta.astro';
 import { type Post, href, sectionSlug, vtName } from '~/lib/posts';
-// Titles are h2 under a page's h1, and h3 when the list has its own h2 (home).
-interface Props { post: Post; compact?: boolean; cover?: boolean; eager?: boolean; heading?: 'h2' | 'h3' }
-const { post, compact = false, cover = !compact, eager = false, heading: H = 'h2' } = Astro.props;
+interface Props { post: Post; compact?: boolean; cover?: boolean; eager?: boolean }
+const { post, compact = false, cover = !compact, eager = false } = Astro.props;
 const picture = cover ? post.data.cover : undefined;
 ---
 <article class:list={['card', 'entry', { compact, pictured: picture }]} data-section={sectionSlug(post)}>
@@ -16,7 +15,7 @@ const picture = cover ? post.data.cover : undefined;
     </a>
   )}
   <div>
-    <H><a href={href(post)} style={`view-transition-name:${vtName(post)}`}>{post.data.title}</a></H>
+    <h2><a href={href(post)} style={`view-transition-name:${vtName(post)}`}>{post.data.title}</a></h2>
     <p>{post.data.description}</p>
     <PostMeta post={post} />
   </div>

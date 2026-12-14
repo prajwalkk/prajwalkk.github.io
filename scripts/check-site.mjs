@@ -35,6 +35,9 @@ export function visibleText(html) {
 
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'))?.slice(2).find((v) => v !== undefined);
 
+// public/fonts/anek-kannada.woff2 holds only these letters. To add one, subset the full font again (DESIGN.md §3).
+const KANNADA = new Set('ವಡೆ');
+
 /** Problems in one page's HTML. Pure, so the tests can call it. */
 export function checkHtml(html, allow = new Set()) {
   const problems = [];
@@ -57,6 +60,8 @@ export function checkHtml(html, allow = new Set()) {
   for (const e of emails(html)) say(`email address "${e}" (DESIGN.md §8).`);
 
   const text = visibleText(html);
+  const missing = [...new Set(text.match(/[\u0C80-\u0CF3]/g))].filter((c) => !KANNADA.has(c));
+  if (missing.length) say(`Kannada letter(s) ${missing.join(' ')} are not in the subsetted font (DESIGN.md §3).`);
   for (const m of monetisation(text)) say(`"${m}": no ads, affiliate links, sponsorships or tip jars (DESIGN.md §8).`);
   for (const a of americanisms(text, allow)) say(`"${a.word}": British spelling is "${a.british}" (DESIGN.md §8).`);
   return problems;

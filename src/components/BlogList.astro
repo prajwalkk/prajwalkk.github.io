@@ -2,10 +2,10 @@
 // A list of post cards, with a line for when there is nothing in it.
 import PostCard from './PostCard.astro';
 import type { Post } from '~/lib/posts';
-interface Props { posts: Post[]; compact?: boolean; heading?: 'h2' | 'h3' }
-const { posts, compact = false, heading = 'h2' } = Astro.props;
+interface Props { posts: Post[]; compact?: boolean }
+const { posts, compact = false } = Astro.props;
 ---
 <div class="cards">
-  {posts.map((p, i) => <PostCard post={p} compact={compact} heading={heading} eager={i === 0} />)}
+  {posts.map((p, i) => <PostCard post={p} compact={compact} eager={i === 0} />)}
 </div>
 <p class="empty" id="none" hidden={posts.length > 0}>Nothing served here yet. The batter is resting.</p>

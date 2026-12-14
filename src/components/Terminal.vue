@@ -5,7 +5,7 @@ import { nextTick, onMounted, ref } from 'vue';
 interface Link { title: string; href: string }
 const props = defineProps<{ posts: Link[]; host: string }>();
 
-type Line = { kind: 'cmd' | 'out' | 'muted' | 'links'; text?: string; links?: Link[] };
+type Line = { kind: 'cmd' | 'out' | 'muted' | 'links' | 'help'; text?: string; links?: Link[] };
 const lines = ref<Line[]>([]);
 const typing = ref('');
 const cmd = ref('');
@@ -14,9 +14,15 @@ const out = ref<HTMLElement>();
 const scroll = () => nextTick(() => { if (out.value) out.value.scrollTop = out.value.scrollHeight; });
 const say = (l: Line) => { lines.value.push(l); scroll(); };
 
+const help = [
+  ['whoami', 'who I am'], ['ls posts', 'my blog posts'], ['ls work', 'things I have built'], ['resume', 'open the resume'],
+  ['stack', 'what this site runs on'], ['uname -a', 'about the Pi it is built for'], ['theme', 'switch light or dark'], ['clear', 'empty this screen'],
+];
+const whoami = 'prajwal (prajwalkk): AI inference engineer, Amazon SageMaker.\nPreviously: Amazon Games.\nBlogs as Vadey Loop: tech, ideas, life and opinions.';
+
 const cmds: Record<string, () => Line | null> = {
-  help: () => ({ kind: 'muted', text: 'whoami  ls posts  ls work  resume  stack  uname -a  theme  clear' }),
-  whoami: () => ({ kind: 'out', text: 'prajwal (prajwalkk): AI inference engineer, Amazon SageMaker.\nPreviously: Amazon Games.\nBlogs as Vadey Loop: tech, ideas, life and opinions.' }),
+  help: () => ({ kind: 'help' }),
+  whoami: () => ({ kind: 'out', text: whoami }),
   'ls posts': () => (props.posts.length ? { kind: 'links', links: props.posts } : { kind: 'muted', text: 'No posts yet. The batter is resting.' }),
   'ls work': () => ({ kind: 'links', links: [{ title: 'multi-tenant-lora  sticky-routing  big-file-ingest  vadey-loop', href: '/work/' }] }),
   resume: () => { location.href = '/resume/'; return { kind: 'muted', text: 'opening resume…' }; },
@@ -63,9 +69,12 @@ onMounted(() => {
     <svg class="steam" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 58c-8-10 8-16 0-28s8-18 0-28" /><path d="M60 58c-8-10 8-16 0-28s8-18 0-28" /><path d="M100 58c-8-10 8-16 0-28s8-18 0-28" /></svg>
     <div class="tbar"><span>prajwal@{{ host }}</span><span>~</span></div>
     <div ref="out" class="tout" aria-live="polite">
+      <!-- What the intro would type, for when scripts are off -->
+      <div class="nojs"><div><span class="p">$</span> whoami</div><div>{{ whoami }}</div><div><span class="p">$</span> ls posts</div><div><a v-for="p in posts" :key="p.href" :href="p.href">{{ p.title }}<br></a></div></div>
       <template v-for="(l, i) in lines" :key="i">
         <div v-if="l.kind === 'cmd'"><span class="p">$</span> {{ l.text }}</div>
         <div v-else-if="l.kind === 'links'"><a v-for="p in l.links" :key="p.href" :href="p.href">{{ p.title }}<br></a></div>
+        <dl v-else-if="l.kind === 'help'" class="help"><template v-for="[name, what] in help" :key="name"><dt>{{ name }}</dt><dd>{{ what }}</dd></template></dl>
         <div v-else :class="l.kind === 'muted' ? 'm' : ''">{{ l.text }}</div>
       </template>
       <div v-if="typing" aria-hidden="true"><span class="p">$</span> {{ typing }}</div>

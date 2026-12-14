@@ -22,10 +22,15 @@ const jobs = [
     <h1 id="h">Resume</h1>
     <p class="sub">Nine years of making systems faster: performance engineering, then games, then AI inference.</p>
     <p class="cta actions"><a href="https://www.linkedin.com/in/prajwalkkammardi/" target="_blank" rel="noopener">LinkedIn</a></p>
-    <div class="rows">
-      {jobs.map((j) => (
-        <div class:list={['row', 'job', { edu: j.edu }]}><span class="when">{j.when}</span><div><h2>{j.role}</h2><p class="org">{j.org}</p>{j.points.length > 0 && <ul>{j.points.map((p) => <li>{p}</li>)}</ul>}</div></div>
-      ))}
-    </div>
+    {[{ title: 'Experience', edu: false }, { title: 'Education', edu: true }].map((group) => (
+      <>
+        <h2 class="group">{group.title}</h2>
+        <div class="rows">
+          {jobs.filter((j) => Boolean(j.edu) === group.edu).map((j) => (
+            <div class:list={['row', 'job', { edu: j.edu }]}><span class="when">{j.when}</span><div><h3>{j.role}</h3><p class="org">{j.org}</p>{j.points.length > 0 && <ul>{j.points.map((p) => <li>{p}</li>)}</ul>}</div></div>
+          ))}
+        </div>
+      </>
+    ))}
   </section>
 </Base>

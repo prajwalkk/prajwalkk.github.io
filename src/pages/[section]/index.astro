@@ -4,6 +4,7 @@ import Base from '~/layouts/Base.astro';
 import BlogHeader from '~/components/BlogHeader.astro';
 import Filters from '~/components/Filters.astro';
 import BlogList from '~/components/BlogList.astro';
+import PostCard from '~/components/PostCard.astro';
 import { sections, site } from '~/lib/site';
 import { getPosts } from '~/lib/posts';
 import { edition } from '~/editions/current';
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props;
 const posts = await getPosts(s.slug);
+const latest = posts.length ? undefined : (await getPosts())[0];
 const k = edition.kitchen[s.slug];
 ---
 <Base title={`${s.title} | ${site.blog}`} description={s.about} image={og.blog} feed={{ title: `${site.blog}: ${s.title}`, href: `/${s.slug}/index.xml` }}>
@@ -21,7 +23,8 @@ const k = edition.kitchen[s.slug];
     <Filters current={s.slug} />
     <div class="ruled">
       <BlogList posts={posts} />
+      {latest && <PostCard post={latest} compact />}
     </div>
-    <p class="fresh"><a class="util" href={`/${s.slug}/index.xml`}>Fresh batches via RSS</a></p>
+    <p class="fresh"><a class="util" href={posts.length ? `/${s.slug}/index.xml` : '/index.xml'}>Fresh batches via RSS</a></p>
   </section>
 </Base>

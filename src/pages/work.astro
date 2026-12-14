@@ -14,12 +14,13 @@ const projects: { name: string; text: string; chips: string[]; status: StatusKey
   <section class="wide page" aria-labelledby="h">
     <h1 id="h">Work</h1>
     <p class="sub">Things I’ve built, at work and for fun. Side projects are coming; write-ups will follow on the blog.</p>
+    <h2 class="group">Projects</h2>
     <div class="rows">
       {projects.map((p) => (
         <article class="row proj">
           <div class="when"><Ring status={p.status} project /><span>{p.at}</span></div>
           <div>
-            <h2>{p.name}</h2>
+            <h3>{p.name}</h3>
             <p>{p.text}</p>
             <ul class="pills" aria-label="Built with">{p.chips.map((c) => <li class="pill">{c}</li>)}</ul>
             {p.source && <p class="links"><a class="util" href={p.source} target="_blank" rel="noopener">Source</a></p>}

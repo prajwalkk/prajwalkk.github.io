@@ -26,6 +26,12 @@ export default function rehypeFigures() {
       const props = { className: ['photo'] };
       if (dim?.width) props.style = `--w:${dim.width};--h:${dim.height}`;
       if (dim?.height > dim?.width) props.className.push('portrait');
+      if (dim?.width) {
+        // Drawn width in rem at most (core.css): the text column, the file itself, or 26.25rem tall
+        const drawn = Math.round(Math.min(46, dim.width / 16, (dim.width / dim.height) * 26.25) * 10) / 10;
+        img.properties.widths = [500, 1000, 1500].filter((w) => w < dim.width).concat(Math.min(dim.width, 1500));
+        img.properties.sizes = `(max-width: 37.5em) 100vw, (min-width: 120em) ${Math.round((drawn / 120) * 100)}vw, ${drawn}rem`;
+      }
       parent.children[i] = el('figure', props, [img, ...(caption ? [el('figcaption', {}, inlineLinks(curl(String(caption))))] : [])]);
       return false;
     });
