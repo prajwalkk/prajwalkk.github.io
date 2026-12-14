@@ -1,17 +1,48 @@
 ---
 import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
-import BlogBar from '~/components/BlogBar.astro';
-import PostList from '~/components/PostList.astro';
+import BlogHeader from '~/components/BlogHeader.astro';
+import Filters from '~/components/Filters.astro';
+import BlogList from '~/components/BlogList.astro';
 import { site } from '~/lib/site';
 import { getPosts } from '~/lib/posts';
 const posts = await getPosts();
 ---
 <Base title={site.blog} description={site.blogDescription} image={og.blog}>
-  <BlogBar current="blog" />
   <section class="wide counter" aria-labelledby="all">
-    <h1 id="all">All posts</h1>
-    <p class="sub">Fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping. <a href="/tags/">Browse by tag</a>.</p>
-    <PostList posts={posts} />
+    <BlogHeader id="all" title="All posts">Fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping. <a href="/tags/">Browse by tag</a>.</BlogHeader>
+    <!-- Without JavaScript each filter is a plain link to its section page -->
+    <Filters />
+    <p class="sr" id="shown" role="status"></p>
+    <BlogList posts={posts} lead />
+    <p class="fresh"><a href="/index.xml">Fresh batches via RSS</a></p>
   </section>
 </Base>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const filters = document.querySelector('.filters');
+  filters?.addEventListener('click', (event) => {
+    const e = event as MouseEvent;
+    const picked = (e.target as Element).closest<HTMLAnchorElement>('a[data-filter]');
+    // New-tab clicks still go to the section page
+    if (!picked || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+
+    filters.querySelectorAll('a').forEach((a) => a.removeAttribute('aria-current'));
+    picked.setAttribute('aria-current', 'true');
+
+    const move = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('.entry').forEach((post) => {
+      post.hidden = picked.dataset.filter !== 'all' && post.dataset.section !== picked.dataset.filter;
+      if (post.hidden) return;
+      count++;
+      if (move) post.animate([{ opacity: 0, translate: '0 0.75rem' }, { opacity: 1, translate: '0 0' }], { duration: 250, easing: 'ease-out' });
+    });
+    document.getElementById('none')!.hidden = count > 0;
+    document.getElementById('shown')!.textContent = `${count} ${count === 1 ? 'post' : 'posts'} shown`;
+    ScrollTrigger.refresh();
+  });
+</script>

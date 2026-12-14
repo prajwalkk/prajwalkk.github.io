@@ -1,0 +1,13 @@
+---
+// A post's facts on one line: date and read time, then section and status chips.
+import Ring from './Ring.astro';
+import { edition } from '~/editions/current';
+import { type Post, section, sectionSlug, longDate, minutes } from '~/lib/posts';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<ul class="meta">
+  <li class="when"><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time> · {minutes(post)} min read</li>
+  <li><a href={`/${sectionSlug(post)}/`}><span class="chip">{section(post)?.title} · {edition.kitchen[sectionSlug(post)]?.name}</span></a></li>
+  <li><span class="chip"><Ring status={post.data.status} /></span></li>
+</ul>

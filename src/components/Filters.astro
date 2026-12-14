@@ -1,0 +1,15 @@
+---
+// Section chips. Plain links; /blog/ also filters its list in place with them.
+import { sections } from '~/lib/site';
+import { edition } from '~/editions/current';
+interface Props { current?: string }
+// No current means "All", on /blog/
+const { current } = Astro.props;
+const here = current ? 'page' : 'true';
+---
+<nav class="filters" aria-label={current ? 'Blog sections' : 'Filter posts by section'}>
+  <ul>
+    <li><a href="/blog/" data-filter="all" aria-current={current ? undefined : here}>All</a></li>
+    {sections.map((s) => <li><a href={`/${s.slug}/`} data-filter={s.slug} title={edition.kitchen[s.slug]?.why} aria-current={current === s.slug ? here : undefined}>{s.title} · {edition.kitchen[s.slug]?.name}</a></li>)}
+  </ul>
+</nav>

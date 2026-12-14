@@ -17,5 +17,5 @@ const links = [...site.social.map((s) => ({ ...s, me: true })), { name: 'rss', l
       <li><a href={l.url} rel={l.me ? 'me noopener' : undefined} target={l.me ? '_blank' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[l.name]} /></svg><span>{l.label}</span></a></li>
     ))}
   </ul>
-  <p><span>© {new Date().getFullYear()} <BrandSvg svg={brand.pkHorizontal} class="lockup" label="prajwalkk" /> · {site.blog} · ವಡೆ</span><a href="/about/#edition">{edition.year} edition: {edition.name}</a><span class="credit">Built with <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a></span></p>
+  <p><span>© {new Date().getFullYear()} <span class="sr">prajwalkk</span><BrandSvg svg={brand.pkHorizontal} class="lockup" /> · {site.blog} · ವಡೆ</span><a href="/about/#edition">{edition.year} edition: {edition.name}</a><span class="credit">Built with <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a></span></p>
 </footer>

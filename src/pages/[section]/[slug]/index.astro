@@ -2,12 +2,12 @@
 import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
-import BlogBar from '~/components/BlogBar.astro';
+import PostMeta from '~/components/PostMeta.astro';
 import VadaRing from '~/components/VadaRing.astro';
 import { og } from '~/lib/brand';
 import { site } from '~/lib/site';
 import { edition } from '~/editions/current';
-import { type Post, getPosts, href, section, sectionSlug, longDate, minutes, vtName } from '~/lib/posts';
+import { type Post, getPosts, href, section, longDate, minutes, vtName } from '~/lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -34,7 +34,6 @@ const ld = {
 ---
 <Base title={d.title} description={d.description} image={cover ?? og.blog} type="article" published={d.date} modified={d.updated} tags={d.tags} jsonld={ld}
   feed={{ title: `${site.blog}: ${sec.title}`, href: `/${sec.slug}/index.xml` }}>
-  <BlogBar current={sectionSlug(post)} />
   <article class="wide post" aria-labelledby="pt">
     <div class="layout">
       {toc.length > 1 && (
@@ -46,10 +45,11 @@ const ld = {
           <ul class="graph" id="graph">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </nav>
       )}
-      <div class="crumbs"><a href="/blog/">{site.blog}</a> » <a href={`/${sec.slug}/`}>{sec.title}</a></div>
+      <div class="crumbs"><a href="/blog/">« All posts</a></div>
       <header>
         <h1 class="post-title" id="pt" style={`view-transition-name:${vtName(post)}`}>{d.title}</h1>
         <p class="desc">{d.description}</p>
+        <PostMeta post={post} />
       </header>
       <div class="bill"><section class="slip" aria-label="About this post">
         <header><b>{edition.billTitle}</b><time datetime={d.date.toISOString()}>{longDate(d.date)}</time></header>

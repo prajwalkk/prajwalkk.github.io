@@ -48,9 +48,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   // The bill prints out of the till
   if (has('.slip')) gsap.from('.slip', { clipPath: 'inset(0 0 100% 0)', y: -12, duration: 1.4, ease: 'steps(14)', delay: 0.2 });
 
-  // Blog bar: kitchen names flip in under the plain names
-  if (has('.bb-menu a span')) gsap.from('.bb-menu a span', { rotateX: -90, opacity: 0, transformOrigin: '50% 0', duration: 0.8, ease, stagger: 0.12, delay: 0.3 });
-
   // Code: lines slide in from the left, highlighted lines glow once
   all('.text .code').forEach((block) => {
     const st = { trigger: block, start: 'top 85%', once: true };
