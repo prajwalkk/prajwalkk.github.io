@@ -74,5 +74,6 @@ onMounted(() => {
       <label for="tcmd">$</label>
       <input id="tcmd" v-model="cmd" spellcheck="false" autocapitalize="off" placeholder="type help" aria-label="Command">
     </form>
+    <button class="try" type="button" @click="run('help')">type help</button>
   </div>
 </template>

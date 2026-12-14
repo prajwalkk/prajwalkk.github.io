@@ -1,13 +1,13 @@
 // sitemap.xml at the same address as before, with lastmod dates (the IndexNow step in the deploy compares them)
-import { getPosts, getTags, href, isoDate } from '~/lib/posts';
-import { sections, site } from '~/lib/site';
+import { getPosts, getSections, getTags, href, isoDate } from '~/lib/posts';
+import { site } from '~/lib/site';
 
 export async function GET() {
   const posts = await getPosts();
   const newest = posts[0] ? isoDate(posts[0].data.updated ?? posts[0].data.date) : undefined;
   const urls: [string, string?][] = [
     ['/', newest], ['/blog/', newest], ['/work/'], ['/resume/'], ['/about/'], ['/tags/', newest],
-    ...sections.map((s): [string, string?] => {
+    ...(await getSections()).map((s): [string, string?] => {
       const p = posts.find((x) => x.id.startsWith(`${s.slug}/`));
       return [`/${s.slug}/`, p && isoDate(p.data.updated ?? p.data.date)];
     }),

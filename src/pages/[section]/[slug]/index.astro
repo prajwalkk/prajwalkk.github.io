@@ -1,9 +1,10 @@
 ---
 import { render } from 'astro:content';
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import PostMeta from '~/components/PostMeta.astro';
 import VadaRing from '~/components/VadaRing.astro';
+import ReadRing from '~/components/ReadRing.astro';
 import { og } from '~/lib/brand';
 import { site } from '~/lib/site';
 import { edition } from '~/editions/current';
@@ -38,19 +39,26 @@ const ld = {
     <div class="layout">
       {toc.length > 1 && (
         <nav class="outline" aria-label="On this page">
-          <div class="fry" id="fry">
-            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="17" /><circle class="done" cx="26" cy="26" r="17" pathLength="100" /></svg>
-            <p>On this page<span id="fried">{edition.ring(0)}</span></p>
+          <div class="fry">
+            <ReadRing />
+            <p>On this page<span class="fried">{edition.ring(0)}</span></p>
           </div>
           <ul class="graph" id="graph">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </nav>
       )}
-      <div class="crumbs"><a href="/blog/">« All posts</a></div>
+      <div class="crumbs"><a class="util" href="/blog/">« All posts</a></div>
       <header>
         <h1 class="post-title" id="pt" style={`view-transition-name:${vtName(post)}`}>{d.title}</h1>
         <p class="desc">{d.description}</p>
         <PostMeta post={post} />
+        {d.cover && <div class="cover"><Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[400, 800, 1200]} sizes="(max-width: 50em) 100vw, 43rem" loading="eager" /></div>}
       </header>
+      <div class="bill"><div class="slip strip"><dl>
+        <div><dt>Status</dt><dd>{edition.status[d.status].label}</dd></div>
+        {d.audience && <div><dt>Written for</dt><dd>{d.audience}</dd></div>}
+      </dl></div></div>
+      {toc.length > 1 && <details class="toc"><summary>On this page<span class="fry"><ReadRing /><span class="fried">{edition.ring(0)}</span></span></summary><ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
+      <div class="text"><Content /></div>
       <div class="bill"><section class="slip" aria-label="About this post">
         <header><b>{edition.billTitle}</b></header>
         <dl>
@@ -59,11 +67,9 @@ const ld = {
           {d.tested?.length ? <div><dt>Tested with</dt><dd><ul>{d.tested.map((t) => <li>{t.name}: {t.value}</li>)}</ul></dd></div> : null}
           {d.updated && <div><dt>Updated</dt><dd>{longDate(d.updated)}</dd></div>}
         </dl>
-        <footer><a href={`${href(post)}index.md`}>View as Markdown</a></footer>
+        <footer><a class="util" href={`${href(post)}index.md`}>View as Markdown</a></footer>
       </section></div>
-      {toc.length > 1 && <details class="toc"><summary>On this page</summary><ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
-      <div class="text"><Content /></div>
-      {d.tags.length > 0 && <ul class="tags" aria-label="Tags">{d.tags.map((t) => <li><a href={`/tags/${t}/`}>{t}</a></li>)}</ul>}
+      {d.tags.length > 0 && <ul class="tags" aria-label="Tags">{d.tags.map((t) => <li><a class="chip tag" href={`/tags/${t}/`}>{t}</a></li>)}</ul>}
       {(newer || older) && (
         <nav class="pn" aria-label="More posts">
           {older && <a class="prev" href={href(older)}><span>« Older</span>{older.data.title}</a>}

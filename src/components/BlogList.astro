@@ -1,28 +1,11 @@
 ---
-// Post rows on the home page and the blog's list pages. With `lead`, the newest post is a card with its cover,
-// which is a second, pointer-only link; keyboards and screen readers get the title link.
-import { Image } from 'astro:assets';
-import PostMeta from './PostMeta.astro';
-import { type Post, href, sectionSlug, vtName } from '~/lib/posts';
-// Titles are h2 under a page's h1, and h3 when the list has its own h2 (home).
-interface Props { posts: Post[]; lead?: boolean; heading?: 'h2' | 'h3' }
-const { posts, lead = false, heading: H = 'h2' } = Astro.props;
+// A list of post cards, with a line for when there is nothing in it.
+import PostCard from './PostCard.astro';
+import type { Post } from '~/lib/posts';
+interface Props { posts: Post[]; compact?: boolean; heading?: 'h2' | 'h3' }
+const { posts, compact = false, heading = 'h2' } = Astro.props;
 ---
-{posts.map((p, i) => {
-  const first = lead && i === 0;
-  return (
-    <article class:list={['serving', 'entry', { lead: first, pictured: first && p.data.cover }]} data-section={sectionSlug(p)}>
-      {first && p.data.cover && (
-        <a class="shot" href={href(p)} tabindex="-1" aria-hidden="true" aria-label={p.data.title}>
-          <Image src={p.data.cover} alt={p.data.coverAlt ?? p.data.title} widths={[400, 800, 1200]} sizes="(max-width: 56.25em) 100vw, 30rem" loading="eager" />
-        </a>
-      )}
-      <div>
-        <H><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></H>
-        <p>{p.data.description}</p>
-        <PostMeta post={p} />
-      </div>
-    </article>
-  );
-})}
+<div class="cards">
+  {posts.map((p, i) => <PostCard post={p} compact={compact} heading={heading} eager={i === 0} />)}
+</div>
 <p class="empty" id="none" hidden={posts.length > 0}>Nothing served here yet. The batter is resting.</p>

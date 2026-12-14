@@ -12,11 +12,11 @@ import { chromium } from 'playwright';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
-const PAGES = ['/', '/blog/', '/tech-escapades/nokia-to-android/', '/about/', '/work/', '/resume/', '/tags/', '/404.html'];
-const WIDTHS = [320, 390, 1360];
+const PAGES = ['/', '/blog/', '/tech-escapades/', '/gaming/', '/tech-escapades/nokia-to-android/', '/about/', '/work/', '/resume/', '/tags/', '/tags/android/', '/404.html'];
+const WIDTHS = [320, 390, 768, 1360];
 const THEMES = ['light', 'dark'];
-// Only these may scroll sideways on their own: code blocks and the terminal.
-const MAY_SCROLL_X = '.code pre, .code, .term pre, .term-out, pre';
+// Only these may scroll sideways on their own: code blocks, the terminal and the row of section chips on phones.
+const MAY_SCROLL_X = '.code pre, .code, .term pre, .term-out, pre, .filters ul';
 // The smallest tap target, in CSS pixels (DESIGN.md §7: 2.75rem, 44px).
 const MIN_TAP = 44;
 

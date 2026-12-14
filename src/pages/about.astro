@@ -3,16 +3,22 @@ import { getEntry, render } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import BrandSvg from '~/components/BrandSvg.astro';
 import { brand } from '~/lib/brand';
-import { sections } from '~/lib/site';
+import { icons } from '~/lib/icons';
+import { sections, site } from '~/lib/site';
 import { edition } from '~/editions/current';
 const about = (await getEntry('pages', 'about'))!;
 const { Content } = await render(about);
 ---
 <Base title="About" description={about.data.summary}>
-  <article class="wide page">
-    <BrandSvg svg={brand.pkStacked} class="lockup about-mark" />
+  <article class="wide page about">
     <h1>About</h1>
-    <div class="text"><Content /></div>
+    <div class="text">
+      <Content />
+      <ul class="say-hi" aria-label="Say hi">
+        {site.social.map((s) => <li><a class="chip" href={s.url} target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.name]} /></svg>{s.label}</a></li>)}
+      </ul>
+    </div>
+    <BrandSvg svg={brand.pkStacked} class="lockup about-mark" />
   </article>
   <section class="band" id="edition" aria-labelledby="ed">
     <div class="wide">
@@ -20,7 +26,7 @@ const { Content } = await render(about);
       <p class="sub">This site gets a new look every year. The writing, the URLs and the working parts stay put; only the theme changes.</p>
       <div class="story">
         <div>{edition.aboutNote.map((p) => <p>{p}</p>)}</div>
-        <dl>{sections.map((s) => edition.kitchen[s.slug] && <div><dt>{s.title}</dt><dd>{edition.kitchen[s.slug].name}: {edition.kitchen[s.slug].why}</dd></div>)}</dl>
+        <dl id="categories">{sections.map((s) => edition.kitchen[s.slug] && <div><dt>{s.title}</dt><dd>{edition.kitchen[s.slug].name}: {edition.kitchen[s.slug].why}</dd></div>)}</dl>
       </div>
     </div>
   </section>

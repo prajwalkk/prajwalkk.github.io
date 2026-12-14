@@ -1,0 +1,23 @@
+---
+// The one post card: Home (compact, no cover), the blog, section and tag pages. The cover is a second,
+// pointer-only link; keyboards and screen readers get the title link.
+import { Image } from 'astro:assets';
+import PostMeta from './PostMeta.astro';
+import { type Post, href, sectionSlug, vtName } from '~/lib/posts';
+// Titles are h2 under a page's h1, and h3 when the list has its own h2 (home).
+interface Props { post: Post; compact?: boolean; cover?: boolean; eager?: boolean; heading?: 'h2' | 'h3' }
+const { post, compact = false, cover = !compact, eager = false, heading: H = 'h2' } = Astro.props;
+const picture = cover ? post.data.cover : undefined;
+---
+<article class:list={['card', 'entry', { compact, pictured: picture }]} data-section={sectionSlug(post)}>
+  {picture && (
+    <a class="shot" href={href(post)} tabindex="-1" aria-hidden="true" aria-label={post.data.title}>
+      <Image src={picture} alt={post.data.coverAlt ?? post.data.title} widths={[400, 800, 1200]} sizes="(max-width: 64em) 100vw, 30rem" loading={eager ? 'eager' : 'lazy'} />
+    </a>
+  )}
+  <div>
+    <H><a href={href(post)} style={`view-transition-name:${vtName(post)}`}>{post.data.title}</a></H>
+    <p>{post.data.description}</p>
+    <PostMeta post={post} />
+  </div>
+</article>
