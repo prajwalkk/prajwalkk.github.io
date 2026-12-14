@@ -2,6 +2,7 @@
 import Base from '~/layouts/Base.astro';
 import Ring from '~/components/Ring.astro';
 import type { StatusKey } from '~/editions/current';
+import Chip from '~/components/Chip.astro';
 
 const projects: { name: string; text: string; chips: string[]; status: StatusKey; at: string; source?: string }[] = [
   { name: 'multi-tenant-lora', text: 'Thousands of fine-tuned LoRA adapters served from one SageMaker endpoint, with atomic adapter operations.', chips: ['SageMaker', 'LoRA', 'Inference', 'Distributed systems'], status: 'crisp', at: 'AWS' },
@@ -22,7 +23,7 @@ const projects: { name: string; text: string; chips: string[]; status: StatusKey
           <div>
             <h3>{p.name}</h3>
             <p>{p.text}</p>
-            <ul class="pills" aria-label="Built with">{p.chips.map((c) => <li class="pill">{c}</li>)}</ul>
+            <ul class="pills" aria-label="Built with">{p.chips.map((c) => <Chip as="li">{c}</Chip>)}</ul>
             {p.source && <p class="links"><a class="util" href={p.source} target="_blank" rel="noopener">Source</a></p>}
           </div>
         </article>

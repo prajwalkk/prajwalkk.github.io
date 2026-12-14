@@ -9,6 +9,7 @@ import { og } from '~/lib/brand';
 import { site } from '~/lib/site';
 import { edition } from '~/editions/current';
 import { type Post, getPosts, href, section, longDate, vtName } from '~/lib/posts';
+import Chip from '~/components/Chip.astro';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -69,7 +70,7 @@ const ld = {
         </dl>
         <footer><a class="util" href={`${href(post)}index.md`}>View as Markdown</a></footer>
       </section></div>
-      {d.tags.length > 0 && <ul class="tags" aria-label="Tags">{d.tags.map((t) => <li><a class="chip tag" href={`/tags/${t}/`}>{t}</a></li>)}</ul>}
+      {d.tags.length > 0 && <ul class="tags" aria-label="Tags">{d.tags.map((t) => <li><Chip href={`/tags/${t}/`} class="tag">{t}</Chip></li>)}</ul>}
       {(newer || older) && (
         <nav class="pn" aria-label="More posts">
           {older && <a class="prev" href={href(older)}><span>« Older</span>{older.data.title}</a>}

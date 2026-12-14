@@ -1,8 +1,11 @@
 // Unit tests for the rules in scripts/design-rules.mjs (DESIGN.md is the spec).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { americanisms, badFonts, contrast, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours } from '../scripts/design-rules.mjs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkTokens } from '../scripts/check-tokens.mjs';
+import { americanisms, badBreakpoints, badFonts, contrast, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues } from '../scripts/design-rules.mjs';
 
 test('raw colours are found, neutral black/white with alpha is allowed', () => {
   assert.deepEqual(rawColours('a{color:#8A1C0C}').map((c) => c.value), ['#8A1C0C']);
@@ -58,4 +61,26 @@ test('no ads, affiliate links or tip jars', () => {
   assert.equal(monetisation('https://amzn.to/abc').length, 1);
   assert.equal(monetisation('buy me a coffee').length, 1);
   assert.equal(monetisation('I bought a coffee').length, 0);
+});
+
+test('component styles read tokens: raw lengths, times, colours and palette names are caught', () => {
+  const bad = '.a{padding:0.5rem 1em;transition:color .2s;color:var(--primary);box-shadow:0 0 0 0 rgb(0 0 0/.5)}';
+  assert.deepEqual(rawValues(bad).map((v) => v.value), ['0.5rem', '1em', '.2s', 'rgb(0 0 0/.5)', 'var(--primary']);
+  assert.deepEqual(rawValues('.a{margin:0;padding:var(--space-s);color:var(--text-strong);width:50%;flex:1 1 66ch}').map((v) => v.value), ['66ch']);
+  assert.deepEqual(rawValues('@media (min-width:64em){.a{margin:0}}'), []);
+});
+
+test('media queries use the listed widths only', () => {
+  assert.deepEqual(badBreakpoints('@media (width<48em){}@media (min-width:64em),(max-height:37.5em){}'), []);
+  assert.deepEqual(badBreakpoints('@media (max-width:56.25em){}').map((v) => v.value), ['56.25em']);
+});
+
+test('every edition defines every token of the first one', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'editions-'));
+  for (const [name, css] of [['2026-a', ':root{--x:1;--y:2}'], ['2027-b', ':root{--x:3}']]) {
+    mkdirSync(join(dir, name));
+    writeFileSync(join(dir, name, 'tokens.css'), css);
+  }
+  assert.deepEqual(checkTokens(dir), ['src/editions/2027-b: missing --y (defined by 2026-a)']);
+  rmSync(dir, { recursive: true });
 });

@@ -6,6 +6,7 @@ import { brand } from '~/lib/brand';
 import { icons } from '~/lib/icons';
 import { sections, site } from '~/lib/site';
 import { edition } from '~/editions/current';
+import Chip from '~/components/Chip.astro';
 const about = (await getEntry('pages', 'about'))!;
 const { Content } = await render(about);
 ---
@@ -15,7 +16,7 @@ const { Content } = await render(about);
     <div class="text">
       <Content />
       <ul class="say-hi" aria-label="Say hi">
-        {site.social.map((s) => <li><a class="chip" href={s.url} target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.name]} /></svg>{s.label}</a></li>)}
+        {site.social.map((s) => <li><Chip href={s.url} target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.name]} /></svg>{s.label}</Chip></li>)}
       </ul>
     </div>
     <BrandSvg svg={brand.pkStacked} class="lockup about-mark" />

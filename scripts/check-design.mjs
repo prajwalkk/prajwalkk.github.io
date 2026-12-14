@@ -27,7 +27,6 @@ const PUBLIC_ALLOWED = [/^public\/fonts\/[\w.-]+\.(woff2|txt)$/, /^public\/sw\.j
 const CODE = /\.(css|astro|vue|ts|mjs|js)$/;
 // The component styles that must read tokens only
 const SYSTEM = /^src\/(styles\/.*\.css|(components|pages|layouts)\/.*\.(astro|vue))$/;
-export const warnings = [];
 const PROSE = /^src\/content\/.*\.mdx?$/;
 
 export function checkFile(f) {
@@ -54,8 +53,8 @@ export function checkFile(f) {
       for (const p of pxUnits(css)) say(0, `${p.value} in CSS: use rem, em, %, ch or vw (DESIGN.md §7).`);
       for (const b of badFonts(css)) say(b.line, `font "${b.value}": only Unbounded, Inter, JetBrains Mono, and Anek for Kannada (DESIGN.md §3).`);
       if (SYSTEM.test(f)) {
-        for (const v of rawValues(css)) warnings.push(`${f}:${v.line}  ${v.value}: use a token from the edition (DESIGN.md §3).`);
-        for (const v of badBreakpoints(css)) warnings.push(`${f}:${v.line}  breakpoint ${v.value}: use one of the listed widths (DESIGN.md §7).`);
+        for (const v of rawValues(css)) say(v.line, `${v.value}: use a token from the edition, not a raw value or a palette name (DESIGN.md §3).`);
+        for (const v of badBreakpoints(css)) say(v.line, `breakpoint ${v.value}: use one of the listed widths (DESIGN.md §7).`);
       }
     }
     if (/assets\/brand\//.test(stripComments(text)) && !BRAND_READERS.has(f)) say(0, 'read brand files through src/lib/brand.ts (<BrandSvg>), not directly (DESIGN.md §5).');
@@ -131,6 +130,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`Design rules broken (see DESIGN.md):\n${problems.map((p) => `  ${p}`).join('\n')}`);
     process.exit(hook ? 2 : 1);
   }
-  if (!hook && warnings.length) console.warn(`Design system, not yet enforced: ${warnings.length} raw value(s):\n${warnings.map((w) => `  ${w}`).join('\n')}`);
   if (!hook) console.log(`Design rules: ${files ? files.length : 'all'} file(s) OK`);
 }
