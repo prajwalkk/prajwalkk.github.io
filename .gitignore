@@ -10,6 +10,22 @@ CLAUDE.md
 AGENTS.md
 .claude/*
 !.claude/settings.json
+# Impeccable skill, agents and hook travel with the repo so every session gets them
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/impeccable/
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/impeccable-*.md
 .opencode/
 .impeccable/*
 !.impeccable/config.json
+# Shared Impeccable files, as its docs list them; config.local.json and runtime folders stay local
+!.impeccable/design.json
+!.impeccable/surfaces/
+!.impeccable/live/
+.impeccable/live/*
+!.impeccable/live/config.json
+!.impeccable/critique/
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
