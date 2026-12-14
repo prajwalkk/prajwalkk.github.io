@@ -69,7 +69,7 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .hero-mark{display:block;width:10.5rem;height:auto;margin-bottom:1.25rem;overflow:visible}
 .about-mark{width:var(--lockup-width)}
 .lockup{display:block;height:auto}
-.floor .lockup{display:inline-block;height:1rem;width:auto;vertical-align:-0.125rem}
+.floor .lockup{display:inline-block;height:var(--mark-footer);width:auto;vertical-align:calc(-1 * var(--stroke-2))}
 .hero p{margin-top:1.5rem;max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .hero .subline{margin-top:var(--space-2xs);font:600 var(--text-l)/1.5 var(--mono);color:var(--accent-on-board)}
 .sections{list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 2.5rem;margin:2rem 0 0;padding:0.75rem 0 2rem;border-top:0.125rem solid var(--board-line)}
@@ -393,16 +393,16 @@ html{scrollbar-color:var(--dot) var(--theme)}
 .term,.jump,.code{scrollbar-color:var(--board-line) transparent;scrollbar-width:thin}
 
 /* Footer: the floor. It follows the page, and stays pinned on wide screens */
-.floor{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.5rem 1rem;
-  padding:0.25rem max(1.5rem,calc((100% - 71.25rem)/2)) calc(0.25rem + env(safe-area-inset-bottom));view-transition-name:floor}
-.floor ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25rem;margin:0;padding:0}
-.floor ul a{display:inline-flex;align-items:center;gap:0.5rem;min-height:2.75rem;font-size:var(--text-m);font-weight:600;color:var(--chalk);text-decoration:none}
-@media (hover:hover) and (pointer:fine){.floor ul a:hover{color:var(--paint)}}
-.floor svg{width:1.125rem;height:1.125rem;fill:currentColor}
-.floor p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 1rem;font-size:var(--text-xs)}
-.floor p a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--chalk-dim)}
+.floor{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-2xs) var(--space-s);
+  padding:var(--space-3xs) max(var(--space-l),calc((100% - var(--container))/2)) calc(var(--space-3xs) + env(safe-area-inset-bottom));view-transition-name:floor}
+.floor ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--space-m);margin:0;padding:0}
+.floor ul a{display:inline-flex;align-items:center;gap:var(--space-2xs);min-height:var(--tap);font-size:var(--text-m);font-weight:600;color:var(--text-on-board);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.floor ul a:hover{color:var(--accent-on-board)}}
+.floor svg{width:var(--icon);height:var(--icon);fill:currentColor}
+.floor p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 var(--space-s);font-size:var(--text-xs)}
+.floor p a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--text-on-board-muted)}
 @media (min-width:64em){
-  .floor{position:sticky;bottom:0;z-index:20;justify-content:space-between;min-height:var(--foot);padding-block:0 env(safe-area-inset-bottom)}
+  .floor{position:sticky;bottom:0;z-index:var(--z-sticky);justify-content:space-between;min-height:var(--foot);padding-block:0 env(safe-area-inset-bottom)}
 }
 
 /* Theme switch: the new theme spreads out from the button */
@@ -441,10 +441,10 @@ html{scrollbar-color:var(--dot) var(--theme)}
   .pn{grid-template-columns:1fr}.pn .next{grid-column:1}
   .oops{grid-template-columns:1fr;text-align:center;padding:1.5rem 1rem}
   .oops .vl-ring{margin:0 auto}
-  .floor ul{gap:0 0.25rem}
-  .floor ul a{min-width:2.75rem;justify-content:center}
-  .floor ul a span{position:absolute;width:0.0625rem;height:0.0625rem;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .floor svg{width:1.25rem;height:1.25rem}
+  .floor ul{gap:0 var(--space-3xs)}
+  .floor ul a{min-width:var(--tap);justify-content:center}
+  .floor ul a span{position:absolute;width:var(--stroke-1);height:var(--stroke-1);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .floor svg{width:var(--icon-l);height:var(--icon-l)}
 }
 /* Short windows (sideways phones, or 200% zoom): both bars scroll away */
 @media (max-height:37.5em){
