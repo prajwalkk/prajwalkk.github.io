@@ -22,7 +22,7 @@ export async function feed(posts: Post[], title: string, description: string, se
   }
   return rss({
     title, description, site: site.url, items,
-    customData: `<language>en-gb</language><atom:link href="${new URL(self, site.url).href}" rel="self" type="application/rss+xml"/>`,
+    customData: `<language>en-in</language><atom:link href="${new URL(self, site.url).href}" rel="self" type="application/rss+xml"/>`,
     xmlns: { atom: 'http://www.w3.org/2005/Atom' },
   });
 }
