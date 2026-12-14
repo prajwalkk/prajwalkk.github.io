@@ -1,20 +1,20 @@
-# Builds the blog with Hugo and publishes it to GitHub Pages.
-# Runs on every push, and every morning so that posts with a future date go live on that date.
-name: Publish the blog
+# Builds the site with Astro and publishes it to GitHub Pages (prajwalkk.github.io).
+# If the Raspberry Pi is set up (see deploy/README.md), the same build is also copied to it.
+# Runs on every push to main, and every morning so that posts with a future date go live on that date.
+name: Publish the site
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
     - cron: "0 14 * * *"   # 14:00 UTC, early morning in Seattle
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,42 +23,68 @@ jobs:
     outputs:
       urls: ${{ steps.changed.outputs.urls }}
     env:
-      HUGO_VERSION: 0.172.2
-      HUGO_ENVIRONMENT: production
       TZ: America/Los_Angeles
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
-          submodules: recursive
-      - id: pages
-        uses: actions/configure-pages@v6
-      - name: Install Hugo
-        run: |
-          wget -q -O "${{ runner.temp }}/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
-          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
-      - name: Build
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check and build
+        run: npm run build
       # Compare with the sitemap that is live right now, so only new or changed pages get sent to IndexNow
       - name: List new or changed pages
         id: changed
+        if: github.event_name != 'pull_request'
         run: |
-          curl -fsSL "${{ steps.pages.outputs.base_url }}/sitemap.xml" -o "${{ runner.temp }}/old-sitemap.xml" || true
-          urls=$(python3 .github/indexnow.py changed "${{ runner.temp }}/old-sitemap.xml" public/sitemap.xml | paste -sd' ')
+          curl -fsSL "https://prajwalkk.github.io/sitemap.xml" -o "${{ runner.temp }}/old-sitemap.xml" || true
+          urls=$(python3 .github/indexnow.py changed "${{ runner.temp }}/old-sitemap.xml" dist/sitemap.xml | paste -sd' ')
           echo "urls=$urls" >> "$GITHUB_OUTPUT"
           echo "New or changed: ${urls:-none}"
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
-          path: ./public
+          path: ./dist
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Optional: copy the same build to nginx on the Raspberry Pi. Off until the PI_HOST variable is set.
+  pi:
+    needs: build
+    if: github.event_name != 'pull_request' && vars.PI_HOST != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: github-pages
+      - name: Unpack the build
+        run: mkdir site && tar -xf artifact.tar -C site
+      - name: Copy to the Pi
+        env:
+          PI_HOST: ${{ vars.PI_HOST }}
+          PI_USER: ${{ vars.PI_USER }}
+          PI_PATH: ${{ vars.PI_PATH || '/var/www/prajwalkk' }}
+          PI_PORT: ${{ vars.PI_PORT || '22' }}
+          SSH_KEY: ${{ secrets.PI_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.PI_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/pi && chmod 600 ~/.ssh/pi
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/.ssh/pi -p $PI_PORT" site/ "$PI_USER@$PI_HOST:$PI_PATH/"
 
   # After the new pages are live, tell Bing and other IndexNow search engines about them
   indexnow:

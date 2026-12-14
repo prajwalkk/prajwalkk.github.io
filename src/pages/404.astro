@@ -1,0 +1,18 @@
+---
+import Base from '~/layouts/Base.astro';
+import Vada from '~/components/Vada.astro';
+import { edition } from '~/editions/current';
+---
+<Base title={edition.notFound.title} noindex>
+  <div class="wide">
+    <div class="oops">
+      <Vada />
+      <div>
+        <h1>{edition.notFound.title}</h1>
+        <p>{edition.notFound.text}</p>
+        <p class="cta"><a href="/">home</a><a href="/blog/">read-the-blog</a></p>
+        <button class="replay" id="replay" type="button">{edition.notFound.again}</button>
+      </div>
+    </div>
+  </div>
+</Base>

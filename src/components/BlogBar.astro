@@ -1,0 +1,15 @@
+---
+import { sections, site } from '~/lib/site';
+import { edition } from '~/editions/current';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<div class="blogbar">
+  <nav class="wide bb" aria-label="Blog sections">
+    <div class="bb-name"><a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>{site.blog}</a><span>the blog · tech, ideas, life and opinions</span></div>
+    <ul class="bb-menu">
+      {sections.map((s) => <li><a href={`/${s.slug}/`} aria-current={current === s.slug ? 'page' : undefined}>{s.title}<span>{edition.kitchen[s.slug]?.name}</span></a></li>)}
+      <li><a href={current && current !== 'blog' ? `/${current}/index.xml` : '/index.xml'}>RSS</a></li>
+    </ul>
+  </nav>
+</div>

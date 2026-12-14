@@ -1,0 +1,42 @@
+---
+import Base from '~/layouts/Base.astro';
+import PostList from '~/components/PostList.astro';
+import Terminal from '~/components/Terminal.vue';
+import { site } from '~/lib/site';
+import { getPosts, href } from '~/lib/posts';
+
+const posts = await getPosts();
+const words = site.hero.split(' ');
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage',
+  mainEntity: { '@type': 'Person', name: site.author, alternateName: ['prajwalkk', 'Vadey'], url: site.url, jobTitle: 'Software Development Engineer II, AI inference', worksFor: { '@type': 'Organization', name: 'Amazon Web Services' }, sameAs: site.social.map((s) => s.url) },
+};
+---
+<Base jsonld={ld}>
+  <section class="board" aria-label="Home">
+    <div class="wide">
+      <div class="hero">
+        <div>
+          <h1>{words.map((w, i) => <><span class="w">{w}</span>{i < words.length - 1 && ' '}</>)}</h1>
+          <p class="subline">{site.subline}</p>
+          <p>I'm an AI inference engineer on Amazon SageMaker, and before that I was at Amazon Games. Outside work I build side projects, play too many games, and write about tech, ideas, life and opinions on my blog, Vadey Loop.</p>
+          <p class="cta"><a href="/blog/">read-the-blog</a><a href="/work/">see-my-work</a><a href="/resume/">resume</a></p>
+        </div>
+        <Terminal client:idle host="vadey-pi" posts={posts.slice(0, 5).map((p) => ({ title: p.data.title, href: href(p) }))} />
+      </div>
+      <nav aria-label="Site sections">
+        <ul class="sections">
+          <li><a href="/blog/">Blog<span>Vadey Loop: tech, ideas, life and opinions</span></a></li>
+          <li><a href="/work/">Work<span>Things I've built</span></a></li>
+          <li><a href="/resume/">Resume<span>Experience and skills</span></a></li>
+          <li><a href="/about/">About<span>The story behind the name</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <section class="wide counter" aria-labelledby="fresh">
+    <h2 id="fresh">Latest posts</h2>
+    <PostList posts={posts.slice(0, 6)} />
+    {posts.length > 6 && <p class="cta"><a href="/blog/">all-posts</a></p>}
+  </section>
+</Base>

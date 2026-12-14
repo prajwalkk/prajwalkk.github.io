@@ -1,0 +1,38 @@
+---
+# Copy this folder to src/content/blog/<section>/<slug>/index.mdx
+# Sections: system-design, tech-escapades, gaming, life. The URL becomes /<section>/<slug>/
+title: ""
+date: 2026-12-31
+draft: true                 # stays on your PC (publish.sh) and off the live site
+description: ""             # one or two sentences, shown in lists, feeds and link previews
+tags: []
+status: batter              # batter (rough notes), frying (still in progress) or crisp (finished)
+audience: ""                # "Written for" on the bill
+# tested:                   # "Tested with" on the bill
+#   - { name: "Pi", value: "Raspberry Pi 5, 8GB" }
+# cover: ./cover.png        # 1200x630 picture for link previews
+---
+
+import Shelf from '~/components/Shelf.astro';
+
+Opening paragraph.
+
+## First heading
+
+![What the picture shows](./photo.jpg "Caption. Photo: who, licence, [source](https://...).")
+
+<Shelf>
+
+![Left picture](./one.jpg "Caption")
+
+![Right picture](./two.jpg "Caption")
+
+</Shelf>
+
+```python title="example.py" {2}
+def hello():
+    return "highlighted line"  # [!code ++]
+```
+
+> [!TIP] Optional title
+> A note box.

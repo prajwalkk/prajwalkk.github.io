@@ -1,0 +1,7 @@
+---
+import { edition, type StatusKey } from '~/editions/current';
+interface Props { status: StatusKey; project?: boolean }
+const { status, project = false } = Astro.props;
+const s = edition.status[status];
+---
+<span class="st"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="r" cx="10" cy="10" r="6.5" />{s.done > 0 && <circle class="d" cx="10" cy="10" r="6.5" pathLength="100" style={`stroke-dashoffset:${100 - s.done}`} />}</svg>{project ? s.project : s.label}</span>
