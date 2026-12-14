@@ -34,7 +34,7 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 
 /* Header */
 .header{position:sticky;top:0;z-index:20;view-transition-name:header}
-.header :focus-visible,.board :focus-visible,.floor :focus-visible,.blogbar :focus-visible{outline-color:var(--paint)}
+.header :focus-visible,.board :focus-visible,.floor :focus-visible{outline-color:var(--paint)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;min-height:var(--head)}
 .logo{display:flex;align-items:center;gap:0.25rem}
 .logo a{display:inline-flex;align-items:center;column-gap:0.4em;min-height:2.75rem;font:700 1.375rem/1 var(--sign);letter-spacing:-0.02em;color:var(--chalk);text-decoration:none}
@@ -65,8 +65,6 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .about-mark{width:15rem;margin-bottom:1.5rem}
 .lockup{display:block;height:auto}
 .floor .lockup{display:inline-block;height:1rem;width:auto;vertical-align:-0.125rem}
-.bb-name a{display:inline-flex;align-items:center;min-height:2.75rem}
-.bb-name .lockup{width:13.5rem}
 .hero p{margin-top:1.5rem;max-width:54ch;font-size:1.1875rem;line-height:1.6}
 .hero .subline{margin-top:0.5rem;font:600 1.125rem/1.5 var(--mono);color:var(--paint)}
 .sections{list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 2.5rem;margin:2rem 0 0;padding:0.75rem 0 0;border-top:0.125rem solid var(--board-line)}
@@ -115,9 +113,10 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .note,.empty{font-size:0.9375rem;color:var(--secondary);margin-top:1rem}
 .empty{padding:1.5rem 0;border-top:0.125rem solid var(--primary);font-size:1.0625rem}
 
-/* Blog index: editorial header, section filters, lead card and one-line post facts */
+/* Blog lists and posts: editorial header, section chips, lead card and one-line post facts */
 .masthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 3rem}
 .masthead h1{font-size:2rem;line-height:1.1;margin-bottom:0.5rem}
+.masthead .home{display:inline-flex;align-items:center;min-height:2.75rem}
 .masthead .lockup{width:15rem}
 .filters ul{display:flex;flex-wrap:wrap;gap:0.5rem;list-style:none;margin:0 0 1.5rem;padding:0}
 .filters a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;padding:0 0.75rem;border:0.0625rem solid var(--border);border-radius:0.25rem;background:var(--entry);font:400 0.875rem/1.3 var(--mono);color:var(--primary);text-decoration:none}
@@ -130,7 +129,8 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .lead .shot{order:1;display:block}
 .shot img{display:block;width:100%;height:auto;border-radius:0.375rem}
 .entry h2{margin-bottom:0.5rem}
-.entry .meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 0.75rem;margin:0.5rem 0 0;text-align:left}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 0.75rem;list-style:none;margin:0.5rem 0 0;padding:0}
+.serving .meta{text-align:left}
 .serving.entry .meta li::after{content:none}
 .meta .when{font:400 0.875rem/1.4 var(--mono);color:var(--secondary)}
 .meta a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;color:var(--accent)}
@@ -145,18 +145,6 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .st svg{width:1em;height:1em;transform:rotate(-90deg);flex:none}
 .st circle{fill:none;stroke-width:7}
 .st .r{stroke:var(--raw)}.st .d{stroke:var(--ring-done);stroke-dasharray:100}
-
-/* Blog bar */
-.blogbar{border-top:0.125rem solid var(--board-line);padding:1rem 0}
-.bb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem 2rem}
-.bb-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 0.75rem}
-.bb-name a{font:800 1.875rem/1.2 var(--sign);color:var(--paint);text-decoration:none}
-.bb-name span{color:var(--chalk-dim)}
-.bb-menu{list-style:none;display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:0;padding:0}
-.bb-menu a{display:block;min-width:2.75rem;min-height:2.75rem;padding-block:0.25rem;line-height:1.3;color:var(--chalk);text-decoration:none;font-weight:700}
-.bb-menu a span{display:block;font-size:0.8125rem;font-weight:400;color:var(--paint)}
-.bb-menu [aria-current]{text-decoration:underline 0.125rem var(--paint);text-underline-offset:0.3rem}
-@media (hover:hover) and (pointer:fine){.bb-menu a:hover{color:var(--paint)}}
 
 /* Post */
 .post{padding-block:2rem 4rem}
@@ -352,7 +340,8 @@ html{scrollbar-color:var(--dot) var(--theme)}
   .hero{grid-template-columns:1fr;gap:2rem}
   .menu{flex-basis:100%}
   .masthead{gap:0.5rem}
-  .masthead .lockup{order:-1;width:11rem}
+  .masthead .home{order:-1}
+  .masthead .lockup{width:11rem} /* keeps the controller mark at 24px or more (brand size ladder) */
   .pictured{display:block}
   .lead .shot{max-width:28rem;margin-bottom:1rem}
   .floor .credit{display:none}
@@ -387,12 +376,6 @@ html{scrollbar-color:var(--dot) var(--theme)}
   .proj{display:block}.proj .side{flex-direction:row;flex-wrap:wrap;gap:0 1rem;margin-top:0.5rem}
   .job{grid-template-columns:1fr}
   .pn{grid-template-columns:1fr}.pn .next{grid-column:1}
-  .blogbar{padding-block:0.375rem 0}
-  .bb{gap:0}
-  .bb-name span{display:none}
-  .bb-name .lockup{width:11rem} /* keeps the controller mark at 24px or more (brand size ladder) */
-  .bb-menu{width:100%;gap:0 1.25rem}
-  .bb-menu a{font-size:0.9375rem}
   .oops{grid-template-columns:1fr;text-align:center;padding:1.5rem 1rem}
   .oops .vl-ring{margin:0 auto}
   .floor{justify-content:center;padding-block:0 env(safe-area-inset-bottom)}

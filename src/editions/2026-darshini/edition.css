@@ -1,11 +1,11 @@
 /* 2026 Darshini: decoration. Swap this file (with tokens.css) for a new edition. */
 
-/* The painted menu board: header, hero and blog bar */
-.header,.board,.blogbar{background:var(--board);color:var(--chalk)}
+/* The painted menu board: header and hero */
+.header,.board{background:var(--board);color:var(--chalk)}
 .header{box-shadow:0 0.25rem 0.75rem rgb(var(--shadow)/.22)}
 
 /* The mark on the board is always yellow */
-.header,.board,.blogbar,.floor{--ring-ink:#FFCB3D;--ring-dot:#F0AC45;--lockup-word:#FBEDE2}
+.header,.board,.floor{--ring-ink:#FFCB3D;--ring-dot:#F0AC45;--lockup-word:#FBEDE2}
 
 /* The printed bill: post facts on white paper with torn zigzag edges */
 .bill{filter:drop-shadow(0 0.3125rem 0.4375rem rgb(60 40 0/.18))}

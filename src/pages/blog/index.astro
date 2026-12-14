@@ -1,32 +1,20 @@
 ---
-import { brand, og } from '~/lib/brand';
+import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
-import BrandSvg from '~/components/BrandSvg.astro';
+import BlogHeader from '~/components/BlogHeader.astro';
+import Filters from '~/components/Filters.astro';
 import BlogList from '~/components/BlogList.astro';
-import { sections, site } from '~/lib/site';
-import { edition } from '~/editions/current';
+import { site } from '~/lib/site';
 import { getPosts } from '~/lib/posts';
 const posts = await getPosts();
 ---
 <Base title={site.blog} description={site.blogDescription} image={og.blog}>
   <section class="wide counter" aria-labelledby="all">
-    <header class="masthead">
-      <div>
-        <h1 id="all">All posts</h1>
-        <p class="sub">Fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping. <a href="/tags/">Browse by tag</a>.</p>
-      </div>
-      <BrandSvg svg={brand.vlHorizontal} class="lockup" label={site.blog} />
-    </header>
+    <BlogHeader id="all" title="All posts">Fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping. <a href="/tags/">Browse by tag</a>.</BlogHeader>
     <!-- Without JavaScript each filter is a plain link to its section page -->
-    <nav class="filters" aria-label="Filter posts by section">
-      <ul>
-        <li><a href="/blog/" data-filter="all" aria-current="true">All</a></li>
-        {sections.map((s) => <li><a href={`/${s.slug}/`} data-filter={s.slug} title={edition.kitchen[s.slug]?.why}>{s.title} · {edition.kitchen[s.slug]?.name}</a></li>)}
-      </ul>
-    </nav>
+    <Filters />
     <p class="sr" id="shown" role="status"></p>
-    <BlogList posts={posts} />
-    <p class="empty" id="none" hidden={posts.length > 0}>Nothing served here yet. The batter is resting.</p>
+    <BlogList posts={posts} lead />
     <p class="fresh"><a href="/index.xml">Fresh batches via RSS</a></p>
   </section>
 </Base>

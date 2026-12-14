@@ -1,8 +1,8 @@
 ---
 import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
-import BlogBar from '~/components/BlogBar.astro';
-import PostList from '~/components/PostList.astro';
+import BlogHeader from '~/components/BlogHeader.astro';
+import BlogList from '~/components/BlogList.astro';
 import { getPosts, getTags } from '~/lib/posts';
 export async function getStaticPaths() {
   return (await getTags()).map(([tag]) => ({ params: { tag } }));
@@ -11,10 +11,9 @@ const { tag } = Astro.params;
 const posts = (await getPosts()).filter((p) => p.data.tags.includes(tag!));
 ---
 <Base title={`#${tag}`} description={`Posts tagged ${tag} on Vadey Loop.`} image={og.blog}>
-  <BlogBar />
   <section class="wide counter" aria-labelledby="h">
-    <h1 id="h">#{tag}</h1>
-    <p class="sub"><a href="/tags/">All tags</a></p>
-    <PostList posts={posts} />
+    <BlogHeader id="h" title={`#${tag}`}>Posts tagged {tag}. <a href="/blog/">All posts</a> · <a href="/tags/">All tags</a></BlogHeader>
+    <BlogList posts={posts} />
+    <p class="fresh"><a href="/index.xml">Fresh batches via RSS</a></p>
   </section>
 </Base>

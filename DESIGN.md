@@ -21,7 +21,7 @@ The core always contains: Work, Resume, Blog and About in the menu; posts in Mar
 
 A Bangalore darshini, the small stand-and-eat tiffin place: a red-oxide floor, a painted menu board with gold lettering, a printed bill and a tiled floor footer.
 
-- **Board** (header, hero, blog bar) is red oxide with gold lettering. **Wall** (page) is a pale red-oxide wash. **Bill** (post facts) is white paper with torn zigzag edges, set in monospace. **Floor** (footer) is pinned polished tiles. **Vada ring** is the reading progress, the loader and the 404.
+- **Board** (header, hero) is red oxide with gold lettering. **Wall** (page) is a pale red-oxide wash. **Bill** (post facts) is white paper with torn zigzag edges, set in monospace. **Floor** (footer) is pinned polished tiles. **Vada ring** is the reading progress, the loader and the 404.
 - Kitchen names sit *under* the plain section names: System design / The Batter, Tech escapades / Deep Fried, Gaming / Extra Chutney, Life / Horlicks. In one-line filters and tags they follow it: "Life · Horlicks". Plain names always lead.
 - Status labels are long and plain: `batter` = "Batter (rough notes)", `frying` = "Frying (still in progress)", `crisp` = "Crisp (finished)".
 
@@ -31,7 +31,7 @@ Use tokens only (`var(--name)`), never a hex value in core code. Light and dark 
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--board` | `#7A2215` | `#4A160D` | Header, hero, blog bar, floor |
+| `--board` | `#7A2215` | `#4A160D` | Header, hero, floor |
 | `--board-line` | `#93321F` | `#64231A` | Lines on the board |
 | `--paint` | `#FFCB3D` | `#FFCB3D` | Gold lettering, active-menu underline |
 | `--chalk` | `#FBEDE2` | `#FBEDE2` | Text on the board |
@@ -71,7 +71,7 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 - **Vadey Loop size ladder:** `vadey-loop-paint` at 160px and up, `vadey-loop-full-brush` from 128 to 160px, `vadey-loop-full` from 64 to 128px, `vadey-loop-compact` from 24 to 64px, and ∞ below 24px. Brush and paint versions are for large sizes only.
 - **Colourways:** use yellow `#FFCB3D` with brass `#F0AC45` on red or dark, and `-light` (red `#7A2215` with burnt brass `#B8541F`) on cream or white. Never put yellow on cream. The wordmark is `#FBEDE2` on red and `#2A120C` on cream.
 - **Use it, don't redraw it:** inline marks with `<BrandSvg svg={brand.…} />` from `src/lib/brand.ts`, which maps the kit's colours to theme variables. Web icons and social cards are served from the kit by `src/integrations/brand-files.mjs`. Don't copy brand files into `public/`.
-- **Placement:** the home hero shows the painted mark with the paint-on reveal. The nav shows the mark that morphs into ∞ as you scroll (thresholds are in `src/lib/logo.ts` and match the brand README). The blog bar (section, post and tag pages) uses the Vadey Loop horizontal lockup. `/blog/` has no bar: the lockup sits beside its "All posts" heading (above it on tablets and phones). About uses the prajwalkk stacked lockup, and the footer uses the prajwalkk horizontal lockup. The loader and 404 use the vada ring. Share cards are `og-prajwalkk` for site pages and `og-vadey-loop` for blog pages.
+- **Placement:** the home hero shows the painted mark with the paint-on reveal. The nav shows the mark that morphs into ∞ as you scroll (thresholds are in `src/lib/logo.ts` and match the brand README). Blog list pages (`/blog/`, sections, tags) put the Vadey Loop horizontal lockup beside their heading (above it on tablets and phones), linked to `/blog/`; there is no separate blog bar. About uses the prajwalkk stacked lockup, and the footer uses the prajwalkk horizontal lockup. The loader and 404 use the vada ring. Share cards are `og-prajwalkk` for site pages and `og-vadey-loop` for blog pages.
 - **Lockups carry their own mark:** Vadey Loop lockups use the loop controller, prajwalkk lockups use ∞. `npm run brand:lockups` rebuilds the clean Vadey Loop lockups, and `check:design` fails if a lockup has the other brand's mark, wordmark or title.
 - No gradients, shadows, glows, outlines, stretching or rotating on marks. Clear space is at least the d-pad's height on every side.
 
@@ -87,7 +87,8 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 - **Relative units only:** rem, em, %, ch and vw, never px in CSS, so everything follows the reader's text size. The one exception is SVG geometry.
 - **WCAG 2.1 AA:** tap targets of at least 2.75rem (44px), visible focus rings, a skip link, real headings in order, alt text on every picture, and `aria-current` on the active menu item.
 - **Phones first:** a post starts near the top of the first screen, there's no sideways scroll down to 320px, and on short landscape screens both bars scroll away.
-- **Blog index:** an editorial "All posts" header, section filter chips that filter in place (plain links to the section pages without JavaScript), the newest post as a lead card on `--entry` with its cover, then rows. Post facts sit in one wrapping line: date and read time in muted mono, then section and status chips.
+- **Blog lists** (`/blog/`, sections, tags): an editorial header (title, standfirst, lockup), rows, then "Fresh batches via RSS". `/blog/` and section pages have the section chips: on `/blog/` they filter in place (plain links without JavaScript), on a section page the current one is selected and the rest are links. Only `/blog/` shows the newest post as a lead card on `--entry` with its cover.
+- **Post facts** sit in one wrapping line, in rows and under a post's description: date and read time in muted mono, then section and status chips. A post page keeps the bill below, and a quiet "« All posts" link above its title.
 - **Pictures on paper:** a picture on its own line becomes a figure, with the caption below giving author, licence and source. `<Shelf>` lines several up at one height.
 - **Code blocks:** a file tab (`title="…"`), the language, line numbers that never get copied, highlighted and diff lines, and a Copy button.
 

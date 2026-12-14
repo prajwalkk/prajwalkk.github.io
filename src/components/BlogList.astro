@@ -1,28 +1,27 @@
 ---
-// The /blog/ list: the newest post as a lead card, the rest as rows. Each carries its section for the filters.
-// The lead's cover is a second, pointer-only link; keyboards and screen readers get the title link.
+// Post rows on the blog's list pages. With `lead`, the newest post is a card with its cover,
+// which is a second, pointer-only link; keyboards and screen readers get the title link.
 import { Image } from 'astro:assets';
-import Ring from './Ring.astro';
-import { edition } from '~/editions/current';
-import { type Post, href, section, sectionSlug, longDate, minutes, vtName } from '~/lib/posts';
-interface Props { posts: Post[] }
-const { posts } = Astro.props;
+import PostMeta from './PostMeta.astro';
+import { type Post, href, sectionSlug, vtName } from '~/lib/posts';
+interface Props { posts: Post[]; lead?: boolean }
+const { posts, lead = false } = Astro.props;
 ---
-{posts.map((p, i) => (
-  <article class:list={['serving', 'entry', { lead: i === 0, pictured: i === 0 && p.data.cover }]} data-section={sectionSlug(p)}>
-    {i === 0 && p.data.cover && (
-      <a class="shot" href={href(p)} tabindex="-1" aria-hidden="true" aria-label={p.data.title}>
-        <Image src={p.data.cover} alt={p.data.coverAlt ?? p.data.title} widths={[400, 800, 1200]} sizes="(max-width: 56.25em) 100vw, 30rem" loading="eager" />
-      </a>
-    )}
-    <div>
-      <h2><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></h2>
-      <p>{p.data.description}</p>
-      <ul class="meta">
-        <li class="when"><time datetime={p.data.date.toISOString()}>{longDate(p.data.date)}</time> · {minutes(p)} min read</li>
-        <li><a href={`/${sectionSlug(p)}/`}><span class="chip">{section(p)?.title} · {edition.kitchen[sectionSlug(p)]?.name}</span></a></li>
-        <li><span class="chip"><Ring status={p.data.status} /></span></li>
-      </ul>
-    </div>
-  </article>
-))}
+{posts.map((p, i) => {
+  const first = lead && i === 0;
+  return (
+    <article class:list={['serving', 'entry', { lead: first, pictured: first && p.data.cover }]} data-section={sectionSlug(p)}>
+      {first && p.data.cover && (
+        <a class="shot" href={href(p)} tabindex="-1" aria-hidden="true" aria-label={p.data.title}>
+          <Image src={p.data.cover} alt={p.data.coverAlt ?? p.data.title} widths={[400, 800, 1200]} sizes="(max-width: 56.25em) 100vw, 30rem" loading="eager" />
+        </a>
+      )}
+      <div>
+        <h2><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></h2>
+        <p>{p.data.description}</p>
+        <PostMeta post={p} />
+      </div>
+    </article>
+  );
+})}
+<p class="empty" id="none" hidden={posts.length > 0}>Nothing served here yet. The batter is resting.</p>

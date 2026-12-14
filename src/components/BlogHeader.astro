@@ -1,0 +1,15 @@
+---
+// The editorial header every blog list shares: its title and standfirst, with the Vadey Loop lockup beside it.
+import BrandSvg from './BrandSvg.astro';
+import { brand } from '~/lib/brand';
+import { site } from '~/lib/site';
+interface Props { title: string; id: string }
+const { title, id } = Astro.props;
+---
+<header class="masthead">
+  <div>
+    <h1 id={id}>{title}</h1>
+    <p class="sub"><slot /></p>
+  </div>
+  <a class="home" href="/blog/" aria-label={site.blog} aria-current={Astro.url.pathname === '/blog/' ? 'page' : undefined}><BrandSvg svg={brand.vlHorizontal} class="lockup" /></a>
+</header>
