@@ -3,10 +3,12 @@
 Prajwal's site: portfolio, resume, and **Vadey Loop**, the blog. Built with [Astro](https://astro.build/), Vue islands and GSAP, published to GitHub Pages and ready for nginx on a Raspberry Pi.
 
 ```sh
-npm install
+nvm use            # the Node version in .nvmrc
+npm ci
+npx playwright install chromium   # once; add --with-deps if Linux lacks the system libraries
 npm run dev        # http://localhost:4321, drafts included
 npm run build      # type check + static build into dist/
-npm run verify     # every check below, in order
+npm run verify     # every check below, in order: run this before every pull request
 ./publish.sh "Add the Pi-hole post"   # verify, leave drafts out, commit and push (--dry-run: checks only)
 ```
 
@@ -14,18 +16,22 @@ npm run verify     # every check below, in order
 
 ## Checks
 
-| Command | What it checks | Runs in |
-|---|---|---|
-| `npm run check:design` | Source against DESIGN.md: tokens only (no raw colours or px outside the edition), no cool greys, the three fonts, brand files only through `src/lib/brand.ts`, AA contrast for every token pair, British spelling in posts, no email, no ads | pre-commit (staged files), CI, Claude Code hook |
-| `npm test` | Unit tests for the rules and the rehype plugins, the whole repo, and the built pages | pre-commit (fast part), CI |
-| `npm run check:site` | Built pages: British spelling of visible text, one h1, `lang`, alt text, named buttons and links, no mailto, no ads | CI, publish.sh |
-| `npm run check:impeccable` | [Impeccable](https://impeccable.style) detector: AI tells and design anti-patterns. Inter is allowed in `.impeccable/config.json` | CI |
-| `npm run check:browser` | Chromium at 320, 390 and 1360 wide, light and dark: nothing scrolls sideways (only code blocks may), tap targets 24px+, the jump menu fits | CI |
+`npm run verify` runs all of these, in this order. CI runs the same command (the `verify` job) on every pull request, every push to `main` and the daily build, and `publish.sh` runs it before it pushes.
 
-- `npm install` points git at `.githooks/`, so the pre-commit hook runs on every commit. Skip it once with `git commit --no-verify`.
+| Step | What it checks |
+|---|---|
+| `check:design` | Source against DESIGN.md: tokens only (no raw colours or px outside the edition), no cool greys, the three fonts, brand files only through `src/lib/brand.ts`, AA contrast for every token pair, British spelling in posts, no email, no ads |
+| `build:checks` | `astro check` and the build, with scheduled (future-dated) posts included. `dist/` is then not the live site: `npm run build` leaves them out |
+| `test` | Unit tests for the rules and the rehype plugins, the whole repo, and the built pages |
+| `check:site` | Built pages: British spelling of visible text, one h1, `lang`, alt text, named buttons and links, no mailto, no ads |
+| `check:impeccable` | [Impeccable](https://impeccable.style) detector: AI tells and design anti-patterns, with element rules on `.astro`, `.vue` and HTML. Settings are in `.impeccable/config.json` |
+| `check:browser` | Chromium at 320, 390 and 1360 wide, light and dark, offline: nothing scrolls sideways (only code blocks may), tap targets 2.75rem+, the jump menu opens and fits |
+
+- Same result on any machine: Node is pinned in `.nvmrc`, tools are exact in `package.json` and `package-lock.json`, and the browser check fetches nothing from the internet.
+- `npm install` and `npm ci` point git at `.githooks/`, so the pre-commit hook (design rules on staged files, fast tests) runs on every commit. Skip it once with `git commit --no-verify`.
 - `.claude/settings.json` tells Claude Code to read DESIGN.md at the start of a session and runs `check:design` after every file edit (it blocks on a broken rule).
 - A word that is right but looks American (a quote, a name) goes in `.spelling-allow`, one per line.
-- The Impeccable skills for your AI tools: run `npx impeccable install` on your machine.
+- The Impeccable skill for Claude Code is in the repo; it downloads its engine on first use.
 
 ## Writing a post
 
@@ -61,4 +67,4 @@ House rules: rem units, WCAG AA contrast, 2.75rem tap targets, visible focus, ho
 
 ## Deploying
 
-`.github/workflows/pages.yml` builds on every push to `main` and every morning, publishes to GitHub Pages and pings IndexNow. Pull requests get a build check only. To also copy each build to the Pi, see `deploy/README.md`.
+`.github/workflows/pages.yml` builds on every push to `main` and every morning, publishes to GitHub Pages and pings IndexNow. Pull requests are checked, not deployed. To also copy each build to the Pi, see `deploy/README.md`.

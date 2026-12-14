@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "build:checks": "astro check && astro build --mode checks",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test \"tests/*.test.mjs\"",
@@ -15,27 +16,27 @@
     "check:site": "node scripts/check-site.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:impeccable": "impeccable detect src/ dist/ --no-advisory",
-    "verify": "npm run check:design && npm run build && npm test && npm run check:site && npm run check:impeccable && npm run check:browser",
+    "verify": "npm run check:design && npm run build:checks && npm test && npm run check:site && npm run check:impeccable && npm run check:browser",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "engines": {
     "node": ">=22.23.4"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.4.0",
-    "@astrojs/mdx": "^8.2.0",
-    "@astrojs/rss": "^4.0.20",
-    "@astrojs/vue": "^7.1.7",
-    "@shikijs/transformers": "^4.6.1",
-    "astro": "^7.5.1",
-    "gsap": "^3.15.1",
-    "image-size": "^2.3.0",
-    "vue": "^3.5.47"
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/vue": "7.1.7",
+    "@shikijs/transformers": "4.6.1",
+    "astro": "7.5.1",
+    "gsap": "3.15.1",
+    "image-size": "2.3.0",
+    "vue": "3.5.47"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "impeccable": "^4.13.14",
-    "playwright": "^1.63.0",
-    "typescript": "^6.0.3"
+    "@astrojs/check": "0.9.12",
+    "impeccable": "4.13.14",
+    "playwright": "1.63.0",
+    "typescript": "6.0.3"
   }
 }
