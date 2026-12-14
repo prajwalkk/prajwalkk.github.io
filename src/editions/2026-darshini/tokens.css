@@ -48,11 +48,11 @@
   --container:71.25rem;--container-pad:var(--space-l);
   --dur-0:.2s;--dur-1:.35s;--dur-2:.6s;--dur-blink:1s;
   --z-sticky:20;--z-overlay:30;
-  /* Depth: shadows use the palette's --shadow; shades and sheen are neutral overlays */
-  --elev-1:0 .25rem .75rem rgb(var(--shadow)/.22);
-  --elev-2:0 1rem 2.5rem rgb(var(--shadow)/.25);
-  --elev-3:0 1.5rem 4rem rgb(var(--shadow)/.35);
-  --elev-key:0 .1875rem 0 rgb(var(--shadow)/.5);--elev-key-down:0 .0625rem 0 rgb(var(--shadow)/.5);
+  /* Depth: neutral black only; a tinted shadow reads as a glow on the dark theme */
+  --elev-1:0 .25rem .75rem rgb(0 0 0/.22);
+  --elev-2:0 1rem 2.5rem rgb(0 0 0/.25);
+  --elev-3:0 1.5rem 4rem rgb(0 0 0/.35);
+  --elev-key:0 .1875rem 0 rgb(0 0 0/.5);--elev-key-down:0 .0625rem 0 rgb(0 0 0/.5);
   --shade-1:rgb(0 0 0/.22);--shade-2:rgb(0 0 0/.3);--shade-3:rgb(0 0 0/.36);--sheen:rgb(255 255 255/.08);
   /* Small type and line details that follow the text they sit in */
   --text-code:.89em;--text-print:.8em;--code-pad:.1em .3em;--icon-inline:1em;
