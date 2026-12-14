@@ -28,6 +28,8 @@ Wordmark text is `#FBEDE2` on red and `#2A120C` on cream.
 ## Lockups (`lockups/`)
 - `*-horizontal`: the small mark plus the name. Use it in the nav, footer and email.
 - `*-stacked`: the large mark above the name. Use it on About pages, social cards and title slides. `vadey-loop-stacked-paint` uses the painted mark.
+- Each lockup carries its own brand's mark. prajwalkk: `infinity` in horizontal, `infinity-paint` in stacked. Vadey Loop: `vadey-loop-compact` in horizontal (it sits at 24 to 64px), `vadey-loop-full` in stacked, `vadey-loop-paint` in stacked-paint.
+- The clean Vadey Loop lockups are built from those marks and the wordmark in `vadey-loop-stacked-paint`: run `npm run brand:lockups` in the site repo after changing either. `npm run check:design` fails if a lockup's mark, wordmark or title belongs to the other brand.
 - Wordmark: lowercase Unbounded, drawn as outlines. "**vadey** loop" pairs 700 with 300; "prajwalkk" is 700.
 
 ## Web and social

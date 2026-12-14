@@ -34,6 +34,10 @@ export function checkFile(f) {
     if (!PUBLIC_ALLOWED.some((r) => r.test(f))) say(0, 'public/ is only for fonts, sw.js and the IndexNow key. Logos, icons and share cards live in src/assets/brand/ (DESIGN.md §5).');
     return problems;
   }
+  if (/^src\/assets\/brand\/lockups\/.*\.svg$/.test(f) && existsSync(join(root, f))) {
+    for (const m of lockupProblems(f)) say(0, m);
+    return problems;
+  }
   if (!existsSync(join(root, f)) || f.startsWith('src/assets/brand/')) return problems;
   const text = read(f);
 
@@ -64,6 +68,31 @@ export function checkFile(f) {
     for (const c of contrastFailures(parseTokens(text))) say(0, c.missing ? `token --${c.fg} or --${c.bg} is missing (${c.theme}); the contrast check needs it.` : `--${c.fg} on --${c.bg} is ${c.ratio}:1 in ${c.theme}; needs ${c.min}:1 (WCAG AA, DESIGN.md §2).`);
   }
   return problems;
+}
+
+// Lockups must carry their own brand's mark and wordmark (src/assets/brand/README.md, DESIGN.md §5).
+// The mark is the first group's paths: they must be the exact outlines of a mark in that brand's folder, in the same
+// colourway. The wordmark must be the exact outlines used by the brand's reference lockup.
+const BRANDS = {
+  prajwalkk: { name: 'prajwalkk', marks: 'prajwalkk', ref: 'prajwalkk-stacked.svg' },
+  'vadey-loop': { name: 'Vadey Loop', marks: 'vadey-loop', ref: 'vadey-loop-stacked-paint.svg', not: /^vadey-loop-tiny/ },
+};
+const svgPaths = (svg) => [...svg.matchAll(/ d="([^"]*)"/g)].map((m) => m[1]);
+const svgGroups = (svg) => [...svg.matchAll(/<g\b[^>]*>([\s\S]*?)<\/g>/g)].map((m) => svgPaths(m[1]));
+export function lockupProblems(f) {
+  const file = f.split('/').pop();
+  const key = Object.keys(BRANDS).find((k) => file.startsWith(`${k}-`));
+  if (!key) return [`unknown lockup "${file}": name it prajwalkk-* or vadey-loop-* (src/assets/brand/README.md).`];
+  const b = BRANDS[key], svg = read(f), out = [];
+  if (!svg.includes(`<title>${b.name}</title>`) || !svg.includes(`aria-label="${b.name}"`)) out.push(`title and aria-label must be "${b.name}".`);
+  const [mark = [], word = []] = svgGroups(svg);
+  const tone = /-light\.svg$/.test(file) ? /-light\.svg$/ : /(?<!-light)\.svg$/;
+  const dir = `src/assets/brand/${b.marks}`;
+  const own = new Set(readdirSync(join(root, dir)).filter((n) => tone.test(n) && !(b.not && b.not.test(n))).flatMap((n) => svgPaths(read(`${dir}/${n}`))));
+  if (!mark.length || !mark.every((d) => own.has(d))) out.push(`the mark is not one of ${dir}/ (${/-light/.test(file) ? '-light' : 'default'} colourway). A ${b.name} lockup must use its own mark: rebuild it (npm run brand:lockups) or copy the mark's outlines exactly.`);
+  const refWord = svgGroups(read(`src/assets/brand/lockups/${b.ref}`))[1] ?? [];
+  if (word.join('|') !== refWord.join('|')) out.push(`the wordmark differs from ${b.ref}'s "${b.name}" outlines.`);
+  return out;
 }
 
 const walk = (dir) => readdirSync(join(root, dir)).flatMap((n) => {

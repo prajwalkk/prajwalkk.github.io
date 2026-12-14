@@ -72,6 +72,7 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 - **Colourways:** use yellow `#FFCB3D` with brass `#F0AC45` on red or dark, and `-light` (red `#7A2215` with burnt brass `#B8541F`) on cream or white. Never put yellow on cream. The wordmark is `#FBEDE2` on red and `#2A120C` on cream.
 - **Use it, don't redraw it:** inline marks with `<BrandSvg svg={brand.…} />` from `src/lib/brand.ts`, which maps the kit's colours to theme variables. Web icons and social cards are served from the kit by `src/integrations/brand-files.mjs`. Don't copy brand files into `public/`.
 - **Placement:** the home hero shows the painted mark with the paint-on reveal. The nav shows the mark that morphs into ∞ as you scroll (thresholds are in `src/lib/logo.ts` and match the brand README). The blog bar uses the Vadey Loop horizontal lockup, About uses the prajwalkk stacked lockup, and the footer uses the prajwalkk horizontal lockup. The loader and 404 use the vada ring. Share cards are `og-prajwalkk` for site pages and `og-vadey-loop` for blog pages.
+- **Lockups carry their own mark:** Vadey Loop lockups use the loop controller, prajwalkk lockups use ∞. `npm run brand:lockups` rebuilds the clean Vadey Loop lockups, and `check:design` fails if a lockup has the other brand's mark, wordmark or title.
 - No gradients, shadows, glows, outlines, stretching or rotating on marks. Clear space is at least the d-pad's height on every side.
 
 ## 6. Motion
