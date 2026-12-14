@@ -22,3 +22,8 @@ export function toggleTheme(from?: Element | null) {
 
 document.getElementById('toggle')?.addEventListener('click', (e) => toggleTheme(e.currentTarget as Element));
 addEventListener('vl:theme', () => toggleTheme());
+
+// Paper is white, so print in the light theme and switch back afterwards
+let before: string | undefined;
+addEventListener('beforeprint', () => { before = document.documentElement.dataset.theme; document.documentElement.dataset.theme = 'light'; });
+addEventListener('afterprint', () => { if (before) document.documentElement.dataset.theme = before; });

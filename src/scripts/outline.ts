@@ -6,7 +6,10 @@ const text = document.querySelector<HTMLElement>('.text');
 const rings = [...document.querySelectorAll<HTMLElement>('.fry')];
 const labels = [...document.querySelectorAll<HTMLElement>('.fried')];
 const heads = [...document.querySelectorAll<HTMLElement>('.text h2[id]')];
-const links = [...document.querySelectorAll<HTMLAnchorElement>('#graph a')];
+// The same headings twice: the rail on wide screens, the closed card on narrow ones
+const lists = [...document.querySelectorAll('#graph, .toc ul')].map((ul) => [...ul.querySelectorAll<HTMLAnchorElement>('a')]);
+const rail = document.querySelector<HTMLElement>('.outline');
+let open = -1;
 let queued = false;
 
 const update = () => {
@@ -19,11 +22,19 @@ const update = () => {
   const line = parseFloat(getComputedStyle(document.documentElement).fontSize) * 7;
   let cur = -1;
   heads.forEach((h, i) => { if (h.getBoundingClientRect().top < line) cur = i; });
-  links.forEach((a, i) => {
+  lists.forEach((links) => links.forEach((a, i) => {
     a.parentElement?.classList.toggle('open', i === cur);
     a.parentElement?.classList.toggle('read', i < cur);
     if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-  });
+  }));
+  // A long rail scrolls on its own: keep the open heading in it, without moving the page
+  const item = lists[0]?.[cur];
+  if (cur !== open && rail && item) {
+    const i = item.getBoundingClientRect(), r = rail.getBoundingClientRect();
+    if (i.bottom > r.bottom) rail.scrollTop += i.bottom - r.bottom;
+    else if (i.top < r.top) rail.scrollTop -= r.top - i.top;
+  }
+  open = cur;
 };
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 addEventListener('scroll', queue, { passive: true });

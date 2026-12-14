@@ -38,6 +38,9 @@
   /* Shape and line weight. Corners stay square-cut, never pills. */
   --radius-s:.25rem;--radius-m:.5rem;--radius-l:.75rem;--radius-round:50%;
   --stroke-1:.0625rem;--stroke-2:.125rem;--stroke-3:.25rem;
+  --border-chip:var(--dot);
+  /* Sizes: the smallest tap target, and the hero terminal (fixed, so nothing below it moves) */
+  --tap:2.75rem;--term-height:27rem;
   --rule-strong:var(--stroke-2) solid var(--primary);--rule-soft:var(--stroke-1) solid var(--border);
   /* Motion and layout */
   --ease:cubic-bezier(.2,.8,.2,1);

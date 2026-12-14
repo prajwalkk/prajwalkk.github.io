@@ -16,6 +16,8 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--head) + 1rem);scroll-padding-bottom:var(--foot);-webkit-text-size-adjust:100%}
+/* Large screens: every size is in rem, so one rule scales the whole site. max() keeps a larger user setting. */
+@media (min-width:120em){html{font-size:max(100%,calc(100vw / 120))}}
 body{margin:0;background:var(--theme);color:var(--content);font:400 var(--text-m)/var(--lh-body) var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100dvh}
 main{flex:1 0 auto}
 h1,h2,h3{font-family:var(--sign);font-weight:700;letter-spacing:-.015em;color:var(--primary);text-wrap:balance;margin:0}
@@ -59,7 +61,7 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 @media (hover:hover) and (pointer:fine){.menu a:hover{color:var(--paint)}}
 
 /* Home: the hero board */
-.board{padding:2rem 0 1rem}
+.board{padding:2rem 0 1rem;overflow-x:clip}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30rem);gap:3rem;align-items:center}
 .hero h1{color:var(--paint);font-size:var(--text-hero);line-height:var(--lh-tight);letter-spacing:-.02em;margin-bottom:0.25em}
 .hero h1 .w{display:inline-block}
@@ -90,11 +92,18 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 @media (prefers-reduced-motion:reduce){.cta a::after,.cta a:hover::after{animation:none}}
 
 /* Terminal */
-.term{position:relative;background:var(--term-bg);color:var(--term-ink);border:0.0625rem solid var(--board-line);border-radius:0.75rem;font:400 var(--text-s)/1.55 var(--mono);box-shadow:0 1rem 2.5rem rgb(0 0 0/.25);display:flex;flex-direction:column;min-height:22rem;max-height:29rem}
+.term{position:relative;background:var(--term-bg);color:var(--term-ink);border:0.0625rem solid var(--board-line);border-radius:0.75rem;font:400 var(--text-s)/1.55 var(--mono);box-shadow:0 1rem 2.5rem rgb(0 0 0/.25);display:flex;flex-direction:column;height:var(--term-height)}
 .tbar{display:flex;justify-content:space-between;gap:1rem;padding:0.625rem 1rem;border-bottom:0.0625rem solid var(--term-line);color:var(--term-dim);font-size:var(--text-s)}
 .tout{flex:1;overflow-y:auto;padding:0.875rem 1rem 0.25rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .tout .p{color:var(--paint)}.tout .m{color:var(--term-dim)}.tout .a{color:var(--term-accent)}
 .tout a{color:var(--term-link);display:inline-block;padding-block:var(--space-xs)}
+.help{display:grid;grid-template-columns:10ch minmax(0,1fr);gap:0 var(--space-s);margin:0}
+.help dt{color:var(--term-accent)}.help dd{margin:0;color:var(--term-dim)}
+/* Without scripts the terminal shows its first two commands as plain text, and takes no input */
+.js .nojs{display:none}
+html:not(.js) :is(.tin,.try){display:none}
+html:not(.js) .vl-paint .m{opacity:1;stroke-dashoffset:0}
+html:not(.js) .vl-paint .btns{opacity:1;transform:none}
 .tin{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem 0.75rem}
 .tin label{color:var(--paint)}
 .tin input{flex:1;min-height:2.75rem;border:0;background:transparent;color:var(--term-ink);font:400 1rem/1 var(--mono);caret-color:var(--paint)}
@@ -117,9 +126,9 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 .card{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem 2rem;align-content:start;padding:2rem;border:var(--rule-soft);border-radius:0.75rem;background:var(--entry)}
 .card.compact{padding:1.5rem}
 .card[hidden]{display:none}
-.card :is(h2,h3){font-size:var(--text-h3);line-height:var(--lh-h3);margin-bottom:0.5rem}
-.card :is(h2,h3) a{color:var(--primary);text-decoration:none;padding-block:0.625rem}
-@media (hover:hover) and (pointer:fine){.card :is(h2,h3) a:hover{color:var(--accent);text-decoration:underline 0.125rem;text-underline-offset:.2em}}
+.card h2{font-size:var(--text-h3);line-height:var(--lh-h3);margin-bottom:0.5rem}
+.card h2 a{color:var(--primary);text-decoration:none;padding-block:0.625rem}
+@media (hover:hover) and (pointer:fine){.card h2 a:hover{color:var(--accent);text-decoration:underline 0.125rem;text-underline-offset:.2em}}
 .card p{max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .shot{display:block;max-width:30rem}
 .shot img{display:block;width:100%;height:auto;object-fit:cover;object-position:left center;border-radius:0.375rem}
@@ -144,7 +153,7 @@ code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:
 
 /* Chips are interactive (bordered); pills are static (filled) */
 .chip,.pill{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;border-radius:0.25rem}
-.chip{border:var(--rule-soft);background:var(--entry);color:var(--primary);font:400 var(--text-s)/1.3 var(--mono);text-decoration:none}
+.chip{border:var(--stroke-1) solid var(--border-chip);background:var(--entry);color:var(--primary);font:400 var(--text-s)/1.3 var(--mono);text-decoration:none}
 .pill{padding:0.3125rem 0.5rem;background:var(--code-bg);color:var(--primary);font:600 var(--text-xs)/1.4 var(--sans)}
 a.chip{min-width:2.75rem;min-height:2.75rem;padding:0 0.75rem}
 @media (hover:hover) and (pointer:fine){a.chip:not([aria-current]):hover,.meta a:hover .chip{border-color:var(--accent);background:var(--code-bg)}}
@@ -178,35 +187,44 @@ a.chip{min-width:2.75rem;min-height:2.75rem;padding:0 0.75rem}
 .cover{margin-top:1rem}
 .cover img{display:block;width:auto;max-width:100%;height:auto;max-height:22.5rem;border-radius:0.75rem}
 .outline{display:none}
-details.toc{margin:0 0 1.5rem;background:var(--entry);border:0.0625rem solid var(--border);border-radius:0.5rem}
-details.toc summary{min-height:2.75rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0 1rem;font-weight:700;cursor:pointer;color:var(--primary)}
-details.toc ul{list-style:none;margin:0;padding:0 1.25rem 0.75rem}
-details.toc a{display:block;min-height:2.75rem;line-height:1.35;padding:0.6rem 0}
+details.toc{margin:0 0 1.5rem;background:var(--entry);border:var(--rule-soft);border-radius:var(--radius-m)}
+details.toc summary{min-height:var(--tap);display:flex;align-items:center;gap:var(--space-xs);padding:0 var(--space-s);list-style:none;cursor:pointer}
+details.toc summary::-webkit-details-marker{display:none}
+details.toc summary::after{content:"";width:var(--space-2xs);height:var(--space-2xs);border:solid var(--primary);border-width:0 var(--stroke-2) var(--stroke-2) 0;rotate:45deg;translate:0 -0.125rem}
+details.toc[open] summary::after{rotate:225deg;translate:0 0.125rem}
+@media (prefers-reduced-motion:no-preference){details.toc summary::after{transition:rotate .2s var(--ease)}}
+details.toc ul{list-style:none;margin:0;padding:0 var(--space-s) var(--space-xs)}
+details.toc a{display:block;min-height:var(--tap);padding:var(--space-xs) 0}
+.fry p,details.toc summary{font:700 var(--text-xl)/var(--lh-tight) var(--sign);color:var(--primary)}
+.graph a,details.toc a{font:400 var(--text-m)/var(--lh-ui) var(--sans);color:var(--secondary);text-decoration:none}
+:is(.graph,.toc) .open>a{color:var(--primary);font-weight:700}
+@media (hover:hover) and (pointer:fine){:is(.graph,.toc) li a:hover{color:var(--accent)}}
 @media (min-width:68.75em){
   .layout{grid-template-columns:15.625rem minmax(0,50rem);column-gap:5.625rem}
   .layout>*{grid-column:2}
-  .layout>.outline{display:block;grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:calc(var(--head) + 1.5rem);margin-top:1.5rem}
+  .layout>.outline{display:block;grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:calc(var(--head) + 1.5rem);margin-top:1.5rem;
+    max-height:calc(100dvh - var(--head) - var(--foot) - 2rem);overflow-y:auto;overscroll-behavior:contain}
   details.toc{display:none}
 }
-.fry{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.875rem}
-.fry p{font:700 var(--text-xl)/1.1 var(--sign);color:var(--primary)}
+/* The rail: ring, line and dots share one axis; headings and links share one text edge */
+.outline{--o-dot:0.8125rem;--o-axis:1rem;--o-pad:var(--space-xs);--o-line:calc(var(--lh-ui) * var(--text-m))}
+.fry{display:flex;align-items:center;gap:var(--space-xs);margin-bottom:var(--space-xs)}
 .fry span{display:block;font:400 var(--text-s)/1.4 var(--sans);color:var(--secondary);font-variant-numeric:tabular-nums}
-.fry svg{width:3.25rem;height:3.25rem;flex:none;transform:rotate(-90deg)}
-.fry circle{fill:none;stroke:var(--raw);stroke-width:13}
-.fry .done{stroke:var(--ring-done);stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--done,0))}
+.fry svg{width:2rem;height:2rem;flex:none;transform:rotate(-90deg)}
+.fry circle{fill:none;stroke:var(--dot);stroke-opacity:.45;stroke-width:8}
+.fry .done{stroke:var(--ring-done);stroke-opacity:1;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--done,0))}
 /* The closed contents card shows the same ring and how far you've read */
-summary .fry{margin:0 0 0 auto;gap:0.5rem}
+summary .fry{margin:0 0 0 auto;gap:var(--space-2xs)}
 summary .fry svg{width:1.75rem;height:1.75rem}
-summary .fry span{font-variant-numeric:tabular-nums}
 .graph{list-style:none;margin:0;padding:0;position:relative}
-.graph::before{content:"";position:absolute;inset:0.875rem auto 0.875rem 0.375rem;width:0.0625rem;background:var(--dot)}
+.graph::before{content:"";position:absolute;top:calc(var(--o-pad) + var(--o-line) / 2);bottom:calc(var(--o-pad) + var(--o-line) / 2);left:calc(var(--o-axis) - var(--stroke-1) / 2);width:var(--stroke-1);background:var(--dot)}
 .graph li{position:relative}
-.graph a{display:block;padding:0.3125rem 0 0.3125rem 1.625rem;font-size:var(--text-m);line-height:1.35;color:var(--secondary);text-decoration:none}
-.graph a::before{content:"";position:absolute;top:0.5625rem;left:0;width:0.8125rem;height:0.8125rem;border:0.125rem solid var(--dot);border-radius:50%;background:var(--theme)}
+.graph a{display:block;padding:var(--o-pad) 0 var(--o-pad) var(--tap)}
+.graph a:focus-visible{outline-offset:-0.125rem}
+.graph a::before{content:"";box-sizing:border-box;position:absolute;top:calc(var(--o-pad) + (var(--o-line) - var(--o-dot)) / 2);left:calc(var(--o-axis) - var(--o-dot) / 2);
+  width:var(--o-dot);height:var(--o-dot);border:var(--stroke-2) solid var(--dot);border-radius:var(--radius-round);background:var(--theme)}
 .graph .read>a::before{background:var(--dot)}
-.graph .open>a{color:var(--primary);font-weight:700}
-.graph .open>a::before{border:0.25rem solid var(--vada);background:var(--theme)}
-@media (hover:hover) and (pointer:fine){.graph a:hover{color:var(--accent)}}
+.graph .open>a::before{border:var(--stroke-3) solid var(--vada);background:var(--theme)}
 
 /* The bill (post facts). Its look is the edition's; its layout is core. */
 .slip{position:relative;max-width:37.5rem;margin:1rem 0 1.25rem;padding:1.125rem 1.75rem 1.25rem}
@@ -240,7 +258,8 @@ blockquote{margin:0 0 1.25rem;padding:0 0 0 1rem;border-left:0.1875rem solid var
 .note-title{font-weight:700;color:var(--primary);margin-bottom:0.25rem!important}
 .note-warning,.note-caution{border-left-color:var(--accent)}
 figure{margin:0}
-.text figure.photo{margin:2rem 0;max-width:calc(var(--w,500)/var(--h,500)*26.25rem)}
+/* Never drawn wider than its file, nor taller than 26.25rem */
+.text figure.photo{margin:2rem 0;max-width:min(calc(var(--w,500) / 16 * 1rem),calc(var(--w,500) / var(--h,500) * 26.25rem))}
 .text figure.photo img{display:block;width:100%;height:auto;border-radius:0.375rem}
 @media (min-width:64em){
   .text>figure.photo.portrait{float:left;width:40%;margin:0.5rem 2rem 1rem 0}
@@ -248,10 +267,10 @@ figure{margin:0}
 }
 .text::after{content:"";display:block;clear:both}
 .shelf{display:flex;flex-wrap:wrap;gap:1.5rem 1.25rem;margin:2rem 0}
-.shelf figure.photo{margin:0;flex:calc(var(--w)/var(--h)) 1 calc(var(--w)/var(--h)*15.625rem);max-width:calc(var(--w)/var(--h)*26.25rem)}
+.shelf figure.photo{margin:0;flex:calc(var(--w)/var(--h)) 1 calc(var(--w)/var(--h)*15.625rem);max-width:min(calc(var(--w) / 16 * 1rem),calc(var(--w) / var(--h) * 26.25rem))}
 .shelf figure.photo img{aspect-ratio:var(--w)/var(--h)}
 figcaption{max-width:var(--measure-prose);margin-top:0.625rem;font-size:var(--text-s);line-height:1.45;color:var(--secondary)}
-figcaption a{display:inline-block;padding-block:0.25rem}
+figcaption a{padding-block:var(--space-s)}
 
 /* Code */
 .code{position:relative;margin:1.5rem 0;background:var(--code-block-bg);border:0.0625rem solid var(--code-edge);border-radius:0.5rem;color:var(--code-ink)}
@@ -316,12 +335,13 @@ figcaption a{display:inline-block;padding-block:0.25rem}
 .story dd{margin:0;color:var(--secondary)}
 
 /* Work and Resume share one grid: dates or status on the left, the work on the right */
-.rows{margin-top:1.5rem}
+.group{margin:2.5rem 0 var(--space-s)}
+.rows{margin-top:0}
 .row{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:0.5rem 2rem;padding:1.5rem 0;border-top:var(--rule-soft)}
 .row:first-child{border-top:var(--rule-strong)}
 .row .when{display:flex;flex-direction:column;align-items:flex-start;gap:0.25rem;font:600 var(--text-s)/1.6 var(--mono);color:var(--secondary)}
-.row :is(h2,h3){font-size:var(--text-h3);line-height:var(--lh-h3)}
-.row.edu :is(h2,h3){font-size:var(--text-l);font-weight:600}
+.row h3{font-size:var(--text-h3);line-height:var(--lh-h3)}
+.row.edu h3{font-size:var(--text-l);font-weight:600}
 .row p,.row ul:not(.pills){max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .row p{margin-top:0.375rem}
 .job .org{color:var(--secondary)}
@@ -426,8 +446,34 @@ html{scrollbar-color:var(--dot) var(--theme)}
   .floor ul a span{position:absolute;width:0.0625rem;height:0.0625rem;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .floor svg{width:1.25rem;height:1.25rem}
 }
-/* Short screens held sideways: both bars scroll away */
-@media (max-height:31.25em){
+/* Short windows (sideways phones, or 200% zoom): both bars scroll away */
+@media (max-height:37.5em){
   .header,.floor{position:relative}
   html{scroll-padding-top:1rem;scroll-padding-bottom:0}
+}
+
+/* Pressed: everything you can press answers */
+a:active,summary:active{opacity:.7}
+.sections a:active{transform:translateY(var(--stroke-1))}
+@media (hover:hover) and (pointer:fine){.sections a:hover{color:var(--paint);text-decoration:underline var(--stroke-2);text-underline-offset:.2em}}
+
+/* The 404 message sits in the middle of the page */
+main:has(.oops){display:grid;align-content:center}
+
+/* Forced colours: the brand marks follow the system's text colour, and boxes keep an edge */
+@media (forced-colors:active){
+  :root,:root :is(.header,.board,.floor){--ring-ink:CanvasText;--ring-dot:CanvasText;--lockup-word:CanvasText;--paint:CanvasText}
+  :is(.term,.slip,.cta a,.chip,.pill){border:var(--stroke-1) solid CanvasText}
+}
+
+/* Print: no bars or controls, nothing left hidden by an animation, and addresses after outside links */
+@media print{
+  .header,.floor,.skip,.pn,.comments,.copy,.term,.try,.hero-mark,.filters,.outline{display:none!important}
+  :is(.counter>h2,.band h2,.sub,.proj,.card,.job,.story dl>div,.slip,.hero h1 .w,.hero p,.sections li,.pills li,.text .line){opacity:1!important;translate:none!important;transform:none!important;clip-path:none!important}
+  .board,.code,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .layout{display:block}
+  details.toc summary::after,summary .fry{display:none}
+  details.toc::details-content{content-visibility:visible;display:block}
+  .text a[href^="http"]:not(.chip)::after{content:" (" attr(href) ")";font-size:.8em}
+  img,figure,pre{break-inside:avoid}
 }

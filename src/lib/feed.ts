@@ -14,7 +14,8 @@ export async function feed(posts: Post[], title: string, description: string, se
     const { Content } = await render(p);
     const html = (await container.renderToString(Content))
       .replace(/(src|href)="\/(?!\/)/g, `$1="${site.url}/`)
-      .replace(/<button[^>]*class="copy"[^>]*>.*?<\/button>/g, '');
+      .replace(/<button[^>]*class="copy"[^>]*>.*?<\/button>/g, '')
+      .replace(/ (srcset|sizes)="[^"]*"/g, '');
     items.push({
       title: p.data.title, link: href(p), pubDate: p.data.date, description: p.data.description,
       categories: [section(p)?.title ?? '', ...p.data.tags].filter(Boolean), content: html,

@@ -80,6 +80,7 @@ const jumps = [
   <script is:inline define:vars={{ colours: edition.themeColor }}>
     // Pick the theme before anything paints: saved choice first, then the system setting
     const root = document.documentElement;
+    root.classList.add('js'); // styles that wait for a script check for this
     const saved = localStorage.getItem('pref-theme');
     root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const paint = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', colours[root.dataset.theme]);
