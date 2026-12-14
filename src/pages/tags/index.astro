@@ -2,12 +2,20 @@
 import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
 import BlogHeader from '~/components/BlogHeader.astro';
-import { getTags } from '~/lib/posts';
+import { getPosts, getTags, href } from '~/lib/posts';
 const tags = await getTags();
+const posts = await getPosts();
 ---
 <Base title="Tags" description="Every topic on Vadey Loop." image={og.blog}>
   <section class="wide counter" aria-labelledby="h">
-    <BlogHeader id="h" title="Tags">Every topic on the blog. <a href="/blog/">All posts</a></BlogHeader>
-    <ul class="tags tagcloud">{tags.map(([t, n]) => <li><a href={`/tags/${t}/`}>{t} ({n})</a></li>)}</ul>
+    <BlogHeader id="h" title="Tags">Every topic on the blog. <a class="util" href="/blog/">All posts</a></BlogHeader>
+    <ul class="tagindex">
+      {tags.map(([t, n]) => (
+        <li>
+          <a class="chip" href={`/tags/${t}/`}><span>#<b>{t}</b></span><span class="n">({n})</span></a>
+          <ul>{posts.filter((p) => p.data.tags.includes(t)).map((p) => <li><a href={href(p)}>{p.data.title}</a></li>)}</ul>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>

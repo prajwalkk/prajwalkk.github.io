@@ -9,5 +9,5 @@ const { post } = Astro.props;
 <ul class="meta">
   <li class="when"><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time> · {minutes(post)} min read</li>
   <li><a href={`/${sectionSlug(post)}/`}><span class="chip">{section(post)?.title} · {edition.kitchen[sectionSlug(post)]?.name}</span></a></li>
-  <li><span class="chip"><Ring status={post.data.status} /></span></li>
+  <li><span class="pill"><Ring status={post.data.status} /></span></li>
 </ul>

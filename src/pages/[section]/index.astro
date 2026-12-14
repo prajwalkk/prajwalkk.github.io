@@ -17,9 +17,11 @@ const k = edition.kitchen[s.slug];
 ---
 <Base title={`${s.title} | ${site.blog}`} description={s.about} image={og.blog} feed={{ title: `${site.blog}: ${s.title}`, href: `/${s.slug}/index.xml` }}>
   <section class="wide counter" aria-labelledby="h">
-    <BlogHeader id="h" title={k ? `${s.title}\u00a0· ${k.name}` : s.title}>{s.about}{k && <> Nicknamed <strong>{k.name}</strong>: {k.why}.</>}</BlogHeader>
+    <BlogHeader id="h" title={s.title} nick={k?.name}>{s.about}{k && <> Nicknamed <a href="/about/#categories"><strong>{k.name}</strong></a>: {k.why}.</>}</BlogHeader>
     <Filters current={s.slug} />
-    <BlogList posts={posts} />
-    <p class="fresh"><a href={`/${s.slug}/index.xml`}>Fresh batches via RSS</a></p>
+    <div class="ruled">
+      <BlogList posts={posts} />
+    </div>
+    <p class="fresh"><a class="util" href={`/${s.slug}/index.xml`}>Fresh batches via RSS</a></p>
   </section>
 </Base>

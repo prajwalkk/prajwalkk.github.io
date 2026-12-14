@@ -22,3 +22,26 @@
   --code-bg:#311A14;--code-block-bg:#120806;--code-edge:#4E2A20;--ring-done:#E3922F;
   --ring-ink:#FFCB3D;--ring-dot:#F0AC45;--lockup-word:#FBEDE2;
 }
+
+/* The scales. A new edition may change the values; it must keep the names (DESIGN.md §3). */
+:root{
+  /* Type: legal, meta, UI, body and lead, then one size per heading level */
+  --text-xs:.8125rem;--text-s:.875rem;--text-m:1rem;--text-l:1.125rem;--text-xl:1.25rem;
+  --text-h3:1.375rem;--text-h2:1.75rem;--text-h1:2rem;
+  --text-hero:clamp(2rem,3.9vw,3.125rem);--text-display:clamp(3.5rem,9vw,5.5rem);
+  --lh-tight:1.1;--lh-ui:1.35;--lh-body:1.65;--lh-lead:1.5;
+  --lh-h1:1.15;--lh-h2:1.2;--lh-h3:1.25;
+  --measure-prose:66ch;
+  /* Space */
+  --space-3xs:.25rem;--space-2xs:.5rem;--space-xs:.75rem;--space-s:1rem;--space-m:1.25rem;
+  --space-l:1.5rem;--space-xl:2rem;--space-2xl:3rem;--space-3xl:4.5rem;
+  /* Shape and line weight. Corners stay square-cut, never pills. */
+  --radius-s:.25rem;--radius-m:.5rem;--radius-l:.75rem;--radius-round:50%;
+  --stroke-1:.0625rem;--stroke-2:.125rem;--stroke-3:.25rem;
+  --rule-strong:var(--stroke-2) solid var(--primary);--rule-soft:var(--stroke-1) solid var(--border);
+  /* Motion and layout */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:4rem;--foot:0rem;
+}
+/* Wide screens: the big page title, and the footer that stays pinned */
+@media (min-width:64em){:root{--text-h1:3rem;--lh-h1:1.1;--foot:3rem}}

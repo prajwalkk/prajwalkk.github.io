@@ -53,15 +53,38 @@ The full set is in `src/editions/2026-darshini/tokens.css`. Contrast is WCAG AA 
 Three families, self-hosted from `public/fonts/` under the SIL OFL:
 
 - **Unbounded 700** for the logo wordmark and headings (`--sign`).
-- **Inter** for body text and UI (`--sans`). Post text is 1.125rem (1.1875rem when wide), line-height 1.65, with a measure of about 35em.
+- **Inter** for body text and UI (`--sans`).
 - **JetBrains Mono** for code, the terminal, the bill and buttons (`--mono`).
 - **Anek** for Kannada only (ವಡೆ). Never for Latin text.
 
 No other fonts. Don't bring back Atkinson Hyperlegible or Anek Latin.
 
+### Type scale
+
+Sizes come from the edition's `tokens.css`. Don't add one-off sizes.
+
+| Token | rem | Line height | Use |
+|---|---|---|---|
+| `--text-h1` | 2, and 3 from 64em | 1.15, then 1.1 | Page titles (the home hero keeps `--text-hero`) |
+| `--text-h2` | 1.75 | 1.2 | Section headings |
+| `--text-h3` | 1.375 | 1.25 | Titles of items in a list or timeline |
+| `--text-xl` | 1.25 | 1.5 | The lead paragraph under an h1 |
+| `--text-l` | 1.125 | 1.65 | Body text and descriptions, posts included |
+| `--text-m` | 1 | | Nav, utility links, controls |
+| `--text-s` | 0.875 | | Mono meta, chips, code, captions |
+| `--text-xs` | 0.8125 | | Pills and footer small print |
+
+Prose is at most `--measure-prose` (66ch) wide. Mono is for code, labels and slugs, never for item titles.
+
 ## 4. Buttons and links
 
-Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case in mono, with a `>` before and a `_` cursor after. The cursor blinks three times, then stops (it blinks on hover with a mouse). They are square-cornered (0.25rem), never pill-shaped or rounded. The class is `.cta`. The header's `$ cd` trigger is drawn as a keycap with a `/` key hint. Filters and small tags (`/blog/`) are square-cornered chips too, never pill-shaped. Links in text are underlined. Links to other sites open in a new tab (a rehype plugin does this).
+Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>` before and a `_` cursor after as decoration. The cursor blinks three times, then stops (it blinks on hover with a mouse). They are square-cornered, never pill-shaped or rounded. The class is `.cta`. The header's `$ cd` trigger is drawn as a keycap with a `/` key hint.
+
+- **Chips** (`.chip`) are interactive: section filters, tags, the section label under a post title. Mono, a 0.0625rem `--border` edge, `--entry` fill; hover fills with `--code-bg`.
+- **Pills** (`.pill`) are static: a post's status, a project's tools. Inter 600, `--code-bg` fill, no edge.
+- Both are square-cornered (`--radius-s`), never pill-shaped, despite the name.
+- **Utility links** (`.util`: All posts, Browse by tag, RSS, Source, View as Markdown) are Inter 600, `--text-m`, underlined.
+- Links in text are underlined. Links use `--accent`, except on the bill, which uses `--slip-link`. Links to other sites open in a new tab (a rehype plugin does this).
 
 ## 5. Brand
 
@@ -71,7 +94,7 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 - **Vadey Loop size ladder:** `vadey-loop-paint` at 160px and up, `vadey-loop-full-brush` from 128 to 160px, `vadey-loop-full` from 64 to 128px, `vadey-loop-compact` from 24 to 64px, and ∞ below 24px. Brush and paint versions are for large sizes only.
 - **Colourways:** use yellow `#FFCB3D` with brass `#F0AC45` on red or dark, and `-light` (red `#7A2215` with burnt brass `#B8541F`) on cream or white. Never put yellow on cream. The wordmark is `#FBEDE2` on red and `#2A120C` on cream.
 - **Use it, don't redraw it:** inline marks with `<BrandSvg svg={brand.…} />` from `src/lib/brand.ts`, which maps the kit's colours to theme variables. Web icons and social cards are served from the kit by `src/integrations/brand-files.mjs`. Don't copy brand files into `public/`.
-- **Placement:** the home hero shows the painted mark with the paint-on reveal. The nav shows the mark that morphs into ∞ as you scroll (thresholds are in `src/lib/logo.ts` and match the brand README). Blog list pages (`/blog/`, sections, tags) put the Vadey Loop horizontal lockup beside their heading (above it on tablets and phones), linked to `/blog/`; there is no separate blog bar. About uses the prajwalkk stacked lockup, and the footer uses the prajwalkk horizontal lockup. The loader and 404 use the vada ring. Share cards are `og-prajwalkk` for site pages and `og-vadey-loop` for blog pages.
+- **Placement:** the home hero shows the painted mark with the paint-on reveal. The nav shows the mark that morphs into ∞ as you scroll (thresholds are in `src/lib/logo.ts` and match the brand README). Blog list pages (`/blog/`, sections, tags) put the Vadey Loop horizontal lockup beside their heading (above it on tablets and phones), linked to `/blog/`; there is no separate blog bar. About uses the prajwalkk stacked lockup (beside the text from 64em, after it below), and the footer uses the prajwalkk horizontal lockup. The loader and 404 use the vada ring. Share cards are `og-prajwalkk` for site pages and `og-vadey-loop` for blog pages.
 - **Lockups carry their own mark:** Vadey Loop lockups use the loop controller, prajwalkk lockups use ∞. `npm run brand:lockups` rebuilds the clean Vadey Loop lockups, and `check:design` fails if a lockup has the other brand's mark, wordmark or title.
 - No gradients, shadows, glows, outlines, stretching or rotating on marks. Clear space is at least the d-pad's height on every side.
 
@@ -86,14 +109,22 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 
 - **Relative units only:** rem, em, %, ch and vw, never px in CSS, so everything follows the reader's text size. The one exception is SVG geometry.
 - **WCAG 2.1 AA:** tap targets of at least 2.75rem (44px), visible focus rings, a skip link, real headings in order, alt text on every picture, and `aria-current` on the active menu item.
-- **Phones first:** a post starts near the top of the first screen, there's no sideways scroll down to 320px, and on short landscape screens both bars scroll away.
-- **Blog lists** (`/blog/`, sections, tags): an editorial header (title, standfirst, lockup), rows, then "Fresh batches via RSS". `/blog/` and section pages have the section chips: on `/blog/` they filter in place (plain links without JavaScript), on a section page the current one is selected and the rest are links. Only `/blog/` shows the newest post as a lead card on `--entry` with its cover.
-- **Post facts** sit in one wrapping line, in rows and under a post's description: date and read time in muted mono, then section and status chips. The home page's latest posts use the same rows. A post page keeps the bill below (status, who it's written for, what it was tested with, when it was updated and the Markdown link; not the date or read time again), and a quiet "« All posts" link above its title.
-- **Pictures on paper:** a picture on its own line becomes a figure, with the caption below giving author, licence and source. `<Shelf>` lines several up at one height.
+- **Phones first:** there's no sideways scroll down to 320px, and on short landscape screens both bars scroll away. The one row that scrolls on its own is the section chips below 48em.
+- **Scrollbar:** `scrollbar-gutter: stable`, so nothing shifts between short and long pages.
+- **Footer:** the floor follows the page in a wrapped row, with the copyright line at every width. From 64em it stays pinned to the bottom.
+- **Page titles** are the same size on every page. Section pages put the kitchen name on its own line under the title. Tag pages are titled "Tag: android".
+- **Dividers:** `--rule-strong` under a list page's header, `--rule-soft` between items.
+- **Work and Resume** share one grid (`.row`): dates, or status and place, in a 10rem column on the left; one column below 48em with that line first.
+- **One post card** (`PostCard.astro`, `.card`): `--entry` fill, soft edge, `--radius-l`, h3 title. Home uses `compact` (no cover); `/blog/`, sections and tags show the cover, beside the text from 64em and above it below.
+- **Blog lists** (`/blog/`, sections, tags): an editorial header (title, standfirst, lockup at the right from 64em, above the title below), post cards, then "Fresh batches via RSS". `/blog/` and section pages have the section chips: on `/blog/` they filter in place (plain links without JavaScript), on a section page the current one is selected and the rest are links. A section gets a chip and a sitemap entry only once it has a post. Tag pages end with chips for related tags; `/tags/` lists the post titles under each tag.
+- **Post facts** sit in one wrapping line, in cards and under a post's description: date and read time in muted mono, then a section chip and a status pill.
+- **A post page:** a quiet "« All posts" link, title, description, facts, the cover, a two-line bill strip (status and who it's written for), the text, then the full bill (status, audience, what it was tested with, when it was updated and the Markdown link). Below 68.75em the closed "On this page" card shows the reading ring.
+- **Pictures on paper:** a picture on its own line becomes a figure, with the caption below giving author, licence and source. A tall picture floats beside its text from 64em. `<Shelf>` lines several up at one height.
 - **Code blocks:** a file tab (`title="…"`), the language, line numbers that never get copied, highlighted and diff lines, and a Copy button.
 
 ## 8. Writing
 
+- **Curly apostrophes** (’) everywhere readers look. Markdown text, front matter and captions get them by themselves; type them in page code. Code and the terminal stay straight.
 - **British spelling** everywhere: colour, customise, licence (noun), centre, organise.
 - **Indian English** is the site's language: pages, the feed, share tags and the manifest say `en-IN`, and `check:site` requires it.
 - Plain words first. Kitchen words are flavour that follows the plain name, never replaces it.
@@ -102,7 +133,7 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 
 ## 9. Off limits without asking Prajwal
 
-- The core layer, and this edition's palette, kitchen names and pinned floor footer.
+- The core layer, and this edition's palette, kitchen names and floor footer.
 - The three fonts and the terminal-prompt buttons.
 - The brand marks, lockups and size ladder (change them only in `src/assets/brand/`, with approval).
 - URLs of existing pages and posts.

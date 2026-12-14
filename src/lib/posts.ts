@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { sectionOf } from './site';
+import { sectionOf, sections } from './site';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -15,6 +15,11 @@ export async function getPosts(section?: string) {
 }
 
 export const sectionSlug = (p: Post) => p.id.split('/')[0];
+// Sections with at least one post. Empty ones stay reachable, but aren't offered in chips or the sitemap.
+export async function getSections() {
+  const used = new Set((await getPosts()).map(sectionSlug));
+  return sections.filter((s) => used.has(s.slug));
+}
 export const section = (p: Post) => sectionOf(sectionSlug(p));
 export const href = (p: Post) => `/${p.id}/`;
 export const vtName = (p: Post) => `post-${p.id.replace(/[^a-z0-9-]/gi, '-')}`;

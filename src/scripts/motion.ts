@@ -37,16 +37,16 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   all('.counter > h2, .band h2, .sub').forEach((el) => {
     gsap.from(el, { y: 32, opacity: 0, duration: 1, ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
-  if (has('.proj, .serving, .job, .story dl > div')) {
-    ScrollTrigger.batch('.proj, .serving, .job, .story dl > div', {
+  if (has('.proj, .card, .job, .story dl > div')) {
+    ScrollTrigger.batch('.proj, .card, .job, .story dl > div', {
       start: 'top 92%', once: true,
       onEnter: (els) => { gsap.from(els, { y: 28, opacity: 0, duration: 0.9, ease, stagger: 0.06, overwrite: true }); },
     });
   }
-  all('.proj .chips').forEach((el) => gsap.from(el.children, { scale: 0.6, opacity: 0, duration: 0.5, ease, stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
+  all('.proj .pills').forEach((el) => gsap.from(el.children, { scale: 0.6, opacity: 0, duration: 0.5, ease, stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
 
   // The bill prints out of the till
-  if (has('.slip')) gsap.from('.slip', { clipPath: 'inset(0 0 100% 0)', y: -12, duration: 1.4, ease: 'steps(14)', delay: 0.2 });
+  all('.slip').forEach((el) => gsap.from(el, { clipPath: 'inset(0 0 100% 0)', y: -12, duration: 1.4, ease: 'steps(14)', delay: 0.2, scrollTrigger: { trigger: el.parentElement, start: 'top 95%', once: true } }));
 
   // Code: lines slide in from the left, highlighted lines glow once
   all('.text .code').forEach((block) => {

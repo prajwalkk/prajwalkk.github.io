@@ -9,11 +9,15 @@ export async function getStaticPaths() {
 }
 const { tag } = Astro.params;
 const posts = (await getPosts()).filter((p) => p.data.tags.includes(tag!));
+const related = [...new Set(posts.flatMap((p) => p.data.tags))].filter((t) => t !== tag).sort();
 ---
-<Base title={`#${tag}`} description={`Posts tagged ${tag} on Vadey Loop.`} image={og.blog}>
+<Base title={`Tag: ${tag}`} description={`Posts tagged ${tag} on Vadey Loop.`} image={og.blog}>
   <section class="wide counter" aria-labelledby="h">
-    <BlogHeader id="h" title={`#${tag}`}>Posts tagged {tag}. <a href="/blog/">All posts</a> · <a href="/tags/">All tags</a></BlogHeader>
-    <BlogList posts={posts} />
-    <p class="fresh"><a href="/index.xml">Fresh batches via RSS</a></p>
+    <BlogHeader id="h" title={`Tag: ${tag}`}>Posts tagged {tag}. <a class="util" href="/blog/">All posts</a> · <a class="util" href="/tags/">All tags</a></BlogHeader>
+    <div class="ruled">
+      <BlogList posts={posts} />
+    </div>
+    {related.length > 0 && <ul class="tags related" aria-label="Tags">{related.map((t) => <li><a class="chip tag" href={`/tags/${t}/`}>{t}</a></li>)}</ul>}
+    <p class="fresh"><a class="util" href="/index.xml">Fresh batches via RSS</a></p>
   </section>
 </Base>

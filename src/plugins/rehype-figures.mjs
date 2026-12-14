@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { imageSize } from 'image-size';
+import { curl } from './curl.mjs';
 import { el, inlineLinks, isBlank, walk } from './hast.mjs';
 
 const size = (file, src) => {
@@ -24,7 +25,8 @@ export default function rehypeFigures() {
       const dim = size(file, String(img.properties.src));
       const props = { className: ['photo'] };
       if (dim?.width) props.style = `--w:${dim.width};--h:${dim.height}`;
-      parent.children[i] = el('figure', props, [img, ...(caption ? [el('figcaption', {}, inlineLinks(String(caption)))] : [])]);
+      if (dim?.height > dim?.width) props.className.push('portrait');
+      parent.children[i] = el('figure', props, [img, ...(caption ? [el('figcaption', {}, inlineLinks(curl(String(caption))))] : [])]);
       return false;
     });
   };
