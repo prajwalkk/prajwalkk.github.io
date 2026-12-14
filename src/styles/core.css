@@ -31,7 +31,7 @@ img{max-width:100%;height:auto}
 :focus-visible{outline:var(--stroke-2) solid var(--link);outline-offset:var(--focus-offset);border-radius:var(--radius-s)}
 [tabindex="-1"]:focus{outline:none}
 .wide{max-width:74.25rem;margin:0 auto;padding-inline:max(1.5rem,env(safe-area-inset-left))}
-code{font-family:var(--mono);font-size:0.89em;background:var(--code-bg);padding:0.1em 0.3em;border-radius:0.25rem;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface-tint);padding:var(--code-pad);border-radius:var(--radius-s);overflow-wrap:anywhere}
 .util{font:600 var(--text-m)/1.5 var(--sans);text-decoration:underline;text-underline-offset:.2em;padding-block:.75rem}
 .sr{position:absolute;width:0.0625rem;height:0.0625rem;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;top:0.5rem;left:0.5rem;z-index:30;padding:0.625rem 1rem;border-radius:0.5rem;background:var(--slip);color:var(--slip-ink);font-weight:700;translate:0 -200%}
@@ -273,23 +273,23 @@ figcaption{max-width:var(--measure-prose);margin-top:0.625rem;font-size:var(--te
 figcaption a{padding-block:var(--space-s)}
 
 /* Code */
-.code{position:relative;margin:1.5rem 0;background:var(--code-block-bg);border:0.0625rem solid var(--code-edge);border-radius:0.5rem;color:var(--code-ink)}
-.code-tab{display:flex;justify-content:space-between;gap:1rem;min-height:2.75rem;align-items:center;padding:0.375rem 6rem 0.375rem 1.25rem;font:400 var(--text-s)/1.4 var(--mono);color:var(--code-dim);user-select:none}
-.code.has-file .code-tab{border-bottom:0.0625rem solid rgb(255 255 255/.08)}
+.code{position:relative;margin:var(--space-l) 0;background:var(--code-block-bg);border:var(--stroke-1) solid var(--code-edge);border-radius:var(--radius-m);color:var(--code-ink)}
+.code-tab{display:flex;justify-content:space-between;gap:var(--space-s);min-height:var(--tap);align-items:center;padding:var(--space-2xs) var(--copy-room) var(--space-2xs) var(--space-m);font:400 var(--text-s)/1.4 var(--mono);color:var(--code-dim);user-select:none}
+.code.has-file .code-tab{border-bottom:var(--stroke-1) solid var(--sheen)}
 .code-file{font-weight:600;color:var(--code-ink)}
-.code pre{margin:0;padding:0.5rem 0 0.875rem;overflow-x:auto;font:400 var(--text-s)/1.6 var(--mono);background:transparent!important;counter-reset:ln;tab-size:2}
+.code pre{margin:0;padding:var(--space-2xs) 0 var(--space-s);overflow-x:auto;font:400 var(--text-s)/1.6 var(--mono);background:transparent!important;counter-reset:ln;tab-size:2}
 .code pre:focus-visible{outline-offset:calc(-1 * var(--stroke-2))}
 .code pre code{background:none;padding:0;font-size:inherit;display:block;min-width:max-content}
-.code .line{display:inline-block;width:100%;padding-right:1.25rem}
-.code .line::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3rem;padding-right:1rem;text-align:right;color:var(--code-num);user-select:none}
+.code .line{display:inline-block;width:100%;padding-right:var(--space-m)}
+.code .line::before{counter-increment:ln;content:counter(ln);display:inline-block;width:var(--code-gutter);padding-right:var(--space-s);text-align:right;color:var(--code-num);user-select:none}
 .code pre:not(:has(.line + .line)) .line::before{content:none}
-.code pre:not(:has(.line + .line)) .line{padding-left:1.25rem}
-.code .highlighted{background:var(--code-hl);box-shadow:inset 0.1875rem 0 0 var(--paint)}
+.code pre:not(:has(.line + .line)) .line{padding-left:var(--space-m)}
+.code .highlighted{background:var(--code-hl);box-shadow:inset var(--stroke-3) 0 0 var(--accent-on-board)}
 .code .diff.remove{background:var(--code-del)}
 .code .diff.remove::before{content:"−"}
 .code .diff.add{background:var(--code-add)}
 .code .diff.add::before{content:"+"}
-.copy{position:absolute;top:0;right:0.375rem;min-height:2.75rem;padding:0 0.5625rem;border:0;border-radius:0.25rem;font:600 var(--text-s)/1 var(--sans);color:var(--copy-ink);background:var(--copy-bg);cursor:pointer}
+.copy{position:absolute;top:0;right:var(--space-2xs);min-height:var(--tap);padding:0 var(--space-2xs);border:0;border-radius:var(--radius-s);font:600 var(--text-s)/1 var(--sans);color:var(--copy-ink);background:var(--copy-bg);cursor:pointer}
 @media (hover:hover) and (pointer:fine){.copy:hover{background:var(--copy-hover)}}
 
 /* Tags, post nav, comments */
