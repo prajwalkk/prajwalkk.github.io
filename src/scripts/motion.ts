@@ -7,13 +7,6 @@ const all = (s: string) => gsap.utils.toArray<HTMLElement>(s);
 const has = (s: string) => document.querySelector(s) !== null;
 const ease = 'expo.out';
 
-const spin = () => {
-  const s = document.getElementById('spin');
-  if (!s) return;
-  s.classList.remove('go'); void s.getBoundingClientRect(); s.classList.add('go');
-};
-document.getElementById('replay')?.addEventListener('click', spin);
-
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   // Hero: words rise, the lines follow, the terminal slides in, steam rises three times then stops
   if (has('.hero')) {
@@ -62,9 +55,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const hl = block.querySelectorAll('.highlighted');
     if (hl.length) gsap.from(hl, { backgroundColor: 'rgba(255,203,61,.45)', duration: 1.6, delay: 0.6, scrollTrigger: st });
   });
-
-  // The 404 vada spins when it comes into view
-  if (has('.oops')) ScrollTrigger.create({ trigger: '.oops', start: 'top 85%', once: true, onEnter: spin });
 
   // Prompt buttons lean towards a mouse pointer
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {

@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import BlogBar from '~/components/BlogBar.astro';
+import VadaRing from '~/components/VadaRing.astro';
 import { site } from '~/lib/site';
 import { edition } from '~/editions/current';
 import { type Post, getPosts, href, section, sectionSlug, longDate, minutes, vtName } from '~/lib/posts';
@@ -72,6 +73,7 @@ const ld = {
         <section class="comments" aria-labelledby="cm">
           <h2 id="cm">Comments</h2>
           <p>Sign in with GitHub to comment. Comments are public.</p>
+          <p class="loading"><VadaRing /> Loading comments…</p>
           <div class="giscus" data-repo={site.giscus.repo} data-repo-id={site.giscus.repoId} data-category={site.giscus.category} data-category-id={site.giscus.categoryId}></div>
         </section>
       )}

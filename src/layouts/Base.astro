@@ -52,9 +52,10 @@ const jumps = [
   <meta name="author" content={site.author}>
   <meta name="theme-color" content={edition.themeColor.light}>
   <meta name="google-site-verification" content={site.googleVerification}>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title={`${site.blog} (all posts)`} href="/index.xml">
   {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href}>}
   <link rel="sitemap" href="/sitemap.xml">
@@ -94,6 +95,7 @@ const jumps = [
     import '~/scripts/theme';
     import '~/scripts/copy';
     import '~/scripts/motion';
+    import '~/scripts/logo-morph';
   </script>
 </body>
 </html>

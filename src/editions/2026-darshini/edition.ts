@@ -32,7 +32,6 @@ export const edition = {
   notFound: {
     title: 'Page not found',
     text: 'You’ve found the hole in the vadey. This page doesn’t exist, or it has moved.',
-    again: 'Spin the vada again',
   },
 
   // A short note on the About page explaining this year's look

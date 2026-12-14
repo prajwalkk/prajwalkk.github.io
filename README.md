@@ -32,6 +32,10 @@ Like Lynn Fisher's site, the look changes once a year and everything else stays 
 
 House rules: rem units, WCAG AA contrast, 2.75rem tap targets, visible focus, hover for mice only, nothing loops for ever, and all motion turns off with reduced motion. British spelling. No email address on the site, and no ads.
 
+## Logo
+
+The loop-controller mark comes in three masters in `public/brand/`: full (64px and up), compact (24 to 64px) and tiny, a clean ∞ for anything under 24px. Use the `-light` versions on cream, never the yellow ones. In the header, `src/scripts/logo-morph.ts` shrinks the mark as you scroll and morphs it into ∞ (lim logo_size → small = ∞); thresholds are in `src/lib/logo.ts`. The vada ring (`<VadaRing>`) is the loading spinner and the 404 hero; it pulses instead of spinning with reduced motion.
+
 ## Deploying
 
 `.github/workflows/pages.yml` builds on every push to `main` and every morning, publishes to GitHub Pages and pings IndexNow. Pull requests get a build check only. To also copy each build to the Pi, see `deploy/README.md`.

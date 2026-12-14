@@ -7,6 +7,7 @@
   --border:#E3B6A2;--accent:#8A1C0C;--vada:#CB6F12;--raw:#E6B9A4;--dot:#A0604A;
   --code-bg:#EDC8B6;--code-block-bg:#2A0F0A;--code-ink:#EDE8E1;--code-dim:#D6A893;--code-num:#7E6A62;--code-edge:transparent;
   --ring-done:#A85808;--copy-bg:#5A2A1F;--copy-hover:#6E3426;
+  --ring-ink:#7A2215;--ring-dot:#B8541F;
   --term-bg:#1A100E;--term-ink:#EFE3DC;--term-dim:#B8A49C;--term-line:#3A2621;--term-link:#F0D39A;--term-accent:#E0A77A;
   --shadow:40 8 4;
 }
@@ -17,4 +18,5 @@
   --primary:#F6E6DD;--content:#E4D1C6;--secondary:#C29C8C;--tertiary:#6A3B2E;
   --border:#3C211A;--accent:#FFC55A;--vada:#E3922F;--raw:#4E2A20;--dot:#94604F;
   --code-bg:#311A14;--code-block-bg:#120806;--code-edge:#4E2A20;--ring-done:#E3922F;
+  --ring-ink:#FFCB3D;--ring-dot:#F0AC45;
 }
