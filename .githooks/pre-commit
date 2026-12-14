@@ -1,6 +1,11 @@
 #!/bin/sh
 # Runs before every commit (set up by `npm install`, which runs `git config core.hooksPath .githooks`).
 # Checks the staged files against DESIGN.md, then the fast unit tests. Skip once with `git commit --no-verify`.
+# Git can run from a shell that never loaded nvm (an editor, a GUI): load it only if node is missing.
+if ! command -v node >/dev/null 2>&1; then
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+fi
 set -e
 node scripts/check-design.mjs --staged
 node --test "tests/design-rules.test.mjs" "tests/plugins.test.mjs" >/dev/null 2>&1 || {

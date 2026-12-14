@@ -7,7 +7,7 @@ import VadaRing from '~/components/VadaRing.astro';
 import { og } from '~/lib/brand';
 import { site } from '~/lib/site';
 import { edition } from '~/editions/current';
-import { type Post, getPosts, href, section, longDate, minutes, vtName } from '~/lib/posts';
+import { type Post, getPosts, href, section, longDate, vtName } from '~/lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -52,14 +52,14 @@ const ld = {
         <PostMeta post={post} />
       </header>
       <div class="bill"><section class="slip" aria-label="About this post">
-        <header><b>{edition.billTitle}</b><time datetime={d.date.toISOString()}>{longDate(d.date)}</time></header>
+        <header><b>{edition.billTitle}</b></header>
         <dl>
           <div><dt>Status</dt><dd>{edition.status[d.status].label}</dd></div>
           {d.audience && <div><dt>Written for</dt><dd>{d.audience}</dd></div>}
           {d.tested?.length ? <div><dt>Tested with</dt><dd><ul>{d.tested.map((t) => <li>{t.name}: {t.value}</li>)}</ul></dd></div> : null}
           {d.updated && <div><dt>Updated</dt><dd>{longDate(d.updated)}</dd></div>}
         </dl>
-        <footer><span>{minutes(post)} min read</span><a href={`${href(post)}index.md`}>View as Markdown</a></footer>
+        <footer><a href={`${href(post)}index.md`}>View as Markdown</a></footer>
       </section></div>
       {toc.length > 1 && <details class="toc"><summary>On this page</summary><ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
       <div class="text"><Content /></div>
