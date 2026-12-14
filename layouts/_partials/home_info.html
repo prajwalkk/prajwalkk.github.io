@@ -1,4 +1,4 @@
-{{- /* Home: the green menu board with the tagline and the plate. The posts follow it. */ -}}
+{{- /* Home: the red-oxide menu board with the tagline, the plate and the sections. The posts follow it. */ -}}
 <section class="vl-board">
   <div class="vl-wide">
     {{- with site.Params.homeInfoParams }}
@@ -10,5 +10,15 @@
       {{ partial "plate.html" . }}
     </div>
     {{- end }}
+    <nav aria-label="Sections">
+      <ul class="vl-sections">
+        {{- range site.Menus.main }}
+        {{- $url := .URL }}{{ $name := .Name }}
+        {{- with .Page }}{{ with .Params.kitchen }}
+        <li><a href="{{ $url | relURL }}">{{ $name }}<span>{{ . }}</span></a></li>
+        {{- end }}{{ end }}
+        {{- end }}
+      </ul>
+    </nav>
   </div>
 </section>

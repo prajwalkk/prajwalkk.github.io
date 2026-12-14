@@ -1,4 +1,5 @@
 <header class="header">
+    <a class="vl-skip" href="#vl-content">Skip to content</a>
     <nav class="header-nav">
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
@@ -112,3 +113,4 @@
         </ul>
     </nav>
 </header>
+<span id="vl-content" tabindex="-1"></span>
