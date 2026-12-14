@@ -2,6 +2,8 @@
 // Opens the BUILT site (dist/) in Chromium and checks layout rules that only a browser can see
 // (DESIGN.md §7): nothing scrolls sideways, the jump menu fits, and tap targets are big enough.
 // Run `npm run build` first. Uses Playwright's Chromium; set CHROMIUM_PATH to use another one.
+// The same result everywhere: nothing is fetched from the internet, the locale and time zone are fixed,
+// and each page is measured only after its fonts have loaded.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -70,18 +72,23 @@ export async function checkBrowser({ pages = PAGES, widths = WIDTHS, themes = TH
   const problems = [];
   try {
     for (const theme of themes) for (const width of widths) {
-      const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce', colorScheme: theme });
+      const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce', colorScheme: theme, locale: 'en-IN', timezoneId: 'UTC', serviceWorkers: 'block' });
+      // Analytics and comments would make the result depend on the network
+      await ctx.route((url) => url.origin !== base, (route) => route.abort());
       await ctx.addInitScript((t) => localStorage.setItem('pref-theme', t), theme);
       const page = await ctx.newPage();
       for (const path of pages) {
         await page.goto(base + path, { waitUntil: 'networkidle' });
+        await page.evaluate(() => document.fonts.ready);
         for (const p of await page.evaluate(inspect, { MAY_SCROLL_X, MIN_TAP })) problems.push(`${path} @${width} ${theme}: ${p}`);
       }
       // The jump menu: open it, type nothing and then something long, and make sure nothing scrolls sideways.
       await page.goto(base + '/', { waitUntil: 'networkidle' });
+      // The menu listens for "/" once its island has hydrated (Astro then drops the ssr attribute)
+      await page.waitForFunction(() => !document.querySelector('astro-island[client="idle"][ssr]'));
+      await page.evaluate(() => document.fonts.ready);
       await page.keyboard.press('/');
       const dlg = page.locator('dialog.jump[open]');
-      if (!(await dlg.count())) { await page.waitForTimeout(300); await page.keyboard.press('/'); }
       if (!(await dlg.count())) problems.push(`jump menu @${width} ${theme}: did not open with "/"`);
       else {
         for (const q of ['', 'nokia', 'a-very-long-query-that-matches-nothing-at-all-in-the-list']) {

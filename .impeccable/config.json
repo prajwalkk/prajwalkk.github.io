@@ -1,5 +1,9 @@
 {
   "detector": {
+    "extensions": [
+      { "ext": ".astro", "engine": "html" },
+      { "ext": ".vue", "engine": "html" }
+    ],
     "ignoreValues": [
       { "rule": "overused-font", "value": "inter" }
     ]

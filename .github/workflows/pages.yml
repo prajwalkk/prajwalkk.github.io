@@ -1,4 +1,4 @@
-# Builds the site with Astro and publishes it to GitHub Pages (prajwalkk.github.io).
+# Checks and builds the site with Astro and publishes it to GitHub Pages (prajwalkk.github.io).
 # If the Raspberry Pi is set up (see deploy/README.md), the same build is also copied to it.
 # Runs on every push to main, and every morning so that posts with a future date go live on that date.
 name: Publish the site
@@ -18,8 +18,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  # The design gate (DESIGN.md §10): the same `npm run verify` as on your own machine, with the same
+  # Node (.nvmrc) and tool versions (package-lock.json). Require the "verify" check on main.
+  verify:
+    name: verify
+    runs-on: ubuntu-24.04
     outputs:
       urls: ${{ steps.changed.outputs.urls }}
     env:
@@ -28,23 +31,22 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Design rules (DESIGN.md)
-        run: npm run check:design
-      - name: Check and build
+      - name: Cache Playwright's Chromium
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # Run even on a cache hit: the system libraries are not cached
+      - run: npx playwright install --with-deps chromium
+      - name: Every check (npm run verify)
+        run: npm run verify
+      # verify builds scheduled posts too, so build again without them for the live site
+      - name: Build the site to deploy
+        if: github.event_name != 'pull_request'
         run: npm run build
-      - name: Tests
-        run: npm test
-      - name: Built pages (spelling, a11y, no email or ads)
-        run: npm run check:site
-      - name: Impeccable (AI tells and design anti-patterns)
-        run: npx impeccable detect src/ dist/ --no-advisory
-      - name: Browser checks (no sideways scroll, tap targets, jump menu)
-        run: |
-          npx playwright install --with-deps chromium
-          npm run check:browser
       # Compare with the sitemap that is live right now, so only new or changed pages get sent to IndexNow
       - name: List new or changed pages
         id: changed
@@ -60,7 +62,7 @@ jobs:
           path: ./dist
 
   deploy:
-    needs: build
+    needs: verify
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -75,7 +77,7 @@ jobs:
 
   # Optional: copy the same build to nginx on the Raspberry Pi. Off until the PI_HOST variable is set.
   pi:
-    needs: build
+    needs: verify
     if: github.event_name != 'pull_request' && vars.PI_HOST != ''
     runs-on: ubuntu-latest
     steps:
@@ -100,12 +102,12 @@ jobs:
 
   # After the new pages are live, tell Bing and other IndexNow search engines about them
   indexnow:
-    needs: [build, deploy]
-    if: needs.build.outputs.urls != ''
+    needs: [verify, deploy]
+    if: needs.verify.outputs.urls != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Send new or changed pages to IndexNow
         env:
           INDEXNOW_KEY: 73183c87ed8f693d6dd4926db1c5d1f2   # public by design; the site serves it at /73183c87ed8f693d6dd4926db1c5d1f2.txt
-        run: python3 .github/indexnow.py submit prajwalkk.github.io "$INDEXNOW_KEY" ${{ needs.build.outputs.urls }}
+        run: python3 .github/indexnow.py submit prajwalkk.github.io "$INDEXNOW_KEY" ${{ needs.verify.outputs.urls }}

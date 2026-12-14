@@ -110,7 +110,11 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 
 ## 10. Before every pull request
 
-1. Run `npm run verify`. It runs the design rules, the build (with `astro check`), the tests, the built-page checks, Impeccable and the browser checks, and all must pass. The pre-commit hook and CI run the same checks, and Claude Code runs the design rules after every edit (`.claude/settings.json`).
+1. Run one command: `npm run verify`. In order: design rules, build (with `astro check`, scheduled posts included), tests, built-page checks, Impeccable and the browser checks. All must pass.
+   - **On a fresh clone:** use the Node version in `.nvmrc`, then `npm ci` and `npx playwright install chromium` (add `--with-deps` on Linux without the system libraries).
+   - **CI:** the `verify` job runs the same command on every pull request, every push to `main` and the daily build. Nothing deploys unless it passes.
+   - **Also:** the pre-commit hook runs the design rules and fast tests, and Claude Code checks each edit (`.claude/settings.json`). `publish.sh` runs `verify` itself.
+   - Tool versions are exact in `package.json`. Update them on purpose, and keep `impeccable` in step with `.claude/skills/impeccable`.
 2. Look at each changed page in light and dark, on a wide screen and at 390px wide, with and without reduced motion.
 3. Check that new colours are tokens and pass AA, that tap targets are at least 2.75rem, and that there's no sideways scroll.
 4. If you changed a rule, update this file in the same pull request.
