@@ -95,6 +95,7 @@ Buttons are terminal prompts: `> see-my-work _`. They are lowercase kebab-case i
 ## 8. Writing
 
 - **British spelling** everywhere: colour, customise, licence (noun), centre, organise.
+- **Indian English** is the site's language: pages, the feed, share tags and the manifest say `en-IN`, and `check:site` requires it.
 - Plain words first. Kitchen words are flavour that follows the plain name, never replaces it.
 - No email address anywhere on the site.
 - No ads, affiliate links, sponsorships or tip jars, ever.

@@ -28,7 +28,7 @@ const cover = d.cover ? (await getImage({ src: d.cover, format: 'png', width: 12
 const ld = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
   datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(), url, mainEntityOfPage: url,
-  image: new URL(cover ?? og.blog, site.url).href, keywords: d.tags.join(', '), inLanguage: 'en-GB',
+  image: new URL(cover ?? og.blog, site.url).href, keywords: d.tags.join(', '), inLanguage: 'en-IN',
   author: { '@type': 'Person', name: site.author, url: site.url }, isPartOf: { '@type': 'Blog', name: site.blog, url: `${site.url}/blog/` },
 };
 ---

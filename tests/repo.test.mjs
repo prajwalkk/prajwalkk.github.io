@@ -10,11 +10,11 @@ test('every source file follows DESIGN.md', () => {
 });
 
 test('page checks catch the common slips', () => {
-  const good = '<html lang="en-GB"><body><h1>Hi</h1><a href="/">Home</a><img src="a.png" alt=""></body></html>';
+  const good = '<html lang="en-IN"><body><h1>Hi</h1><a href="/">Home</a><img src="a.png" alt=""></body></html>';
   assert.deepEqual(checkHtml(good), []);
   const bad = '<html><body><h1>a</h1><h1>b</h1><a href="mailto:x@y.com"></a><img src="a.png"><p>my favorite color</p></body></html>';
   const p = checkHtml(bad).join('\n');
-  for (const want of ['lang="en-GB"', '2 <h1>', 'no alt', 'no name', 'mailto', 'favourite', 'colour']) assert.match(p, new RegExp(want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  for (const want of ['lang="en-IN"', '2 <h1>', 'no alt', 'no name', 'mailto', 'favourite', 'colour']) assert.match(p, new RegExp(want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
 test('the built site passes the page checks', { skip: !existsSync(new URL('../dist', import.meta.url)) && 'no dist/ (run npm run build)' }, () => {

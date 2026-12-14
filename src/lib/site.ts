@@ -4,7 +4,7 @@ export const site = {
   blog: 'Vadey Loop',
   url: 'https://prajwalkk.github.io',
   author: 'Prajwal',
-  locale: 'en-GB',
+  locale: 'en-IN',
   description: 'Prajwal (prajwalkk) keeps AI models answering fast on Amazon SageMaker. Portfolio, resume and Vadey Loop, a blog about systems, side quests, games and life.',
   blogDescription: 'Vadey Loop: fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping.',
   hero: 'Prajwal. I keep AI models answering fast, in far too many regions.',

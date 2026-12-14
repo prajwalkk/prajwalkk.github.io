@@ -40,7 +40,7 @@ export function checkHtml(html, allow = new Set()) {
   const problems = [];
   const say = (msg) => problems.push(msg);
 
-  if (!/<html[^>]*\slang="en-GB"/i.test(html)) say('<html> needs lang="en-GB".');
+  if (!/<html[^>]*\slang="en-IN"/i.test(html)) say('<html> needs lang="en-IN".');
   const h1 = (html.match(/<h1\b/gi) || []).length;
   if (h1 !== 1) say(`${h1} <h1> elements; every page needs exactly one.`);
 
