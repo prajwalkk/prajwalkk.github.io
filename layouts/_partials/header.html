@@ -4,7 +4,7 @@
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             {{- if site.Title }}
-            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
+            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)" translate="no">
                 {{- if site.Params.label.icon }}
                 {{- $img := resources.Get site.Params.label.icon }}
                 {{- if $img }}
@@ -34,7 +34,7 @@
             {{- if $lsenabled }}
             <div class="logo-switches">
                 {{- if (not site.Params.disableThemeToggle) }}
-                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="Light or dark (Alt + T)" aria-label="Toggle theme">
                     <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -95,7 +95,7 @@
                         {{- /* Vadey Loop: show the section's kitchen name on hover. Screen readers get the plain name */ -}}
                         {{- $nick := "" }}{{ with .Page }}{{ $nick = .Params.kitchen }}{{ end -}}
                         {{- if $nick -}}
-                        <span class="vl-swap"><span class="vl-plain">{{ .Name }}</span><span class="vl-nick" aria-hidden="true">{{ $nick }}</span></span>
+                        <span class="vl-swap"><span class="vl-plain">{{ .Name }}</span><span class="vl-nick" aria-hidden="true" translate="no">{{ $nick }}</span></span>
                         {{- else }}{{ .Name }}{{ end -}}
                         {{ .Post -}}
                     </span>
@@ -111,6 +111,18 @@
             </li>
             {{- end }}
         </ul>
+        <script>
+            /* Vadey Loop: play the kitchen-name flip once per browser session, only where CSS would show it */
+            try {
+                if (matchMedia('(hover: none) and (prefers-reduced-motion: no-preference) and (min-width: 37.5625em)').matches
+                    && !sessionStorage.getItem('vl-flip')) {
+                    document.getElementById('menu').classList.add('vl-flip');
+                    sessionStorage.setItem('vl-flip', '1');
+                }
+            } catch (e) { /* storage blocked: no flip */ }
+            /* iOS Safari only applies :active when a touch listener exists */
+            document.addEventListener('touchstart', () => {}, { passive: true });
+        </script>
     </nav>
 </header>
 <span id="vl-content" tabindex="-1"></span>

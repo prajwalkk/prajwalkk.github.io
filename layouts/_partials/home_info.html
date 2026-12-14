@@ -15,7 +15,7 @@
         {{- range site.Menus.main }}
         {{- $url := .URL }}{{ $name := .Name }}
         {{- with .Page }}{{ with .Params.kitchen }}
-        <li><a href="{{ $url | relURL }}">{{ $name }}<span>{{ . }}</span></a></li>
+        <li><a href="{{ $url | relURL }}">{{ $name }}<span translate="no">{{ . }}</span></a></li>
         {{- end }}{{ end }}
         {{- end }}
       </ul>

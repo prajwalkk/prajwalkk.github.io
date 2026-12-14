@@ -8,6 +8,6 @@
     {{- if ne page.Kind "section" }}{{ with .CurrentSection }}<li class="vl-in">{{ .Title }}</li>{{ end }}{{ end }}
     {{- if not .Date.IsZero }}<li>{{ .Date | time.Format ":date_long" }}</li>{{ end }}
     <li>{{ .ReadingTime }} min read</li>
-    {{- with .Params.status }}<li>{{ . | title }}</li>{{ end }}
+    {{- with .Params.status }}<li>{{ partial "status_label.html" . }}</li>{{ end }}
   </ul>
 </article>

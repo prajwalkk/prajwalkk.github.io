@@ -1,7 +1,6 @@
 {{- /* Runs between a post's header and its text. Overrides PaperMod's toc.html.
        Wide screens: outline on the side. Small screens: a folded list. */ -}}
 {{- /* How cooked a post is. Set `status` in the front matter. */ -}}
-{{- $stages := dict "batter" "Batter (rough notes)" "frying" "Frying (still in progress)" "crisp" "Crisp (finished)" }}
 {{- $updated := gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
 {{- if or .Params.status .Params.audience .Params.tested $updated }}
 {{- /* Printed like a bill. It replaces the date line under the title. */ -}}
@@ -9,8 +8,9 @@
   <header><b>{{ site.Title }}</b><span>{{ .Date | time.Format ":date_long" }}</span></header>
   <dl>
     {{- with .Params.status }}
-    {{- if not (isset $stages .) }}{{ errorf "%s: status must be batter, frying or crisp, not %q" $.File.Path . }}{{ end }}
-    <div><dt>Status</dt><dd>{{ index $stages . }}</dd></div>
+    {{- $label := partial "status_label.html" . }}
+    {{- if not $label }}{{ errorf "%s: status must be batter, frying or crisp, not %q" $.File.Path . }}{{ end }}
+    <div><dt>Status</dt><dd>{{ $label }}</dd></div>
     {{- end }}
     {{- if $updated }}
     <div><dt>Updated</dt><dd>{{ .Lastmod | time.Format ":date_long" }}</dd></div>

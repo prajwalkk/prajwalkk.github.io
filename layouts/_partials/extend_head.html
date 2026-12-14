@@ -1,5 +1,21 @@
 <link rel="preload" href="{{ "fonts/atkinson-hyperlegible-next-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/anek-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* The mono font sets the bill, which only posts have */ -}}
+{{- if .IsPage }}
+<link rel="preload" href="{{ "fonts/atkinson-hyperlegible-mono-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
+{{- /* Notched phones: replaces PaperMod's viewport tag (the later one wins). vadey.css pads by the safe areas */}}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  /* The browser bar matches the header, light or dark */
+  (() => {
+    const meta = document.querySelector('meta[name="theme-color"]'), root = document.documentElement;
+    if (!meta) return;
+    const set = () => { meta.content = root.dataset.theme === 'dark' ? '#4A160D' : '#7A2215'; };
+    set();
+    new MutationObserver(set).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
 {{- /* Visitor counts, only on the live site */ -}}
 {{- with site.Params.goatcounter }}{{ if hugo.IsProduction }}
 <script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
