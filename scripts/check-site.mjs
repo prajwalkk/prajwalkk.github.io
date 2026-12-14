@@ -4,11 +4,12 @@
 // alt text on images, and a name on every button and link.
 //   node scripts/check-site.mjs          check every page in dist/
 //   node scripts/check-site.mjs a.html   check some pages
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { americanisms, emails, monetisation } from './design-rules.mjs';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
 
 export function htmlFiles(dir = dist) {
@@ -73,7 +74,7 @@ export function checkSite(files = existsSync(dist) ? htmlFiles() : []) {
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!existsSync(dist)) {
     console.error('No dist/ yet. Run `npm run build` first.');
     process.exit(1);

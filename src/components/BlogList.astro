@@ -1,11 +1,12 @@
 ---
-// Post rows on the blog's list pages. With `lead`, the newest post is a card with its cover,
+// Post rows on the home page and the blog's list pages. With `lead`, the newest post is a card with its cover,
 // which is a second, pointer-only link; keyboards and screen readers get the title link.
 import { Image } from 'astro:assets';
 import PostMeta from './PostMeta.astro';
 import { type Post, href, sectionSlug, vtName } from '~/lib/posts';
-interface Props { posts: Post[]; lead?: boolean }
-const { posts, lead = false } = Astro.props;
+// Titles are h2 under a page's h1, and h3 when the list has its own h2 (home).
+interface Props { posts: Post[]; lead?: boolean; heading?: 'h2' | 'h3' }
+const { posts, lead = false, heading: H = 'h2' } = Astro.props;
 ---
 {posts.map((p, i) => {
   const first = lead && i === 0;
@@ -17,7 +18,7 @@ const { posts, lead = false } = Astro.props;
         </a>
       )}
       <div>
-        <h2><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></h2>
+        <H><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></H>
         <p>{p.data.description}</p>
         <PostMeta post={p} />
       </div>

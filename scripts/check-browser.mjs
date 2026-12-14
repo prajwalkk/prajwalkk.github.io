@@ -2,12 +2,13 @@
 // Opens the BUILT site (dist/) in Chromium and checks layout rules that only a browser can see
 // (DESIGN.md §7): nothing scrolls sideways, the jump menu fits, and tap targets are big enough.
 // Run `npm run build` first. Uses Playwright's Chromium; set CHROMIUM_PATH to use another one.
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { chromium } from 'playwright';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
 const PAGES = ['/', '/blog/', '/tech-escapades/nokia-to-android/', '/about/', '/work/', '/resume/', '/tags/', '/404.html'];
 const WIDTHS = [320, 390, 1360];
@@ -100,7 +101,7 @@ export async function checkBrowser({ pages = PAGES, widths = WIDTHS, themes = TH
   return problems;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!existsSync(dist)) { console.error('No dist/ yet. Run `npm run build` first.'); process.exit(1); }
   const problems = await checkBrowser();
   for (const p of problems) console.error(p);

@@ -1,6 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
-import PostList from '~/components/PostList.astro';
+import BlogList from '~/components/BlogList.astro';
 import Terminal from '~/components/Terminal.vue';
 import BrandSvg from '~/components/BrandSvg.astro';
 import { brand } from '~/lib/brand';
@@ -39,7 +39,7 @@ const ld = {
   </section>
   <section class="wide counter" aria-labelledby="fresh">
     <h2 id="fresh">Latest posts</h2>
-    <PostList posts={posts.slice(0, 6)} heading="h3" />
+    <BlogList posts={posts.slice(0, 6)} heading="h3" />
     {posts.length > 6 && <p class="cta"><a href="/blog/">all-posts</a></p>}
   </section>
 </Base>
