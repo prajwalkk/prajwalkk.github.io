@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before every commit (set up by `npm install`, which runs `git config core.hooksPath .githooks`).
+# Checks the staged files against DESIGN.md, then the fast unit tests. Skip once with `git commit --no-verify`.
+set -e
+node scripts/check-design.mjs --staged
+node --test "tests/design-rules.test.mjs" "tests/plugins.test.mjs" >/dev/null 2>&1 || {
+  echo "Unit tests failed. Run: npm test" >&2
+  exit 1
+}

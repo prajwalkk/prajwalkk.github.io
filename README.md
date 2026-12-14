@@ -6,8 +6,26 @@ Prajwal's site: portfolio, resume, and **Vadey Loop**, the blog. Built with [Ast
 npm install
 npm run dev        # http://localhost:4321, drafts included
 npm run build      # type check + static build into dist/
-./publish.sh "Add the Pi-hole post"   # build, leave drafts out, commit and push
+npm run verify     # every check below, in order
+./publish.sh "Add the Pi-hole post"   # check, build, leave drafts out, commit and push
 ```
+
+**Read [DESIGN.md](DESIGN.md) before changing anything.** It is the design language and the rules, and the checks below enforce it.
+
+## Checks
+
+| Command | What it checks | Runs in |
+|---|---|---|
+| `npm run check:design` | Source against DESIGN.md: tokens only (no raw colours or px outside the edition), no cool greys, the three fonts, brand files only through `src/lib/brand.ts`, AA contrast for every token pair, British spelling in posts, no email, no ads | pre-commit (staged files), CI, Claude Code hook |
+| `npm test` | Unit tests for the rules and the rehype plugins, the whole repo, and the built pages | pre-commit (fast part), CI |
+| `npm run check:site` | Built pages: British spelling of visible text, one h1, `lang`, alt text, named buttons and links, no mailto, no ads | CI, publish.sh |
+| `npm run check:impeccable` | [Impeccable](https://impeccable.style) detector: AI tells and design anti-patterns. Inter is allowed in `.impeccable/config.json` | CI |
+| `npm run check:browser` | Chromium at 320, 390 and 1360 wide, light and dark: nothing scrolls sideways (only code blocks may), tap targets 24px+, the jump menu fits | CI |
+
+- `npm install` points git at `.githooks/`, so the pre-commit hook runs on every commit. Skip it once with `git commit --no-verify`.
+- `.claude/settings.json` tells Claude Code to read DESIGN.md at the start of a session and runs `check:design` after every file edit (it blocks on a broken rule).
+- A word that is right but looks American (a quote, a name) goes in `.spelling-allow`, one per line.
+- The Impeccable skills for your AI tools: run `npx impeccable install` on your machine.
 
 ## Writing a post
 

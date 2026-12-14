@@ -1,0 +1,7 @@
+{
+  "detector": {
+    "ignoreValues": [
+      { "rule": "overused-font", "value": "inter" }
+    ]
+  }
+}

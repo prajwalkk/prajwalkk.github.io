@@ -2,12 +2,14 @@
 import Ring from './Ring.astro';
 import { type Post, href, section, sectionSlug, longDate, minutes, vtName } from '~/lib/posts';
 interface Props { posts: Post[]; heading?: 'h2' | 'h3'; empty?: string }
-const { posts, empty = 'Nothing served here yet. The batter is resting.' } = Astro.props;
+// h2 under a page's h1; h3 when the list sits under its own h2 (home)
+const { posts, heading = 'h2', empty = 'Nothing served here yet. The batter is resting.' } = Astro.props;
+const H = heading;
 ---
 {posts.length === 0 && <p class="empty">{empty}</p>}
 {posts.map((p) => (
   <article class="serving">
-    <h3><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></h3>
+    <H><a href={href(p)} style={`view-transition-name:${vtName(p)}`}>{p.data.title}</a></H>
     <p>{p.data.description}</p>
     <ul>
       <li class="in"><a href={`/${sectionSlug(p)}/`}>{section(p)?.title}</a></li>

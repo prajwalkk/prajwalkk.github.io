@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'This repo has a design spec. Before any change, read DESIGN.md and src/assets/brand/README.md. After editing, run: npm run check:design (and npm run verify before a PR).'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/scripts/check-design.mjs --hook"
+          }
+        ]
+      }
+    ]
+  }
+}

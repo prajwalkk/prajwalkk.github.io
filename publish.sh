@@ -6,7 +6,10 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:$PATH"   
 msg=${1:-"Update the blog"}
 
+npm run check:design --silent
 npm run build --silent
+npm test --silent
+npm run check:site --silent
 
 # Finished posts must not have leftover notes
 left=$(grep -rlE '\[OWNER|TODO' src/content --include='*.md*' | xargs -r grep -LE '^draft: *true' || true)
