@@ -1,10 +1,11 @@
 ---
+import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
 import BlogBar from '~/components/BlogBar.astro';
 import { getTags } from '~/lib/posts';
 const tags = await getTags();
 ---
-<Base title="Tags" description="Every topic on Vadey Loop.">
+<Base title="Tags" description="Every topic on Vadey Loop." image={og.blog}>
   <BlogBar />
   <section class="wide counter" aria-labelledby="h">
     <h1 id="h">Tags</h1>

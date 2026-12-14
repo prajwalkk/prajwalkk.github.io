@@ -4,6 +4,7 @@ import vue from '@astrojs/vue';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import { transformerMetaHighlight, transformerNotationDiff, transformerNotationHighlight } from '@shikijs/transformers';
+import brandFiles from './src/integrations/brand-files.mjs';
 import copyPostFiles from './src/integrations/copy-post-files.mjs';
 import rehypeFigures from './src/plugins/rehype-figures.mjs';
 import rehypeLinks from './src/plugins/rehype-links.mjs';
@@ -19,7 +20,7 @@ export default defineConfig({
   site,
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [vue(), mdx(), copyPostFiles()],
+  integrations: [vue(), mdx(), copyPostFiles(), brandFiles()],
   markdown: {
     processor: unified({
       rehypePlugins: [rehypeFigures, [rehypeLinks, { site }], rehypeNotes, rehypeCodeFrame],

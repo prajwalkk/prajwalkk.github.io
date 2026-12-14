@@ -1,0 +1,23 @@
+---
+// Inlines an SVG from the brand kit (src/assets/brand/), the single source for every mark.
+// Provenance metadata and titles are dropped, and the kit's fixed colours become theme variables, so one
+// file works on the red board, on cream and in the dark: mark #FFCB3D -> --ring-ink, details #F0AC45 -> --ring-dot,
+// wordmark #FBEDE2 -> --lockup-word.
+interface Props { svg: string; class?: string; label?: string }
+const { svg, class: className = '', label } = Astro.props;
+let s = svg
+  .replace(/<metadata>[\s\S]*?<\/metadata>/g, '')
+  .replace(/<title>[\s\S]*?<\/title>/g, '')
+  .replace(/ xmlns:c2pa="[^"]*"/, '')
+  .replace(/"#FFCB3D"/gi, '"var(--ring-ink)"')
+  .replace(/"#F0AC45"/gi, '"var(--ring-dot)"')
+  .replace(/"#FBEDE2"/gi, '"var(--lockup-word)"')
+  .replace(/var\(--vl-ink,#FFCB3D\)/i, 'var(--ring-ink)')
+  .replace(/var\(--vl-accent,#F0AC45\)/i, 'var(--ring-dot)');
+s = s.replace(/<svg([^>]*)>/, (_m, attrs: string) => {
+  let a = attrs.replace(/\s(role|aria-label|aria-hidden)="[^"]*"/g, '');
+  a = /class="/.test(a) ? a.replace(/class="([^"]*)"/, `class="$1 ${className}"`) : `${a} class="${className}"`;
+  return `<svg${a} ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} focusable="false">`;
+});
+---
+<Fragment set:html={s} />

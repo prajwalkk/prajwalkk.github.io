@@ -1,10 +1,8 @@
 ---
-// The vada ring: the loading spinner and the 404 hero. Spins; pulses instead with reduced motion.
+// The vada ring from the brand kit: the loading spinner and the 404 hero. Spins; pulses with reduced motion.
+import BrandSvg from './BrandSvg.astro';
+import { brand } from '~/lib/brand';
 interface Props { size?: 'small' | 'hero'; label?: string }
 const { size = 'small', label } = Astro.props;
 ---
-<svg class:list={['vada-ring', size]} viewBox="0 0 64 64" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false">
-  <path d="M42.90 16.44A19 19 0 1 1 21.10 16.44" fill="none" stroke="var(--ring-ink)" stroke-width="9" stroke-linecap="round" />
-  <path d="M9.96 14.47L23.56 14.72L19.14 27.58" fill="none" stroke="var(--ring-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="32" cy="32" r="4" fill="var(--ring-dot)" />
-</svg>
+<BrandSvg svg={brand.vadaRing} class={size === 'hero' ? 'vl-ring is-404' : 'vl-ring'} label={label} />

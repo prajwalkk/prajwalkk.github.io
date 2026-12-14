@@ -32,9 +32,14 @@ Like Lynn Fisher's site, the look changes once a year and everything else stays 
 
 House rules: rem units, WCAG AA contrast, 2.75rem tap targets, visible focus, hover for mice only, nothing loops for ever, and all motion turns off with reduced motion. British spelling. No email address on the site, and no ads.
 
-## Logo
+## Brand
 
-The loop-controller mark comes in four masters in `public/brand/`: full-brush (128px and up: hero, About, social card), full (64 to 128px), compact (24 to 64px) and tiny, a clean ∞ for anything under 24px. Use the `-light` versions on cream, never the yellow ones. In the header, `src/scripts/logo-morph.ts` shrinks the mark as you scroll and morphs it into ∞ (lim logo_size → small = ∞); thresholds are in `src/lib/logo.ts`. Lockups (`<Lockup>`): horizontal in the blog bar, stacked on About. The vada ring (`<VadaRing>`) is the loading spinner and the 404 hero; it pulses instead of spinning with reduced motion.
+`src/assets/brand/` is the single source for every logo, icon, social card and brand animation; its `README.md` is the spec (two marks, size ladder, colourways, lockups, rules). Change files there, never copies.
+
+- The site inlines marks from it (`src/lib/brand.ts`, `<BrandSvg>`), turning the kit's fixed colours into theme variables so one file works on red, cream and dark.
+- `src/integrations/brand-files.mjs` serves `web/` at the site root (favicons, manifest, app icons) and `social/` at `/social/`, plus the old addresses (`/share.png`, `/logo.svg`, `/spinner.svg`).
+- Home: the painted Vadey Loop mark paints itself on (`motion/paint-on`). Nav: the mark shrinks into the prajwalkk ∞ as you scroll (`src/scripts/logo-morph.ts`, thresholds from the brand README). Blog bar: the Vadey Loop horizontal lockup. About: the prajwalkk stacked lockup. Footer: the prajwalkk horizontal lockup. Loader and 404: the vada ring (`motion/vada-ring`).
+- Share cards: `og-prajwalkk.png` for the site, `og-vadey-loop.png` for the blog, unless a post has its own cover.
 
 ## Deploying
 

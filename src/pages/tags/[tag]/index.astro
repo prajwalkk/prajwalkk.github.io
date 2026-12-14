@@ -1,4 +1,5 @@
 ---
+import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
 import BlogBar from '~/components/BlogBar.astro';
 import PostList from '~/components/PostList.astro';
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const posts = (await getPosts()).filter((p) => p.data.tags.includes(tag!));
 ---
-<Base title={`#${tag}`} description={`Posts tagged ${tag} on Vadey Loop.`}>
+<Base title={`#${tag}`} description={`Posts tagged ${tag} on Vadey Loop.`} image={og.blog}>
   <BlogBar />
   <section class="wide counter" aria-labelledby="h">
     <h1 id="h">#{tag}</h1>

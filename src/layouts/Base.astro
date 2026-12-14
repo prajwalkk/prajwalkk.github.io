@@ -1,5 +1,8 @@
 ---
 import '~/styles/core.css';
+import '~/assets/brand/motion/paint-on.css';
+import '~/assets/brand/motion/vada-ring.css';
+import { og } from '~/lib/brand';
 import { edition } from '~/editions/current';
 import { site } from '~/lib/site';
 import { getPosts, href } from '~/lib/posts';
@@ -19,7 +22,7 @@ interface Props {
   feed?: { title: string; href: string };
   jsonld?: Record<string, unknown>;
 }
-const { title, description = site.description, image = '/share.png', type = 'website', published, modified, tags = [], noindex = false, feed, jsonld } = Astro.props;
+const { title, description = site.description, image = og.site, type = 'website', published, modified, tags = [], noindex = false, feed, jsonld } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.subline}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;

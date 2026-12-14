@@ -7,12 +7,14 @@ const all = (s: string) => gsap.utils.toArray<HTMLElement>(s);
 const has = (s: string) => document.querySelector(s) !== null;
 const ease = 'expo.out';
 
+// The brand kit's paint-on reveal of the hero mark (its CSS shows it static with reduced motion)
+document.querySelector('.vl-paint')?.classList.add('go');
+
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   // Hero: words rise, the lines follow, the terminal slides in, steam rises three times then stops
   if (has('.hero')) {
     const tl = gsap.timeline({ defaults: { ease } });
-    tl.from('.hero-mark', { scale: 0.6, rotate: -8, opacity: 0, duration: 1.2, ease: 'back.out(1.6)' })
-      .from('.hero h1 .w', { yPercent: 110, opacity: 0, rotate: 4, duration: 1.1, stagger: 0.07 }, '-=0.9')
+    tl.from('.hero h1 .w', { yPercent: 110, opacity: 0, rotate: 4, duration: 1.1, stagger: 0.07 })
       .from('.hero p', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, '-=0.8')
       .from('.term', { x: 60, opacity: 0, rotateY: -12, transformPerspective: 900, duration: 1.2 }, '-=1.1')
       .from('.board .sections li', { y: 16, opacity: 0, duration: 0.7, stagger: 0.06 }, '-=0.7');

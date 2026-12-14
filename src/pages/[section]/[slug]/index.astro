@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import BlogBar from '~/components/BlogBar.astro';
 import VadaRing from '~/components/VadaRing.astro';
+import { og } from '~/lib/brand';
 import { site } from '~/lib/site';
 import { edition } from '~/editions/current';
 import { type Post, getPosts, href, section, sectionSlug, longDate, minutes, vtName } from '~/lib/posts';
@@ -27,11 +28,11 @@ const cover = d.cover ? (await getImage({ src: d.cover, format: 'png', width: 12
 const ld = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
   datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(), url, mainEntityOfPage: url,
-  image: new URL(cover ?? '/share.png', site.url).href, keywords: d.tags.join(', '), inLanguage: 'en-GB',
+  image: new URL(cover ?? og.blog, site.url).href, keywords: d.tags.join(', '), inLanguage: 'en-GB',
   author: { '@type': 'Person', name: site.author, url: site.url }, isPartOf: { '@type': 'Blog', name: site.blog, url: `${site.url}/blog/` },
 };
 ---
-<Base title={d.title} description={d.description} image={cover} type="article" published={d.date} modified={d.updated} tags={d.tags} jsonld={ld}
+<Base title={d.title} description={d.description} image={cover ?? og.blog} type="article" published={d.date} modified={d.updated} tags={d.tags} jsonld={ld}
   feed={{ title: `${site.blog}: ${sec.title}`, href: `/${sec.slug}/index.xml` }}>
   <BlogBar current={sectionSlug(post)} />
   <article class="wide post" aria-labelledby="pt">

@@ -2,7 +2,8 @@
 import Base from '~/layouts/Base.astro';
 import PostList from '~/components/PostList.astro';
 import Terminal from '~/components/Terminal.vue';
-import BrushMark from '~/components/BrushMark.astro';
+import BrandSvg from '~/components/BrandSvg.astro';
+import { brand } from '~/lib/brand';
 import { site } from '~/lib/site';
 import { getPosts, href } from '~/lib/posts';
 
@@ -18,7 +19,7 @@ const ld = {
     <div class="wide">
       <div class="hero">
         <div>
-          <BrushMark class="hero-mark" />
+          <BrandSvg svg={brand.paintOn} class="hero-mark" />
           <h1>{words.map((w, i) => <><span class="w">{w}</span>{i < words.length - 1 && ' '}</>)}</h1>
           <p class="subline">{site.subline}</p>
           <p>I'm an AI inference engineer on Amazon SageMaker, and before that I was at Amazon Games. Outside work I build side projects, play too many games, and write about tech, ideas, life and opinions on my blog, Vadey Loop.</p>

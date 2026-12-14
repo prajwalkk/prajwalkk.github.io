@@ -1,4 +1,5 @@
 ---
+import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
 import BlogBar from '~/components/BlogBar.astro';
 import PostList from '~/components/PostList.astro';
@@ -6,7 +7,7 @@ import { site } from '~/lib/site';
 import { getPosts } from '~/lib/posts';
 const posts = await getPosts();
 ---
-<Base title={site.blog} description={site.blogDescription}>
+<Base title={site.blog} description={site.blogDescription} image={og.blog}>
   <BlogBar current="blog" />
   <section class="wide counter" aria-labelledby="all">
     <h1 id="all">All posts</h1>
