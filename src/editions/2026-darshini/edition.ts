@@ -1,6 +1,7 @@
 // The 2026 edition: a Bangalore darshini, the small stand-and-eat tiffin place.
 // Everything that changes when the yearly theme changes lives in this folder:
-// tokens.css (palette), edition.css (decoration), code-theme.mjs (code colours) and this file (flavour text).
+// fonts.css, tokens.css (palette and scales), edition.css (decoration), code-theme.mjs (code colours) and this file (flavour text).
+import './fonts.css';
 import './tokens.css';
 import './edition.css';
 
@@ -8,6 +9,8 @@ export const edition = {
   year: 2026,
   name: 'Darshini',
   summary: 'Red oxide, sign-painter gold, the printed bill, a tiled floor',
+  // Fetched early, so the first paint already has them
+  preload: ['/fonts/inter-latin.woff2', '/fonts/unbounded-latin.woff2'],
   themeColor: { light: '#7A2215', dark: '#4A160D' },
 
   // Kitchen names sit under the plain section names. Plain names always lead.

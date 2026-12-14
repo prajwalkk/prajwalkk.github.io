@@ -1,15 +1,5 @@
 /* Core: structure that stays put across editions. Colours come only from the edition's tokens.
    House rules: rem units, AA contrast, 2.75rem (44px) tap targets, hover for mice only, reduced motion respected. */
-@font-face{font-family:"Unbounded";font-weight:400 800;font-display:swap;src:url("/fonts/unbounded-latin.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-weight:400 800;font-display:swap;src:url("/fonts/inter-latin.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:400 800;font-display:swap;src:url("/fonts/jetbrains-mono-latin.woff2") format("woff2")}
-@font-face{font-family:"Anek";font-weight:400 800;font-display:swap;src:url("/fonts/anek-kannada.woff2") format("woff2");unicode-range:U+0C80-0CF3,U+200C-200D}
-
-:root{
-  --sans:"Inter","Anek","Segoe UI",system-ui,sans-serif;
-  --mono:"JetBrains Mono","Anek",ui-monospace,Consolas,monospace;
-  --sign:"Unbounded","Anek","Inter",sans-serif;
-}
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-1)}
