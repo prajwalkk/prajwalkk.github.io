@@ -54,7 +54,7 @@ onUnmounted(() => { removeEventListener('keydown', onKey); document.removeEventL
     <div class="tbar"><span>prajwal@vadey-pi</span><span>jump</span></div>
     <form method="dialog" class="jump-in" @submit.prevent="go(sel)">
       <label for="jq">$ cd</label>
-      <input id="jq" ref="input" v-model="q" aria-label="Jump to a page or post" placeholder="type a page or post" autocomplete="off" spellcheck="false" autocapitalize="off"
+      <input id="jq" ref="input" v-model="q" aria-label="cd: jump to a page or post" placeholder="type a page or post" autocomplete="off" spellcheck="false" autocapitalize="off"
         role="combobox" aria-expanded="true" aria-controls="jlist" :aria-activedescendant="shown.length ? `ko${sel}` : undefined"
         @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)">
     </form>

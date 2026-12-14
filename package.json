@@ -11,6 +11,7 @@
     "check": "astro check",
     "test": "node --test \"tests/*.test.mjs\"",
     "check:design": "node scripts/check-design.mjs",
+    "brand:lockups": "node scripts/build-lockups.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:impeccable": "impeccable detect src/ dist/ --no-advisory",
