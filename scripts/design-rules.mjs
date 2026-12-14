@@ -103,6 +103,35 @@ export function badFonts(text) {
   return out;
 }
 
+// ---- the design system ------------------------------------------------------
+// Component styles read tokens only (DESIGN.md §3). The edition folder is where the values live.
+export const BREAKPOINTS = ['37.5em', '48em', '64em', '68.75em', '120em'];
+// The palette's own names. Components use the semantic aliases (--surface-page, --text-body, --link ...).
+export const PALETTE = ['theme', 'entry', 'primary', 'content', 'secondary', 'accent', 'border', 'dot', 'slip', 'board', 'board-line', 'paint', 'chalk', 'chalk-dim', 'raw', 'vada', 'code-bg', 'tertiary'];
+const MEDIA = /@(?:media|container)([^{]*)\{/g;
+const LENGTH = /(?<![\w.#-])-?\d*\.?\d+(?:rem|em|px|ch|ms|s)\b/g;
+
+/** Raw lengths, times and colours, and palette names, in component CSS. Returns [{ line, value }]. */
+export function rawValues(text) {
+  // Media preludes are checked by badBreakpoints; keep the line numbers
+  const src = stripComments(text).replace(MEDIA, (m) => m.replace(/[^\n]/g, ' '));
+  const out = [];
+  const find = (re, keep = () => true) => { for (const m of src.matchAll(re)) if (keep(m[0])) out.push({ line: lineOf(src, m.index), value: m[0] }); };
+  find(LENGTH, (v) => parseFloat(v) !== 0);
+  find(HEX);
+  find(/\brgba?\(\s*\d[^)]*\)/gi);
+  find(new RegExp(`var\\(--(?:${PALETTE.join('|')})(?=[),])`, 'g'));
+  return out.sort((a, b) => a.line - b.line);
+}
+
+/** Media query widths and heights outside the closed list. Returns [{ line, value }]. */
+export function badBreakpoints(text) {
+  const src = stripComments(text);
+  const out = [];
+  for (const m of src.matchAll(MEDIA)) for (const v of m[1].match(LENGTH) ?? []) if (!BREAKPOINTS.includes(v)) out.push({ line: lineOf(src, m.index), value: v });
+  return out;
+}
+
 // ---- writing ---------------------------------------------------------------
 // American spellings and their British forms. Words in a quote, code or a name can go in .spelling-allow.
 export const AMERICAN = {

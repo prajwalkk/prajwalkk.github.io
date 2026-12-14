@@ -13,12 +13,13 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "check:design": "node scripts/check-design.mjs",
     "brand:lockups": "node scripts/build-lockups.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:visual": "node tests/visual/visual.spec.mjs",
     "visual:approve": "node tests/visual/visual.spec.mjs --approve",
     "check:impeccable": "impeccable detect src/ dist/ --no-advisory",
-    "verify": "npm run check:design && npm run build:checks && npm test && npm run check:site && npm run check:impeccable && npm run check:browser && npm run check:visual",
+    "verify": "npm run check:design && npm run check:tokens && npm run build:checks && npm test && npm run check:site && npm run check:impeccable && npm run check:browser && npm run check:visual",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "engines": {

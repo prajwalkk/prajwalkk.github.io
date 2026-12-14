@@ -38,13 +38,44 @@
   /* Shape and line weight. Corners stay square-cut, never pills. */
   --radius-s:.25rem;--radius-m:.5rem;--radius-l:.75rem;--radius-round:50%;
   --stroke-1:.0625rem;--stroke-2:.125rem;--stroke-3:.25rem;
-  --border-chip:var(--dot);
+  --border-chip:var(--border-strong);
   /* Sizes: the smallest tap target, and the hero terminal (fixed, so nothing below it moves) */
   --tap:2.75rem;--term-height:27rem;
-  --rule-strong:var(--stroke-2) solid var(--primary);--rule-soft:var(--stroke-1) solid var(--border);
+  --rule-strong:var(--stroke-2) solid var(--text-strong);--rule-soft:var(--stroke-1) solid var(--border-subtle);
   /* Motion and layout */
   --ease:cubic-bezier(.2,.8,.2,1);
   --head:4rem;--foot:0rem;
+  --container:71.25rem;--container-pad:var(--space-l);
+  --dur-0:.2s;--dur-1:.35s;--dur-2:.6s;--dur-blink:1s;
+  --z-sticky:20;--z-overlay:30;
+  /* Depth: shadows use the palette's --shadow; shades and sheen are neutral overlays */
+  --elev-1:0 .25rem .75rem rgb(var(--shadow)/.22);
+  --elev-2:0 1rem 2.5rem rgb(var(--shadow)/.25);
+  --elev-3:0 1.5rem 4rem rgb(var(--shadow)/.35);
+  --elev-key:0 .1875rem 0 rgb(var(--shadow)/.5);--elev-key-down:0 .0625rem 0 rgb(var(--shadow)/.5);
+  --shade-1:rgb(0 0 0/.22);--shade-2:rgb(0 0 0/.3);--shade-3:rgb(0 0 0/.36);--sheen:rgb(255 255 255/.08);
+  /* Small type and line details that follow the text they sit in */
+  --text-code:.89em;--text-print:.8em;--code-pad:.1em .3em;--icon-inline:1em;
+  --track-heading:-.015em;--track-tight:-.02em;--track-display:-.03em;
+  --underline-offset:.2em;--focus-offset:.1875rem;
+  /* Component sizes */
+  --icon:1.125rem;--icon-l:1.25rem;--mark-hero:10.5rem;--mark-footer:1rem;
+  --lockup-width:15rem;--lockup-width-narrow:11rem;
+  --ring-loading:2.5rem;--ring-outline:2rem;--ring-card:1.75rem;--dot-size:.8125rem;
+  --side-column:10rem;--rail-width:15.625rem;--rail-gap:5.625rem;--post-column:50rem;--about-column:48rem;
+  --measure-ui:28rem;--bill-width:37.5rem;--bill-label:8.5rem;--bill-label-narrow:6.5rem;--story-column:24rem;
+  --cover-height:22.5rem;--photo-height:26.25rem;--shelf-height:15.625rem;--shelf-height-narrow:11.875rem;--file-px:.0625rem;
+  --jump-width:38rem;--jump-list-height:22rem;--jump-label:14rem;--help-column:10ch;--code-gutter:3rem;--copy-room:6rem;
+  --loading-height:4rem;
+}
+/* Meanings. Components read these names, never the palette's (DESIGN.md §2). */
+:root{
+  --surface-page:var(--theme);--surface-raised:var(--entry);--surface-paper:var(--slip);--surface-tint:var(--code-bg);--surface-board:var(--board);
+  --text-strong:var(--primary);--text-body:var(--content);--text-muted:var(--secondary);--link:var(--accent);
+  --border-subtle:var(--border);--border-strong:var(--dot);--border-board:var(--board-line);
+  --focus-ring:var(--accent);--focus-ring-on-board:var(--paint);
+  --accent-on-board:var(--paint);--text-on-board:var(--chalk);--text-on-board-muted:var(--chalk-dim);
+  --highlight:var(--vada);--track:var(--raw);
 }
 /* Wide screens: the big page title, and the footer that stays pinned */
 @media (min-width:64em){:root{--text-h1:3rem;--lh-h1:1.1;--foot:3rem}}
