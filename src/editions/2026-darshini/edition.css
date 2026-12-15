@@ -2,7 +2,7 @@
 
 /* The painted menu board: header and hero */
 .header,.board{background:var(--board);color:var(--chalk)}
-.header{box-shadow:0 0.25rem 0.75rem rgb(var(--shadow)/.22)}
+.header{border-bottom:var(--stroke-1) solid var(--border-board)}
 
 /* The mark on the board is always yellow */
 .header,.board,.floor{--ring-ink:#FFCB3D;--ring-dot:#F0AC45;--lockup-word:#FBEDE2}
@@ -15,11 +15,8 @@
 .slip header{border-bottom:0.125rem dashed var(--slip-rule)}
 .slip footer{border-top:0.125rem dashed var(--slip-rule)}
 
-/* The floor: polished red-oxide tiles */
-.floor{color:var(--chalk-dim);box-shadow:0 -0.25rem 0.75rem rgb(var(--shadow)/.22);
-  background:linear-gradient(160deg,rgb(255 255 255/.10),rgb(255 255 255/0) 40%),
-    linear-gradient(rgb(0 0 0/.2) 0.0625rem,transparent 0.0625rem) 50% 0/1.625rem 1.625rem,
-    linear-gradient(90deg,rgb(0 0 0/.2) 0.0625rem,transparent 0.0625rem) 50% 0/1.625rem 1.625rem,var(--board)}
+/* The floor: flat red-oxide signboard footer matching the header */
+.floor{color:var(--chalk-dim);background:var(--board);border-top:var(--stroke-1) solid var(--border-board)}
 .floor .gloss{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.16) 50%,transparent 70%);transform:translateX(-100%)}
 
 /* Steam over the terminal, three puffs then it stops */
@@ -39,4 +36,7 @@
 
 /* Pictures sit on paper */
 .text figure.photo img{background:var(--slip);padding:var(--shot-pad);box-shadow:0 0.25rem 0.75rem rgb(var(--shadow)/.15)}
+
+/* Code blocks fade at the right edge only while there is more code to scroll */
+.code.has-more::after{content:"";position:absolute;top:var(--tap);right:0;bottom:0;width:var(--space-l);pointer-events:none;background:linear-gradient(90deg,transparent,var(--code-block-bg));border-radius:0 0 var(--radius-m) 0}
 
