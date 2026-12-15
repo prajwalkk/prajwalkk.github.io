@@ -242,6 +242,9 @@ summary .fry svg{width:var(--ring-card);height:var(--ring-card)}
 .text a{text-decoration-thickness:var(--stroke-1)}
 @media (hover:hover) and (pointer:fine){.text a:hover{text-decoration-thickness:var(--stroke-2)}}
 blockquote{margin:0 0 var(--space-m);padding:0 0 0 var(--space-s);border-left:var(--stroke-3) solid var(--border-strong);color:var(--text-body)}
+.text blockquote{max-width:var(--measure-prose)}
+.text blockquote p{margin:0}
+blockquote footer{margin-top:var(--space-2xs);font-size:var(--text-s);color:var(--text-muted)}
 /* Callouts (DESIGN.md §7): notes and tips sit between two rules; the edition paints warnings */
 .note-box{margin:var(--space-l) 0;padding:var(--space-s) 0;border-top:var(--rule-strong);border-bottom:var(--rule-soft)}
 .note-box>:last-child{margin-bottom:0}

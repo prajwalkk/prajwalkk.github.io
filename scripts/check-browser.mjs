@@ -62,7 +62,7 @@ function inspect({ MAY_SCROLL_X, MIN_TAP }) {
   for (const el of document.querySelectorAll('a[href], button, [role="button"], summary, input, select')) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height || getComputedStyle(el).visibility === 'hidden') continue;
-    if (el.closest('p, .text li, td, figcaption, .jump-list')) continue; // inline links in text are exempt (WCAG 2.5.8)
+    if (el.closest('p, .text li, td, figcaption, blockquote footer, .jump-list')) continue; // inline links in text are exempt (WCAG 2.5.8)
     if (r.width < MIN_TAP || r.height < MIN_TAP) out.push(`tap target ${Math.round(r.width)}x${Math.round(r.height)}: <${el.tagName.toLowerCase()} class="${el.className}"> "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30)}"`);
   }
   // A side stripe on a rounded, tinted box (DESIGN.md §9), as computed, so variables and shorthand count too

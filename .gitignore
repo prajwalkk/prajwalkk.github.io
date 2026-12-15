@@ -7,7 +7,6 @@ tests/visual/diff/
 node_modules/
 incoming/
 notes/
-PRODUCT.md
 # Private: rules for AI helpers (mention visa and work rules)
 CLAUDE.md
 AGENTS.md
