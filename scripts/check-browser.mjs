@@ -119,6 +119,38 @@ async function jumpMenu(page, base, width, label, problems) {
   }
 }
 
+/** Press the light/dark switch over and over (double and triple clicks, quick clicks, Enter and Space): nothing may get selected and focus stays on the switch. Motion is on, because the view transition is what let the browser select the word under the pointer ("Work"). */
+async function toggleSelection(browser, base, { theme, width }, problems) {
+  const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'no-preference', colorScheme: theme, locale: 'en-IN', timezoneId: 'UTC', serviceWorkers: 'block' });
+  await ctx.route((url) => url.origin !== base, (route) => route.abort());
+  await ctx.addInitScript((t) => localStorage.setItem('pref-theme', t), theme);
+  const page = await ctx.newPage();
+  const label = `@${width} ${theme}`;
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  const toggle = page.locator('#toggle');
+  const seen = () => page.evaluate(() => ({ text: String(getSelection()), focus: document.activeElement?.id }));
+  const check = async (how) => {
+    const { text, focus } = await seen();
+    if (text) problems.push(`theme switch ${label}: ${how} selected "${text.slice(0, 30)}"`);
+    if (focus !== 'toggle') problems.push(`theme switch ${label}: after ${how}, focus is not on the switch`);
+  };
+  await toggle.click({ clickCount: 3 });
+  await check('a triple click');
+  const box = await toggle.boundingBox();
+  for (let i = 0; i < 8; i++) await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
+  await check('repeated double clicks');
+  for (let i = 0; i < 6; i++) await toggle.click({ delay: 0 });
+  await check('quick clicks');
+  await toggle.focus();
+  for (const key of ['Enter', 'Space']) {
+    for (let i = 0; i < 6; i++) await page.keyboard.press(key);
+    await check(`repeated ${key}`);
+  }
+  if (!(await page.evaluate(() => document.querySelector('#toggle').matches(':focus-visible')))) problems.push(`theme switch ${label}: no focus ring on the switch for the keyboard`);
+  await ctx.close();
+}
+
 export async function checkBrowser({ pages = sitePages(), widths = WIDTHS, themes = THEMES, passes = PASSES } = {}) {
   const { base, close } = await serve(dist);
   const browser = await launch();
@@ -129,6 +161,7 @@ export async function checkBrowser({ pages = sitePages(), widths = WIDTHS, theme
     await Promise.all(Array.from({ length: 4 }, async () => {
       for (let job; (job = jobs.shift());) await run(browser, base, pages, job, problems);
     }));
+    for (const theme of themes) for (const width of [390, 1360]) await toggleSelection(browser, base, { theme, width }, problems);
   } finally {
     await browser.close();
     close();
@@ -140,6 +173,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!existsSync(dist)) { console.error('No dist/ yet. Run `npm run build` first.'); process.exit(1); }
   const problems = await checkBrowser();
   for (const p of problems) console.error(p);
-  console.log(problems.length ? `\nBrowser: ${problems.length} problem(s).` : `Browser: ${sitePages().length} pages x ${WIDTHS.length} widths x ${THEMES.length} themes, plus ${PASSES.length} extra passes OK, jump menu OK`);
+  console.log(problems.length ? `\nBrowser: ${problems.length} problem(s).` : `Browser: ${sitePages().length} pages x ${WIDTHS.length} widths x ${THEMES.length} themes, plus ${PASSES.length} extra passes OK, jump menu OK, theme switch OK`);
   process.exit(problems.length ? 1 : 0);
 }
