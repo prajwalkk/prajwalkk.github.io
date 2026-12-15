@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { basename, dirname, join, relative } from 'node:path';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { kitchen } from '../src/editions/2026-darshini/kitchen.mjs';
@@ -14,7 +14,9 @@ export const root = fileURLToPath(new URL('..', import.meta.url));
 export const content = join(root, 'src/content/blog');
 export const edition = join(root, 'src/editions/2026-darshini');
 export const lockupFile = join(root, 'src/assets/brand/lockups/vadey-loop-horizontal.svg');
+export const markFile = join(root, 'src/assets/brand/vadey-loop/vadey-loop-paint.svg');
 export const COVER = './cover.png';
+const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -26,7 +28,8 @@ export function postFiles(dir = content) {
 export function readPost(file) {
   const { frontmatter: d } = parseFrontmatter(readFileSync(file, 'utf8'));
   const dir = dirname(file);
-  return { file, dir, section: basename(dirname(dir)), title: String(d.title ?? ''), draft: d.draft === true, cover: d.cover };
+  const coverImage = d.coverImage ? resolve(dir, String(d.coverImage)) : undefined;
+  return { file, dir, section: basename(dirname(dir)), title: String(d.title ?? ''), draft: d.draft === true, cover: d.cover, coverImage };
 }
 
 /** The words on a cover: exactly the title as the site shows it, and the section’s two names. */
@@ -37,10 +40,22 @@ export function coverWords({ title, section }) {
   return { title: curl(title), section: plain, kitchen: kitchen[section].name };
 }
 
-// Everything that changes the picture: the words, the template, the colours, the fonts and the lockup
+/** The post’s own picture for its cover (`coverImage`), from its folder; nothing if it has none. */
+export function coverPicture({ dir, coverImage }) {
+  if (!coverImage) return;
+  const inside = dir ? relative(dir, coverImage) : '';
+  if (inside.startsWith('..') || isAbsolute(inside)) throw new Error('coverImage must be a picture in the post’s own folder');
+  const type = TYPES[extname(coverImage).toLowerCase()];
+  if (!type) throw new Error(`coverImage must be one of ${Object.keys(TYPES).join(', ')}`);
+  if (!existsSync(coverImage)) throw new Error(`coverImage ${basename(coverImage)} is missing`);
+  return { type, data: readFileSync(coverImage) };
+}
+
+// Everything that changes the picture: the words, the post’s picture (or the mark), the template, the colours, the fonts and the lockup
 export function inputHash(post) {
   const files = ['cover.mjs', 'tokens.css', 'fonts.css'].map((f) => join(edition, f)).concat(lockupFile);
-  return sha(JSON.stringify([coverWords(post), ...files.map((f) => readFileSync(f, 'utf8'))]));
+  const art = coverPicture(post)?.data ?? readFileSync(markFile);
+  return sha(JSON.stringify([coverWords(post), sha(art), ...files.map((f) => readFileSync(f, 'utf8'))]));
 }
 
 export const stampOf = (post, png) => ({ title: coverWords(post).title, inputs: inputHash(post), png: sha(png) });
@@ -65,9 +80,15 @@ export function coverProblem(post) {
   const png = join(post.dir, 'cover.png'), stamp = join(post.dir, 'cover.json');
   if (!existsSync(png)) return 'cover.png is missing';
   if (!existsSync(stamp)) return 'cover.png has no cover.json, so it was not generated from the post';
-  const was = JSON.parse(readFileSync(stamp, 'utf8')), now = stampOf(post, readFileSync(png));
+  const was = JSON.parse(readFileSync(stamp, 'utf8'));
+  let now;
+  try {
+    now = stampOf(post, readFileSync(png));
+  } catch (e) {
+    return e.message;
+  }
   if (was.title !== now.title) return `the cover says "${was.title}" but the title is "${now.title}"`;
-  if (was.inputs !== now.inputs) return 'the section, template, colours, fonts or lockup changed since it was made';
+  if (was.inputs !== now.inputs) return 'the picture, section, template, colours, fonts or brand files changed since it was made';
   if (was.png !== now.png) return 'cover.png was changed by hand';
 }
 

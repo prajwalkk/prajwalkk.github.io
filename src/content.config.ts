@@ -30,6 +30,8 @@ const blog = defineCollection({
       tested: z.array(z.object({ name: z.string(), value: z.string() })).optional(),
       cover: image().optional(),
       coverAlt: words.optional(),
+      // A picture from the post’s folder, placed on its generated cover (scripts/make-cover.mjs)
+      coverImage: image().optional(),
       comments: z.boolean().default(true),
     }),
 });

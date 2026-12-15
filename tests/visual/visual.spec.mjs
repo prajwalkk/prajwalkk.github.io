@@ -37,10 +37,14 @@ await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch(launchOptions);
 
-// The cover template: a short title, and one as long as they get (with an apostrophe to curl)
+// The cover template: without and with the post’s picture (tall and wide), and a title as long as they get (with an apostrophe to curl)
+const fixture = (name) => join(here, 'content/blog/tech-escapades/fixture-post', `${name}.png`);
+const LONG = "The one in twenty: a fixture's very long title, to prove that long titles wrap and never get cut";
 const COVERS = {
   'cover-short': { section: 'gaming', title: 'A fixture post' },
-  'cover-long': { section: 'tech-escapades', title: "The one in twenty: a fixture's very long title, to prove that long titles wrap and never get cut" },
+  'cover-image': { section: 'life', title: 'A fixture post with a tall picture', coverImage: fixture('tall') },
+  'cover-long': { section: 'tech-escapades', title: LONG },
+  'cover-long-image': { section: 'tech-escapades', title: LONG, coverImage: fixture('wide') },
 };
 
 // Wide screenshots are saved smaller: the layout still shows, and the files stay light
