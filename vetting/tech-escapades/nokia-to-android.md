@@ -1,29 +1,26 @@
 ---
 post: tech-escapades/nokia-to-android
-hash: sha256:feb58f0dbd64df1319861193878c2f598ec54da30b28c73da26206ba6f647fa5
+hash: sha256:312fb7d441f7993922f1dbc8948df43eccd3f5d5be3e29b64bb6d106203442ee
 detector: clean
 verdict: pass   # pass or fail, set by whoever ran the critique
 ---
 
 ## Findings
 
-Method: Impeccable critique, two isolated assessments. A: design review of the rendered page at 390 and 1360, light and dark. B: detector on the rendered page (390 and 1360, light and dark, advisories on) plus measurements in a browser.
+Method: the Impeccable critique skill (/impeccable critique), dual-agent: A (design review, isolated) and B (detector and browser measurements, isolated). Page: the rendered post at 390 and 1440 wide, light and dark, motion off. B: `impeccable detect` on the built page and the URL at 390 and 1440, no findings; no overflow, no console errors; captions and the attribution pass AA (6.9 light, 7.6 dark); no picture is upscaled; the 1202 and 3110 pictures have equal heights.
 
-Detector: no primary findings. Advisories only: "Commons." alone on the last line of two captions at 1360 (fixed with text-wrap: pretty on captions). No sideways scroll at any width. Contrast of quote and captions passes AA (6.9 light, 7.6 dark). Every picture has alt text; ten of eleven have a caption with author, licence and source, and the eleventh is the author's own screenshot.
-
-Design verdict: mostly specific to the Darshini system (board, bill, ring, paper-framed pictures). The post body is the weaker part.
+Design verdict (A): specific to the Darshini system, not interchangeable. No P0. One P1, two P2, five P3. Heuristics 3, 5, 7 and 9 are not applicable on a Read surface; the rest scored 3 or 4.
 
 Fixed:
-- F1 (P1) Two portrait pictures floated at once and text wrapped around both. A portrait now clears the one before it, so floats never overlap.
-- F2 (P1) The Redmi 1S picture floated with no text beside it and left a hole. A portrait followed straight by a heading, picture or code block now sits in the flow.
-- F7 (P2) The quote was the quietest thing on the page: muted text and a faint bar. Now body colour and the strong border colour.
-- Caption last-line stragglers, as above.
+- F1 (P1) The build's typography pass turned the dot runs in the quoted YouTube comment into single ellipses ("method......" lost three dots), so the page claimed "typed exactly" and did not deliver. The quote is now written as an MDX string, which skips the pass. The built page keeps the dots exactly as written (6 after "method", 4 after "ton").
+- F2 (P2) The 3110 picture appeared before the text named it. The shelf now sits after the paragraph that introduces the 3110c. No words changed.
+- F3 (P2) The attribution rules lost to `.text p` on specificity, so the line floated 20px away from the quote. Now scoped as `.text blockquote p`; the gap is 8px (0.5rem) and the attribution reads as part of the quote.
+- F5 (P3) The quote ran about 20px past the text column. It now has the same maximum width as prose (`--measure-prose`).
+- F6 (P3) The 1202 picture shows an Arabic screen; the alt text now says so.
+- F7 (P3) The attribution used `<cite>` for a person and a date. It is now a `<footer>` inside the quote, and DESIGN.md (section 7, Quotes) says so.
+- Also done: the YouTube screenshot is replaced by the attribution line "me, under that video, 2012" linking the video, and its image file is deleted. It says "me", not a handle.
 
-Not fixed, for Prajwal to decide:
-- F1 remains partly: the text beside the 1202 and 3110 pictures steps in because the pictures have different widths. Putting them in one <Shelf> would fix it, but that changes the post's layout.
-- F5 (P1) The YouTube comment screenshot is a 1196 by 93 strip, so its text is tiny on a phone. It is never drawn wider than its file. A tighter crop saved larger would fix it, and only the original can do that.
-- F4 (P2) The generated cover repeats the title on the post page (DESIGN.md covers this).
-- F6 (P2) The Wikimedia pictures are small files (500 to 570 wide); larger originals would be sharper.
-- F9 (P2) The Pixel row runs wider than the text column. Left as designed: pictures may be wider than the prose.
-- F3, F8, F10, F11, F12 (P3): picture widths vary by file, caption layout, default Sources bullets, the closing bill's title, empty space under Comments.
-- Not a bug: F13, the pinned footer drawn over a full-page screenshot.
+Not fixed:
+- F4 (P3) The 1202 and 3110 shelf fills less of the frame than the other two at 1440. That follows from equal-height shelves, so it is left as designed.
+- F8 (P3) The two-row header at 390 is existing DESIGN.md behaviour.
+- Carried over: the generated cover repeats the title on the post page (DESIGN.md covers this); the Wikimedia pictures are small files (500 to 570 wide), and larger originals would be sharper; the Pixel row runs wider than the text column, as designed.
