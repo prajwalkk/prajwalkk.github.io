@@ -19,7 +19,7 @@ const dist = join(root, 'dist-visual');
 const approved = join(here, 'approved'), diff = join(here, 'diff');
 const approve = process.argv.includes('--approve');
 const PAGES = ['/', '/blog/', '/tech-escapades/fixture-post/', '/tech-escapades/', '/system-design/', '/gaming/', '/life/', '/tags/', '/tags/one/', '/work/', '/resume/', '/about/', '/404.html'];
-const WIDTHS = [390, 768, 1440, 2560, 3840];
+const WIDTHS = [390, 768, 1440, 1920, 2560, 3840];
 const THEMES = ['light', 'dark'];
 const TOLERANCE = 0.001; // share of pixels that may differ
 

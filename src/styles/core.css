@@ -6,8 +6,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--head) + var(--space-s));scroll-padding-bottom:var(--foot);-webkit-text-size-adjust:100%}
-/* Large screens: every size is in rem, so one rule scales the whole site. max() keeps a larger user setting. */
-@media (min-width:120em){html{font-size:max(100%,calc(100vw / 120))}}
+/* The root stays at the reader's own size at every width: wide screens get more margin, never bigger type (DESIGN.md §3). */
 body{margin:0;background:var(--surface-page);color:var(--text-body);font:400 var(--text-m)/var(--lh-body) var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100dvh}
 main{flex:1 0 auto}
 h1,h2,h3{font-family:var(--sign);font-weight:700;letter-spacing:var(--track-heading);color:var(--text-strong);text-wrap:balance;margin:0}
@@ -417,7 +416,7 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
 .floor{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-2xs) var(--space-s);
   padding:var(--space-3xs) max(var(--space-l),calc((100% - var(--container))/2)) calc(var(--space-3xs) + env(safe-area-inset-bottom));view-transition-name:floor}
 .floor ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--space-m);margin:0;padding:0}
-.floor ul a{display:inline-flex;align-items:center;gap:var(--space-2xs);min-height:var(--tap);font-size:var(--text-m);font-weight:600;color:var(--text-on-board);text-decoration:none}
+.floor ul a{display:inline-flex;align-items:center;gap:var(--space-2xs);min-height:var(--tap);font-size:var(--text-s);font-weight:600;color:var(--text-on-board);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.floor ul a:hover{color:var(--accent-on-board)}}
 .floor svg{width:var(--icon);height:var(--icon);fill:currentColor}
 .floor p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 var(--space-s);font-size:var(--text-xs)}

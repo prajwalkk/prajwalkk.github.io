@@ -27,8 +27,8 @@
 :root{
   /* Type: legal, meta, UI, body and lead, then one size per heading level */
   --text-xs:.8125rem;--text-s:.875rem;--text-m:1rem;--text-l:1.125rem;--text-xl:1.25rem;
-  --text-h3:1.375rem;--text-h2:1.75rem;--text-h1:2rem;
-  --text-hero:clamp(2rem,3.9vw,3.125rem);--text-display:clamp(3.5rem,9vw,5.5rem);
+  --text-h3:1.25rem;--text-h2:1.5rem;--text-h1:2rem;
+  --text-hero:clamp(1.75rem,2.8vw,2.25rem);--text-display:clamp(3rem,8vw,4.5rem);
   --lh-tight:1.1;--lh-ui:1.35;--lh-body:1.65;--lh-lead:1.5;
   --lh-h1:1.15;--lh-h2:1.2;--lh-h3:1.25;
   --measure-prose:58ch;
@@ -40,12 +40,12 @@
   --stroke-1:.0625rem;--stroke-2:.125rem;--stroke-3:.25rem;
   --border-chip:var(--border-strong);
   /* Sizes: the smallest tap target, and the hero terminal (fixed, so nothing below it moves) */
-  --tap:2.75rem;--shot-pad:.375rem;--term-height:27rem;--term-min:18rem;
+  --tap:2.75rem;--shot-pad:.375rem;--term-height:26rem;--term-min:18rem;
   --rule-strong:var(--stroke-2) solid var(--text-strong);--rule-soft:var(--stroke-1) solid var(--border-subtle);
   /* Motion and layout */
   --ease:cubic-bezier(.2,.8,.2,1);
-  --head:4rem;--foot:0rem;
-  --container:71.25rem;--container-pad:var(--space-l);
+  --head:3.5rem;--foot:0rem;
+  --container:66rem;--container-pad:var(--space-l);
   --dur-0:.2s;--dur-1:.35s;--dur-2:.6s;--dur-blink:1s;
   --z-sticky:20;--z-overlay:30;
   /* Depth: neutral black only; a tinted shadow reads as a glow on the dark theme */
@@ -58,10 +58,10 @@
   --track-heading:-.015em;--track-tight:-.02em;--track-display:-.03em;
   --underline-offset:.2em;--focus-offset:.1875rem;
   /* Component sizes */
-  --icon:1.125rem;--icon-l:1.25rem;--mark-hero:10.5rem;--mark-hero-narrow:10rem;--mark-footer:1rem;
+  --icon:1.125rem;--icon-l:1.25rem;--mark-hero:7.5rem;--mark-hero-narrow:10rem;--mark-footer:1rem;
   --lockup-width:15rem;--lockup-width-narrow:11rem;
   --ring-loading:2.5rem;--ring-outline:2rem;--ring-card:1.75rem;--dot-size:.8125rem;
-  --side-column:10rem;--rail-width:15.625rem;--rail-gap:5.625rem;--post-column:50rem;--about-column:48rem;
+  --side-column:10rem;--rail-width:15.625rem;--rail-gap:4.375rem;--post-column:46rem;--about-column:48rem;
   --measure-ui:30rem;--bill-width:37.5rem;--bill-label:8.5rem;--bill-label-narrow:6.5rem;--story-column:24rem;
   --cover-height:22.5rem;--photo-height:26.25rem;--shelf-height:15.625rem;--shelf-height-narrow:11.875rem;--file-px:.0625rem;
   --jump-width:38rem;--jump-list-height:22rem;--jump-label:14rem;--help-column:10ch;--code-gutter:3rem;--copy-room:6rem;
@@ -77,4 +77,5 @@
   --highlight:var(--vada);--track:var(--raw);
 }
 /* Wide screens: the big page title, and the footer that stays pinned */
-@media (min-width:64em){:root{--text-h1:3rem;--lh-h1:1.1;--foot:3rem}}
+@media (min-width:48em){:root{--text-l:1.0625rem;--text-xl:1.1875rem}}
+@media (min-width:64em){:root{--text-h1:2.5rem;--lh-h1:1.1;--foot:2.75rem}}

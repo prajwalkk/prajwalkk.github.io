@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkTokens } from '../scripts/check-tokens.mjs';
-import { americanisms, asciiDiagrams, badBreakpoints, badFonts, contrast, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues, sideStripes } from '../scripts/design-rules.mjs';
+import { americanisms, asciiDiagrams, badBreakpoints, badFontSizes, badFonts, contrast, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues, sideStripes } from '../scripts/design-rules.mjs';
 
 test('raw colours are found, neutral black/white with alpha is allowed', () => {
   assert.deepEqual(rawColours('a{color:#8A1C0C}').map((c) => c.value), ['#8A1C0C']);
@@ -68,6 +68,13 @@ test('component styles read tokens: raw lengths, times, colours and palette name
   assert.deepEqual(rawValues(bad).map((v) => v.value), ['0.5rem', '1em', '.2s', 'rgb(0 0 0/.5)', 'var(--primary']);
   assert.deepEqual(rawValues('.a{margin:0;padding:var(--space-s);color:var(--text-strong);width:50%;flex:1 1 66ch}').map((v) => v.value), ['66ch']);
   assert.deepEqual(rawValues('@media (min-width:64em){.a{margin:0}}'), []);
+});
+
+test('font sizes are type tokens: no invented sizes, nothing that follows the window', () => {
+  assert.deepEqual(badFontSizes('.a{font-size:var(--text-l)}.b{font-size:inherit}.c{font:700 var(--text-s)/1 var(--mono)}.d{font:inherit}'), []);
+  assert.deepEqual(badFontSizes('.a{font-size:1.1rem}.b{font-size:calc(100vw / 120)}.c{font:700 1rem/1 var(--sans)}.d{font-size:larger}').map((v) => v.value),
+    ['font-size:1.1rem', 'font-size:calc(100vw / 120)', 'font-size:larger', 'font:700 1rem/1 var(--sans)']);
+  assert.equal(badFontSizes('html{font-size:max(100%,calc(100vw / 120))}').length, 1);
 });
 
 test('media queries use the listed widths only', () => {

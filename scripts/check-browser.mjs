@@ -48,6 +48,8 @@ async function launch() {
 function inspect({ MAY_SCROLL_X, MIN_TAP }) {
   const out = [];
   const de = document.documentElement;
+  // Wide screens get more margin, never bigger type: the root stays at the reader's size at every width (DESIGN.md §3)
+  if (parseFloat(getComputedStyle(de).fontSize) !== 16) out.push(`root font size is ${getComputedStyle(de).fontSize}, not the reader's 16px: nothing may scale type with the window`);
   if (de.scrollWidth > de.clientWidth + 1) {
     const wide = [...document.body.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > de.clientWidth + 1 && !el.closest(MAY_SCROLL_X) && getComputedStyle(el).position !== 'fixed');
     out.push(`page scrolls sideways (${de.scrollWidth} > ${de.clientWidth}); widest: ${wide.slice(0, 3).map((el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '')).join(', ')}`);

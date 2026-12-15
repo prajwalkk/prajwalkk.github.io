@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { americanisms, asciiDiagrams, badBreakpoints, badFonts, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues, sideStripes } from './design-rules.mjs';
+import { americanisms, asciiDiagrams, badBreakpoints, badFontSizes, badFonts, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues, sideStripes } from './design-rules.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const rel = (f) => relative(root, f).split(sep).join('/');
@@ -55,6 +55,7 @@ export function checkFile(f) {
       for (const b of badFonts(css)) say(b.line, `font "${b.value}": only Unbounded, Inter, JetBrains Mono, and Anek for Kannada (DESIGN.md §3).`);
       if (SYSTEM.test(f)) {
         for (const v of rawValues(css)) say(v.line, `${v.value}: use a token from the edition, not a raw value or a palette name (DESIGN.md §3).`);
+        for (const v of badFontSizes(css)) say(v.line, `${v.value}: a font size is var(--text-*) or inherit; change the token's value instead (DESIGN.md §3).`);
         for (const v of badBreakpoints(css)) say(v.line, `breakpoint ${v.value}: use one of the listed widths (DESIGN.md §7).`);
       }
     }
