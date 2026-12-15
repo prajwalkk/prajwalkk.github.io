@@ -52,7 +52,7 @@ const ld = {
         <h1 class="post-title" id="pt" style={`view-transition-name:${vtName(post)}`}>{d.title}</h1>
         <p class="desc">{d.description}</p>
         <PostMeta post={post} />
-        {d.cover && <div class="cover"><Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[400, 800, 1200]} sizes="(max-width: 50em) 100vw, 43rem" loading="eager" /></div>}
+        {d.cover && <div class="cover"><Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[400, 800, 1200]} sizes="(max-width: 50em) 100vw, 46rem" loading="eager" /></div>}
       </header>
       <div class="bill"><div class="slip strip"><dl>
         <div><dt>Status</dt><dd>{edition.status[d.status].label}</dd></div>
