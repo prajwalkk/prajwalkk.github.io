@@ -165,7 +165,8 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 - **Covers and share images:** a post’s `cover.png` (1200 by 630, also its `og:image`) is generated, never drawn by hand: `npm run cover -- <section>/<slug>`. The template is the edition’s `cover.mjs`: the Vadey Loop horizontal lockup, the title exactly as the post has it, the section’s plain and kitchen names, and the plate, on `--board`. It is drawn with the pinned Playwright, fonts from the repo and no network.
   - Everything stays inside the centre square, so square previews and the card never cut it. The renderer fails if something leaves it, or if a title can’t fit.
   - `cover.json` beside the picture records what it was made from. `npm test` fails if a finished post’s cover is stale (title, section, template, colours, fonts or lockup). Commit both files; a draft’s stay untracked.
-  - `publish.sh` makes the cover for a finished post that has none. A cover with any other file name (a photo) is yours and is left alone.
+  - `publish.sh` makes the cover for a finished post that has none. A cover with any other file name (a photo) is yours and is left alone, and so is a `cover.png` that neither the generator nor git can bring back.
+- **Drafts are untracked and stay that way.** The pre-commit hook refuses new files from a draft post (`scripts/check-drafts.mjs`): a committed draft is deleted from disk when that commit is dropped. No script, hook or workflow runs `git clean`, `stash`, `checkout`, `restore` or a hard reset (`npm test` checks). Don’t skip the hook with `--no-verify`.
 - **Code blocks:** a file tab (`title="…"`), the language, line numbers that never get copied, highlighted and diff lines, and a Copy button.
 
 ## 8. Writing

@@ -1,5 +1,6 @@
 // What a post’s cover is made from, and whether the committed one still matches (DESIGN.md §7).
 // No browser here, so the checks stay fast. scripts/make-cover.mjs does the drawing.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
@@ -43,6 +44,20 @@ export function inputHash(post) {
 }
 
 export const stampOf = (post, png) => ({ title: coverWords(post).title, inputs: inputHash(post), png: sha(png) });
+
+/** May the generator write over this post’s cover.png? Only if it made it, or git can give it back. */
+export function canReplace(post) {
+  const png = join(post.dir, 'cover.png'), stamp = join(post.dir, 'cover.json');
+  if (!existsSync(png)) return true;
+  if (existsSync(stamp) && JSON.parse(readFileSync(stamp, 'utf8')).png === sha(readFileSync(png))) return true;
+  try {
+    execFileSync('git', ['ls-files', '--error-unmatch', png], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['diff', '--quiet', 'HEAD', '--', png], { cwd: root, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /** Why a post’s generated cover is out of date, or undefined. Other pictures (a photo, say) are left alone. */
 export function coverProblem(post) {
