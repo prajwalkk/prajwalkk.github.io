@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { americanisms, badBreakpoints, badFonts, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues } from './design-rules.mjs';
+import { americanisms, asciiDiagrams, badBreakpoints, badFonts, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues, sideStripes } from './design-rules.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const rel = (f) => relative(root, f).split(sep).join('/');
@@ -51,6 +51,7 @@ export function checkFile(f) {
     if (/\.(css|astro|vue)$/.test(f)) {
       const css = f.endsWith('.css') ? text : [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"|style=\{`([^`]*)`\}/g)].map((m) => m[1] ?? m[2] ?? m[3]).join('\n');
       for (const p of pxUnits(css)) say(0, `${p.value} in CSS: use rem, em, %, ch or vw (DESIGN.md §7).`);
+      for (const s of sideStripes(css)) say(0, `${s.value}: a side stripe on a rounded, tinted box. Use rules or the painted notice (DESIGN.md §7, Callouts).`);
       for (const b of badFonts(css)) say(b.line, `font "${b.value}": only Unbounded, Inter, JetBrains Mono, and Anek for Kannada (DESIGN.md §3).`);
       if (SYSTEM.test(f)) {
         for (const v of rawValues(css)) say(v.line, `${v.value}: use a token from the edition, not a raw value or a palette name (DESIGN.md §3).`);
@@ -66,6 +67,7 @@ export function checkFile(f) {
     if (f !== 'DESIGN.md') for (const m of monetisation(text)) say(0, `"${m}": no ads, affiliate links, sponsorships or tip jars (DESIGN.md §8).`);
   }
   if (PROSE.test(f)) {
+    for (const d of asciiDiagrams(text)) say(d.line, 'a diagram typed as text: use <Flow> (DESIGN.md §7, Diagrams).');
     const allow = new Set(existsSync(join(root, '.spelling-allow')) ? read('.spelling-allow').split(/\s+/).filter(Boolean).map((w) => w.toLowerCase()) : []);
     const prose = text.replace(/^---[\s\S]*?---/, (m) => m.replace(/^(tags|cover|coverAlt):.*$/gm, '')).replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '').replace(/\]\([^)]*\)/g, ']').replace(/https?:\/\/\S+/g, '').replace(/^import .*$/gm, '');
     for (const a of americanisms(prose, allow)) say(prose.slice(0, a.index).split('\n').length, `"${a.word}": British spelling is "${a.british}" (DESIGN.md §8). Quotes and names can go in .spelling-allow.`);

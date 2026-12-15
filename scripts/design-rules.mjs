@@ -132,6 +132,47 @@ export function badBreakpoints(text) {
   return out;
 }
 
+// ---- slop tells ------------------------------------------------------------
+/**
+ * The side-tab card: a rounded, tinted box with an accent down one side. Rules are merged by selector, so
+ * it is found when the radius, tint and stripe are in different rules, or come from variables.
+ * Returns [{ line, value }] (the selector).
+ */
+export function sideStripes(css) {
+  const src = stripComments(css);
+  const boxes = new Map();
+  for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const decls = m[2].split(';').map((d) => d.split(':')).filter((d) => d.length > 1).map(([name, ...v]) => [name.trim().toLowerCase(), v.join(':').replace(/!important/i, '').trim()]);
+    for (const selector of m[1].split(';').pop().split(/,(?![^(]*\))/).map((x) => x.trim()).filter(Boolean)) {
+      const box = boxes.get(selector) ?? { line: lineOf(src, m.index + m[1].length), decls: [] };
+      box.decls.push(...decls);
+      boxes.set(selector, box);
+    }
+  }
+  const off = /^(0[a-z%]*|none|transparent|inherit|initial|unset)( (0[a-z%]*|none))*$/i;
+  const out = [];
+  for (const [selector, { line, decls }] of boxes) {
+    const has = (name) => decls.some(([n, v]) => name.test(n) && !off.test(v));
+    const stripe = decls.some(([n, v]) => !off.test(v) && (
+      /^border-(left|right|inline-start|inline-end)(-width)?$/.test(n)
+      // border-width: 0 0 0 .25rem
+      || (n === 'border-width' && ((p) => p.length === 4 && p[1] !== p[3])(v.split(/\s+/)))
+      // box-shadow: inset .25rem 0 0 colour
+      || (n === 'box-shadow' && /(^|,)\s*inset\s+(?!0[a-z]*\s)\S+\s+0[a-z]*(\s+0[a-z]*)?(\s+(?![\d.-])[^,]+)?\s*(,|$)/i.test(v))));
+    if (stripe && has(/radius/) && has(/^background(-color|-image)?$/)) out.push({ line, value: selector });
+  }
+  return out;
+}
+
+/** Box drawings typed out in a plain code block: use <Flow>. Folder trees and real output are fine. */
+export function asciiDiagrams(markdown) {
+  const out = [];
+  for (const m of markdown.matchAll(/^(```|~~~)[ \t]*(text|txt|ascii|plaintext)?[ \t]*\n([\s\S]*?)^\1/gm)) {
+    if ((m[3].match(/[.'+]-{3,}[.'+]|[┌┐╭╮╔╗]/g) ?? []).length >= 2) out.push({ line: lineOf(markdown, m.index), value: 'box drawing' });
+  }
+  return out;
+}
+
 // ---- writing ---------------------------------------------------------------
 // American spellings and their British forms. Words in a quote, code or a name can go in .spelling-allow.
 export const AMERICAN = {

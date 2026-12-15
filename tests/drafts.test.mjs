@@ -23,10 +23,12 @@ test('a staged draft and its pictures are caught, a finished post is not', () =>
     write('src/content/blog/life/wip/index.mdx', '---\ntitle: a\ndraft: true\n---\n');
     write('src/content/blog/life/wip/photo.png', 'x');
     write('src/content/blog/life/done/index.md', '---\ntitle: b\ndraft: false\n---\ndraft: true\n');
-    git('add', 'src');
-    assert.deepEqual(stagedDrafts(dir).sort(), ['src/content/blog/life/wip/index.mdx', 'src/content/blog/life/wip/photo.png']);
+    write('vetting/life/wip.md', 'x');
+    write('vetting/life/done.md', 'x');
+    git('add', 'src', 'vetting');
+    assert.deepEqual(stagedDrafts(dir).sort(), ['src/content/blog/life/wip/index.mdx', 'src/content/blog/life/wip/photo.png', 'vetting/life/wip.md']);
     // Staging only a picture must not slip through
-    git('rm', '-r', '-q', '--cached', 'src');
+    git('rm', '-r', '-q', '--cached', 'src', 'vetting');
     git('add', 'src/content/blog/life/wip/photo.png');
     assert.deepEqual(stagedDrafts(dir), ['src/content/blog/life/wip/photo.png']);
   } finally {

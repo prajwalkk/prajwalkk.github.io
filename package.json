@@ -20,7 +20,10 @@
     "check:visual": "node tests/visual/visual.spec.mjs",
     "visual:approve": "node tests/visual/visual.spec.mjs --approve",
     "check:impeccable": "impeccable detect src/ dist/ --no-advisory",
-    "verify": "npm run check:design && npm run check:tokens && npm run build:checks && npm test && npm run check:site && npm run check:impeccable && npm run check:browser && npm run check:visual",
+    "check:rendered": "node scripts/check-rendered.mjs",
+    "check:vetting": "node scripts/vetting.mjs",
+    "vet": "node scripts/vet.mjs",
+    "verify": "npm run check:design && npm run check:tokens && npm run build:checks && npm test && npm run check:site && npm run check:impeccable && npm run check:rendered && npm run check:browser && npm run check:visual",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "engines": {

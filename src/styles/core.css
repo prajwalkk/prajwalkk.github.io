@@ -242,24 +242,55 @@ summary .fry svg{width:var(--ring-card);height:var(--ring-card)}
 .text h3{margin:var(--space-xl) 0 var(--space-xs)}
 .text a{text-decoration-thickness:var(--stroke-1)}
 @media (hover:hover) and (pointer:fine){.text a:hover{text-decoration-thickness:var(--stroke-2)}}
-blockquote{margin:0 0 var(--space-m);padding:0 0 0 var(--space-s);border-left:var(--stroke-3) solid var(--border-subtle);color:var(--text-muted)}
-.note-box{margin:0 0 var(--space-m);padding:var(--space-s) var(--space-m);border-radius:var(--radius-m);background:var(--surface-raised);border-left:var(--stroke-3) solid var(--highlight)}
-.note-box p:last-child{margin-bottom:0}
-.note-title{font-weight:700;color:var(--text-strong);margin-bottom:var(--space-3xs)!important}
-.note-warning,.note-caution{border-left-color:var(--link)}
+blockquote{margin:0 0 var(--space-m);padding:0 0 0 var(--space-s);border-left:var(--stroke-3) solid var(--border-strong);color:var(--text-body)}
+/* Callouts (DESIGN.md §7): notes and tips sit between two rules; the edition paints warnings */
+.note-box{margin:var(--space-l) 0;padding:var(--space-s) 0;border-top:var(--rule-strong);border-bottom:var(--rule-soft)}
+.note-box>:last-child{margin-bottom:0}
+.note-title{font:700 var(--text-m)/var(--lh-ui) var(--sign);color:var(--text-strong);margin-bottom:var(--space-2xs)!important}
+.note-kind{display:block;font:600 var(--text-s)/var(--lh-ui) var(--mono);margin-bottom:var(--space-3xs)}
+.note-warning,.note-caution{padding:var(--space-l)}
+/* Tables in posts: ruled rows, a quiet header, room after */
+.text table{width:100%;max-width:var(--post-column);margin:0 0 var(--space-m);border-collapse:collapse;font-size:var(--text-m);line-height:var(--lh-ui)}
+.text th{padding:var(--space-2xs) var(--space-xs);font:600 var(--text-s)/var(--lh-ui) var(--mono);text-align:left;color:var(--text-muted);border-bottom:var(--rule-strong)}
+.text td{padding:var(--space-2xs) var(--space-xs);vertical-align:top;border-top:var(--rule-soft)}
+.text tbody tr:first-child td{border-top:0}
+.text td code{overflow-wrap:anywhere}
+/* Diagrams (DESIGN.md §7): a top-to-bottom flow written as Markdown lists inside <Flow>.
+   Lines are borders, so they survive print and forced colours. */
+.flow{margin:var(--space-xl) 0;max-width:var(--measure-ui)}
+.text .flow :is(ol,ul){list-style:none;margin:0;padding:0}
+.text .flow li{margin:0;line-height:var(--lh-ui)}
+.flow li:has(>strong){padding:var(--space-xs) var(--space-s);font:400 var(--text-s)/var(--lh-ui) var(--mono)}
+.flow li>strong{display:block;font:700 var(--text-m)/var(--lh-ui) var(--sign)}
+.flow li:has(>em){position:relative;padding:var(--space-s) 0 var(--space-s) var(--space-2xl);font:400 var(--text-s)/var(--lh-ui) var(--mono);color:var(--text-muted)}
+.flow li>em{font-style:normal}
+.flow li:has(>em)::before,.text .flow ul::after,.text .flow ul li::before{content:"";position:absolute;left:var(--space-l);border-left:var(--stroke-2) solid var(--border-strong);translate:-50% 0}
+.flow li:has(>em)::before{top:0;bottom:0}
+.flow li:has(>em)::after,.text .flow ul li::after{content:"";position:absolute;left:var(--space-l);bottom:var(--stroke-3);width:var(--space-2xs);height:var(--space-2xs);box-sizing:border-box;
+  border-right:var(--stroke-2) solid var(--border-strong);border-bottom:var(--stroke-2) solid var(--border-strong);translate:-50% 0;rotate:45deg}
+/* The fork: the line runs along to a second column and drops into each box */
+.text .flow ul{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;column-gap:var(--space-s);margin-top:var(--space-s);padding-top:var(--space-l)}
+.text .flow ul::before{content:"";position:absolute;top:0;left:var(--space-l);width:calc(50% + var(--space-s) / 2);border-top:var(--stroke-2) solid var(--border-strong)}
+.text .flow ul::after{bottom:100%;height:var(--space-s)}
+.text .flow ul li{position:relative;padding-inline:var(--space-xs)}
+.text .flow ul li>strong{font-size:var(--text-s);overflow-wrap:anywhere}
+.text .flow ul li::before{bottom:100%;height:var(--space-l)}
+.text .flow ul li::after{bottom:calc(100% + var(--stroke-3))}
 figure{margin:0}
 /* Never drawn wider than its file, nor taller than 26.25rem */
 .text figure.photo{margin:var(--space-xl) 0;max-width:min(calc(var(--w,500) * var(--file-px)),calc(var(--w,500) / var(--h,500) * var(--photo-height)))}
 .text figure.photo img{display:block;width:100%;height:auto;border-radius:var(--radius-s)}
 @media (min-width:64em){
-  .text>figure.photo.portrait{float:left;width:40%;margin:var(--space-2xs) var(--space-xl) var(--space-s) 0}
-  .text>:is(h2,h3,figure,.shelf,.code,.note-box,blockquote,ul,ol){clear:both}
+  /* One float at a time, and none with no text beside it (a heading right after) */
+  .text>figure.photo.portrait{float:left;clear:left;width:40%;margin:var(--space-2xs) var(--space-xl) var(--space-l) 0}
+  .text>figure.photo.portrait:has(+:is(h2,h3,.shelf,figure,.code)){float:none;width:auto;margin:var(--space-xl) 0}
+  .text>:is(h2,h3,figure,.shelf,.code,.note-box,.flow,blockquote,ul,ol){clear:both}
 }
 .text::after{content:"";display:block;clear:both}
 .shelf{display:flex;flex-wrap:wrap;gap:var(--space-l) var(--space-m);margin:var(--space-xl) 0}
 .shelf figure.photo{margin:0;flex:calc(var(--w)/var(--h)) 1 calc(var(--w)/var(--h)*var(--shelf-height));max-width:min(calc(var(--w) * var(--file-px)),calc(var(--w) / var(--h) * var(--photo-height)))}
 .shelf figure.photo img{aspect-ratio:var(--w)/var(--h)}
-figcaption{max-width:var(--measure-prose);margin-top:var(--space-xs);font-size:var(--text-s);line-height:1.45;color:var(--text-muted)}
+figcaption{text-wrap:pretty;max-width:var(--measure-prose);margin-top:var(--space-xs);font-size:var(--text-s);line-height:1.45;color:var(--text-muted)}
 figcaption a{padding-block:var(--space-s)}
 
 /* Code */
@@ -453,14 +484,14 @@ main:has(.oops){display:grid;align-content:center}
 /* Forced colours: the brand marks follow the system's text colour, and boxes keep an edge */
 @media (forced-colors:active){
   :root,:root :is(.header,.board,.floor){--ring-ink:CanvasText;--ring-dot:CanvasText;--lockup-word:CanvasText;--paint:CanvasText}
-  :is(.term,.slip,.cta a,.chip,.pill){border:var(--stroke-1) solid CanvasText}
+  :is(.term,.slip,.cta a,.chip,.pill,.flow li:has(>strong),.note-warning,.note-caution){border:var(--stroke-1) solid CanvasText}
 }
 
 /* Print: no bars or controls, nothing left hidden by an animation, and addresses after outside links */
 @media print{
   .header,.floor,.skip,.pn,.comments,.copy,.term,.try,.hero-mark,.filters,.outline{display:none!important}
   :is(.counter>h2,.band h2,.sub,.proj,.card,.job,.story dl>div,.slip,.hero h1 .w,.hero p,.sections li,.pills li,.text .line){opacity:1!important;translate:none!important;transform:none!important;clip-path:none!important}
-  .board,.code,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .board,.code,.pill,.note-warning,.note-caution,.flow li:has(>strong){print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .layout{display:block}
   details.toc summary::after,summary .fry{display:none}
   details.toc::details-content{content-visibility:visible;display:block}

@@ -31,7 +31,7 @@
   --text-hero:clamp(2rem,3.9vw,3.125rem);--text-display:clamp(3.5rem,9vw,5.5rem);
   --lh-tight:1.1;--lh-ui:1.35;--lh-body:1.65;--lh-lead:1.5;
   --lh-h1:1.15;--lh-h2:1.2;--lh-h3:1.25;
-  --measure-prose:66ch;
+  --measure-prose:58ch;
   /* Space */
   --space-3xs:.25rem;--space-2xs:.5rem;--space-xs:.75rem;--space-s:1rem;--space-m:1.25rem;
   --space-l:1.5rem;--space-xl:2rem;--space-2xl:3rem;--space-3xl:4.5rem;

@@ -109,7 +109,7 @@ Rules of the system:
 | `--text-s` | 0.875 | | Mono meta, chips, code, captions |
 | `--text-xs` | 0.8125 | | Pills and footer small print |
 
-From 120em, one rule on `html` scales every rem with the window. Prose is at most `--measure-prose` (66ch) wide. Mono is for code, labels and slugs, never for item titles.
+From 120em, one rule on `html` scales every rem with the window. Prose is at most `--measure-prose` (58ch, about 78 characters in Inter) wide. Mono is for code, labels and slugs, never for item titles.
 
 ## 4. Buttons and links
 
@@ -168,6 +168,8 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
   - `cover.json` beside the picture records what it was made from. `npm test` fails if a finished post’s cover is stale (title, section, picture, template, colours, fonts or brand files). Commit both files; a draft’s stay untracked.
   - `publish.sh` makes the cover for a finished post that has none. A cover with any other file name (a photo) is yours and is left alone, and so is a `cover.png` that neither the generator nor git can bring back.
 - **Drafts are untracked and stay that way.** The pre-commit hook refuses new files from a draft post (`scripts/check-drafts.mjs`): a committed draft is deleted from disk when that commit is dropped. No script, hook or workflow runs `git clean`, `stash`, `checkout`, `restore` or a hard reset (`npm test` checks). Don’t skip the hook with `--no-verify`.
+- **Callouts** (`> [!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!CAUTION]`): never a rounded card with a coloured stripe down one side, and never a tinted alert box. A note or tip sits between two rules (`--rule-strong` above, `--rule-soft` below), with no fill. A warning or caution is the painted notice: the `--surface-board` board with gold lettering and a thin painted frame inside, square-cornered (`--radius-s`). Its title is Unbounded (`--sign`), and a small mono label above it says the kind in words (Warning), so it never rests on colour alone. Links, inline code and focus rings inside a notice use the on-board tokens. One warning per section is plenty: a second one loses its force. `check:design` and `check:browser` fail on the stripe pattern (`border-left`, `border-right` or an inset shadow on a rounded, tinted box).
+- **Diagrams:** a diagram in a post is `<Flow>` (`src/components/Flow.astro`), never ASCII or box-drawing characters in a code block (`check:design` fails on those), never Mermaid, never a picture of text. The content is Markdown lists, so it is real text, it reads in the Markdown copy, and there is no script: a numbered list of boxes (`**Name** short note`) with `*label*` items between them for the arrows, and an optional bulleted list after it for a fork. Machines are painted boards, and the things inside them are paper slips (the one use of paper besides the bill: it says "a smaller thing inside"); lines are borders, so print and forced colours keep them. It runs down one column and fits 320 wide. Give it a `label` that says what it shows. For anything it can't draw, make a picture and give it alt text and a caption.
 - **Code blocks:** a file tab (`title="…"`), the language, line numbers that never get copied, highlighted and diff lines, and a Copy button.
 
 ## 8. Writing
@@ -189,12 +191,21 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 
 ## 10. Before every pull request
 
-1. Run one command: `npm run verify`. In order: design rules, edition tokens, build (with `astro check`, scheduled posts included), tests, built-page checks, Impeccable, the browser checks and the screenshot tests. All must pass.
+1. Run one command: `npm run verify`. In order: design rules, edition tokens, build (with `astro check`, scheduled posts included), tests, built-page checks, Impeccable on the source, Impeccable on the rendered pages, the browser checks and the screenshot tests. All must pass.
+   - **Rendered pages** (`check:rendered`): `impeccable detect` on the built HTML of every page `check:browser` covers and every finished post (scheduled ones too), at 390 and 1360 wide, light and dark, with motion off. A source scan can't see a tell that comes from a shared stylesheet or a variable; this can. It fails closed: no pages, a post missing from `dist/`, a page that isn't served, a detector that errors or scans nothing, or one that misses a planted side stripe all fail it.
    - **Screenshot tests** (`tests/visual/`): made-up posts, every kind of page, five widths, light and dark. If you meant to change the look, run `npm run visual:approve`, look at the changed pictures, and commit them with the change.
    - **On a fresh clone:** use the Node version in `.nvmrc`, then `npm ci` and `npx playwright install chromium` (add `--with-deps` on Linux without the system libraries).
    - **CI:** the `verify` job runs the same command on every pull request, every push to `main` and the daily build. Nothing deploys unless it passes.
    - **Also:** the pre-commit hook runs the design rules and fast tests, and Claude Code checks each edit (`.claude/settings.json`). `publish.sh` runs `verify` itself.
    - Tool versions are exact in `package.json`. Update them on purpose, and keep `impeccable` in step with `.claude/skills/impeccable`.
-2. Look at each changed page in light and dark, on a wide screen and at 390px wide, with and without reduced motion.
-3. Check that new colours are tokens and pass AA, that tap targets are at least 2.75rem, and that there's no sideways scroll.
-4. If you changed a rule, update this file in the same pull request.
+2. **Vet every post before it publishes.** Nothing finished goes out without a critique of its rendered page, and when vetting can't run, publishing fails.
+   1. Write the post (draft, `batter`).
+   2. `npm run vet -- <section>/<slug>`: makes the cover if it has none, builds the page (draft or not), runs the detector on it, takes screenshots at 390 and 1360 in both themes (`.impeccable/vet/`, untracked) and writes `vetting/<section>/<slug>.md`. The record holds a hash of the post's text and pictures (the generated cover and the `draft:` line are left out), `detector: clean` or `findings`, and `verdict: pending`.
+   3. Run the Impeccable critique on the rendered page (`/impeccable critique`), covering 390 and 1360, light and dark.
+   4. Fix what is real, within this file. Run `npm run vet` again until the detector is clean.
+   5. Write the findings and what was done under `## Findings`, and set `verdict: pass`. The record is public: no private details.
+   6. `./publish.sh`. It refuses a finished post with no record, a stale hash ("the post changed after its critique: run the critique again"), a detector that wasn't clean, or a verdict other than `pass`. `npm test` runs the same check (`scripts/vetting.mjs`), so CI, the daily build and cloud sessions can't skip it.
+   A change to the post's text or pictures after step 5 means starting again from step 2. Changing `draft: true` to `false` does not. A change to the site's styles does not need a new record, because `check:rendered` and `check:browser` run on every post at every build.
+3. Look at each changed page in light and dark, on a wide screen and at 390px wide, with and without reduced motion.
+4. Check that new colours are tokens and pass AA, that tap targets are at least 2.75rem, and that there's no sideways scroll.
+5. If you changed a rule, update this file in the same pull request.
