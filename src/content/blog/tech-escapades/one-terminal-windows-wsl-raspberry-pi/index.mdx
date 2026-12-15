@@ -1,0 +1,375 @@
+---
+title: "One terminal for Windows, WSL and a Raspberry Pi with Rex"
+date: 2026-12-15
+draft: false
+description: "Typing an SSH password every time I touched my Pi got old, so I put Windows, WSL and the Pi in one Rex terminal and let the agents drive."
+tags: [raspberry-pi, wsl, ssh, rex]
+status: crisp
+audience: "Anyone with a Windows PC, WSL and a Raspberry Pi"
+tested:
+  - { name: "PC", value: "Windows 11, WSL 2 (Ubuntu 20.04)" }
+  - { name: "Raspberry Pi", value: "64-bit, Debian 13" }
+  - { name: "Rex", value: "1.0.2-preview.3 on Windows, 1.0.1 on the Pi" }
+cover: ./cover.png
+coverImage: ./rex-one-window.png
+---
+
+I was working on my Pi, and every time I had to SSH in and enter a password. I also wanted to connect to the Pi's Claude and have it control my Claude in WSL and Windows, since the Pi is purely acting as a serving layer and WSL has my assets. (I know, weird. But I am kinda experimenting with non-acceptable or whacky AI setups just for my learning.) I found Rex was smooth. tmux was great and all, but I am someone who remembers the commands I type, and they were a bit much, so I figured why not let the agent do my work. Great product, by the way. Big fan.
+
+I wanted one terminal app where I could hop between Windows, WSL and a Raspberry Pi on my Wi-Fi without typing a password each time. This is how I set it up with [Rex](https://superlogical.com), a terminal multiplexer, how the Pi can hand work to AI agents running in WSL, and what tripped me up along the way.
+
+![One Rex window with three panes: PowerShell on Windows, Ubuntu in WSL, and a shell on the Raspberry Pi](./rex-one-window.png "One Rex window, three machines: Windows, WSL and the Pi. Names in the prompts are changed.")
+
+My setup is listed above. SSH was already enabled on the Pi.
+
+In the commands below, replace `mypi` with your Pi's hostname and `me` with your Pi username.
+
+## 1. Find the Pi
+
+If you know its hostname, try that first:
+
+```powershell
+ssh me@mypi
+```
+
+If you don't, look for a Raspberry Pi network card among the devices your PC has talked to recently. This covers common Pi address prefixes, not all of them:
+
+```powershell
+Get-NetNeighbor -AddressFamily IPv4 |
+  Where-Object LinkLayerAddress -match '^(B8-27-EB|DC-A6-32|E4-5F-01|D8-3A-DD|28-CD-C1|2C-CF-67|88-A2-9E)'
+```
+
+## 2. Create a key on Windows
+
+```powershell
+ssh-keygen -t ed25519 -f "$HOME\.ssh\id_ed25519"
+```
+
+I left the passphrase empty. That's convenient, but anyone who can use my Windows account can also log in to the Pi. Rex can't answer a passphrase prompt when it connects over SSH, so if you set one, load the key into `ssh-agent` first.
+
+Then add a shortcut to `C:\Users\<you>\.ssh\config`:
+
+```
+Host pi mypi
+    HostName mypi
+    User me
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 30
+```
+
+## 3. Let Windows log in to the Pi
+
+Enter the Pi password one last time:
+
+```powershell
+Get-Content "$HOME\.ssh\id_ed25519.pub" | ssh pi "umask 077; mkdir -p ~/.ssh; tr -d '\r' >> ~/.ssh/authorized_keys"
+```
+
+Check that it no longer asks:
+
+```powershell
+ssh -o BatchMode=yes pi hostname
+```
+
+`BatchMode` makes SSH fail instead of prompting, so a hostname here means the key works.
+
+## 4. Do the same in WSL
+
+**Gotcha 1: WSL couldn't find the Pi by name.** Windows resolved the hostname, but WSL didn't. I could have hardcoded the IP, but that breaks if the router hands out a new one. Instead, I sent WSL's connection through Windows' SSH.
+
+In WSL, create a key:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
+```
+
+Add this to `~/.ssh/config`:
+
+```
+Host pi mypi
+    HostName mypi
+    User me
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 30
+    ProxyCommand /mnt/c/Windows/System32/OpenSSH/ssh.exe -W localhost:22 mypi
+```
+
+Then copy the key over and test it:
+
+```bash
+chmod 600 ~/.ssh/config
+ssh-copy-id -i ~/.ssh/id_ed25519.pub pi
+ssh -o BatchMode=yes pi hostname
+```
+
+The proxy relies on the Windows login from step 3, so finish that first.
+
+## 5. Add the Pi to Rex's new-tab menu
+
+Rex already has a WSL entry. I added one for the Pi in `%LOCALAPPDATA%\Superlogical\Rex\config.ini`, after the other `[shells.*]` sections:
+
+```ini
+[shells.pi]
+name    = Raspberry Pi
+command = ssh.exe pi
+```
+
+Back up the file first, and restart Rex if the entry doesn't appear.
+
+## 6. Install Rex on the Pi
+
+A plain SSH tab ends when the connection drops. With a Rex server on the Pi, sessions live on the Pi, so you can disconnect and come back to them.
+
+```powershell
+rex server install --label pi ssh://pi
+```
+
+It installs into `~/.local/bin` without sudo, asks before making changes, and offers to add the Pi to your Rex hosts. Then check it:
+
+```powershell
+rex hosts check
+```
+
+**Gotcha 2: the Pi showed as `down` right after installing.** The message said `/run/user/1000` had mode `0770`, while Rex only uses that directory if it's `0700`.
+
+The cause was VNC. Raspberry Pi OS's `wayvnc-control.py` runs `setfacl` to give the `vnc` user access to that folder, which you can see with:
+
+```bash
+getfacl /run/user/1000
+```
+
+So Rex fell back to `~/.local/state/rex/run`, while its systemd socket kept listening in `/run/user/1000/rex`. The two disagreed, and the service kept failing and restarting.
+
+I left the VNC rule alone, since removing it could break VNC, and pointed systemd at Rex's private folder instead. On the Pi:
+
+```bash
+mkdir -p ~/.config/systemd/user/rex.socket.d ~/.config/systemd/user/rex.service.d
+
+cat > ~/.config/systemd/user/rex.socket.d/override.conf <<'EOF'
+[Socket]
+ListenStream=
+ListenStream=%h/.local/state/rex/run/server.sock
+EOF
+
+cat > ~/.config/systemd/user/rex.service.d/override.conf <<'EOF'
+[Service]
+Environment=REX_RUNTIME_DIR=%h/.local/state/rex/run
+EOF
+```
+
+The empty `ListenStream=` matters: it clears the original path instead of adding a second one.
+
+Close the Rex app on the PC and end any Rex sessions on the Pi before restarting. My open app kept reconnecting and starting its own server on the Pi, which grabbed the socket before systemd could. Then:
+
+```bash
+systemctl --user stop rex.socket rex.service
+~/.local/bin/rex server stop
+systemctl --user daemon-reload
+systemctl --user reset-failed rex.service
+systemctl --user start rex.socket
+~/.local/bin/rex server status
+systemctl --user status rex.service
+```
+
+The service should now say `active (running)`, and `rex hosts check` on the PC should say `reachable`. I then rebooted the Pi to be sure: the service came back on its own with no restarts, and both Windows and WSL could still log in without a password.
+
+## 7. Control the WSL agents from the Pi
+
+I run Claude Code and OpenCode in WSL, where there's enough power for real work. Claude Code on the Pi is slow, so I made it a thin controller: it sends tasks to the WSL agents and reads back the results.
+
+```text
+.--------------------.
+| Raspberry Pi       |
+| thin Claude Code   |
+'---------+----------'
+          |
+          |  SSH, port 22
+          v
+.--------------------.
+| Windows            |
+| Rex hub            |
+'---------+----------'
+          |
+          |  SSH, localhost:2222
+          v
+.--------------------.        .--------------------.
+| WSL                +---+--->| Claude Code pane   |
+| Rex server         |   |    '--------------------'
+'--------------------'   |
+                         |    .--------------------.
+                         '--->| OpenCode pane      |
+                              '--------------------'
+```
+
+Windows sits in the middle because it can already reach WSL on `localhost`. The Pi only needs one SSH connection, and WSL isn't exposed to the network.
+
+This step assumes WSL already runs its own SSH server on port 2222 with Rex installed, and is added to Rex on Windows as `wsl`.
+
+### Turn on SSH in Windows
+
+The usual way is Windows' optional OpenSSH Server feature. On my PC it failed with "The source files could not be found", so I installed Microsoft's package from winget instead. In PowerShell as administrator:
+
+```powershell
+winget install --id Microsoft.OpenSSH.Preview --exact --custom "ADDLOCAL=Server"
+Set-Service sshd -StartupType Automatic
+Start-Service sshd
+```
+
+The package added a firewall rule for **Private** networks only. My home Wi-Fi was set to Public, so I changed it. Only do this on a network you trust:
+
+```powershell
+Set-NetConnectionProfile -InterfaceAlias "Wi-Fi" -NetworkCategory Private
+```
+
+### Let the Pi log in
+
+On the Pi, create a key and print the public half:
+
+```bash
+ssh-keygen -t ed25519
+cat ~/.ssh/id_ed25519.pub
+```
+
+If your Windows account is an administrator, the key goes in a shared file instead of your own `.ssh` folder, and that file needs strict permissions:
+
+```powershell
+$f = "$env:ProgramData\ssh\administrators_authorized_keys"
+Add-Content $f "PASTE THE PUBLIC KEY HERE"
+icacls $f /inheritance:r /grant "*S-1-5-32-544:F" "*S-1-5-18:F"
+```
+
+> [!warning] This gives the Pi admin access to the PC
+> Anyone who gets into the Pi, or takes its SD card, can control the PC while it's on. I accepted that on my home network. Think about it before copying this step.
+
+Then add the PC to `~/.ssh/config` on the Pi, and to Rex:
+
+```
+Host windows
+    HostName mypc.local
+    User me
+    IdentityFile ~/.ssh/id_ed25519
+    ConnectTimeout 5
+```
+
+```bash
+ssh windows hostname
+~/.local/bin/rex hosts add windows ssh://windows
+```
+
+### Send a task
+
+List the WSL panes, send a task, and read the result:
+
+```bash
+ssh windows 'rex -S wsl block ls -A'
+
+ssh windows 'rex -S wsl send -b PANE_ID --submit' <<'TASK'
+Describe the task here
+TASK
+
+ssh windows 'rex -S wsl capture -b PANE_ID --trim' | tail -40
+```
+
+**Gotcha 3: my first commands were wrong in three ways.**
+
+- `rex list` on Windows shows Windows' own sessions. To see WSL, add `-S wsl`.
+- `rex send` types the text but doesn't press Enter. That needs `--submit`.
+- The pane ID goes after `-b`. `rex capture PANE_ID` is an error.
+
+Piping the task in also avoids fighting with quotes across three shells.
+
+### When WSL or the PC is off
+
+**Gotcha 4: WSL shuts itself down when nothing on Windows is using it**, and the agents stop with it. Its SSH server didn't start again with WSL either. A small Rex session on Windows fixes both, and I can start it from the Pi:
+
+```bash
+ssh windows 'rex new wsl-keepalive --keep-open -- wsl.exe -u root -e sh -c "service ssh start; exec sleep infinity"'
+```
+
+When WSL came back, Rex restored the panes and Claude Code resumed its conversation. OpenCode came back as a plain shell, so the Pi has to check what's in a pane before sending anything. A task sent to a plain shell would run as a command.
+
+When the PC is off, the agents are off too. I put the rules in `~/.claude/CLAUDE.md` on the Pi:
+
+1. Check that the PC is reachable first, with a five-second timeout.
+2. If it's off, say so and offer to save the task. Never do heavy work on the Pi instead.
+3. When it's back, ask before sending saved tasks.
+4. Read a pane before sending to it, and never approve a permission prompt for me.
+
+## Command cheat sheet
+
+`pi` is the SSH shortcut from step 2 and the Rex host name from step 6.
+
+### Everyday use
+
+| What | Command | Run it in |
+|---|---|---|
+| Log in to the Pi | `ssh pi` | PowerShell or WSL |
+| Leave the Pi | `exit` | Pi |
+| Start a session that stays on the Pi | `rex -S pi new` | PowerShell |
+| List sessions on the Pi | `rex -S pi ls` | PowerShell |
+| End a session and whatever is running in it | `rex -S pi kill SESSION` | PowerShell |
+| Copy a file to the Pi | `scp FILE pi:DIR/` | PowerShell or WSL |
+| Copy a file from the Pi | `scp pi:FILE .` | PowerShell or WSL |
+
+In the Rex app:
+
+- **Switch to the Pi:** right-click **+** → **Switch Host…** → **pi**
+- **Open a plain SSH tab:** right-click **+** → **Open New Tab: Raspberry Pi**
+- **Switch sessions:** click the session name or icon at the top left
+
+### Check that it's working
+
+On the PC:
+
+```powershell
+rex hosts check
+rex -S pi server status
+ssh -o BatchMode=yes pi hostname
+```
+
+On the Pi:
+
+```bash
+systemctl --user status rex.socket rex.service
+~/.local/bin/rex server status
+getfacl /run/user/1000
+```
+
+### Undo it
+
+Remove the service fix, on the Pi. This ends any Rex sessions there:
+
+```bash
+rm ~/.config/systemd/user/rex.socket.d/override.conf ~/.config/systemd/user/rex.service.d/override.conf
+systemctl --user stop rex.socket rex.service
+systemctl --user daemon-reload
+systemctl --user start rex.socket
+```
+
+Stop Rex starting at boot, on the Pi:
+
+```bash
+~/.local/bin/rex server uninstall
+```
+
+Stop the Pi (and everything else) logging in to Windows, in PowerShell as administrator:
+
+```powershell
+Stop-Service sshd
+Set-Service sshd -StartupType Disabled
+```
+
+Remove the Pi from Rex's host list, on the PC:
+
+```powershell
+rex hosts remove pi
+```
+
+To stop a computer logging in without a password, delete its line from `~/.ssh/authorized_keys` on the Pi.
+
+## What I learned
+
+- Windows and WSL keep separate SSH keys, config files and known hosts, so each needs its own setup.
+- A name that resolves in Windows may not resolve in WSL. `ProxyCommand` gets around that without hardcoding an IP.
+- "Installed" doesn't mean "working". `rex hosts check` and `systemctl --user status rex.service` told me more than the installer's success message.
+- The hub is only as available as the PC. Planning for "it's off" mattered as much as getting the connection working.
