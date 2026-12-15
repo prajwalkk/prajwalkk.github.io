@@ -7,9 +7,8 @@ tests/visual/diff/
 node_modules/
 incoming/
 notes/
-# Private: rules for AI helpers (mention visa and work rules)
-CLAUDE.md
-AGENTS.md
+# Private, local only: personal notes for AI helpers
+CLAUDE.local.md
 .claude/*
 !.claude/settings.json
 # Impeccable skill, agents and hook travel with the repo so every session gets them
