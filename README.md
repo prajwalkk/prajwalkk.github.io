@@ -65,7 +65,7 @@ House rules: rem units, WCAG AA contrast, 2.75rem tap targets, visible focus, ho
 - The site inlines marks from it (`src/lib/brand.ts`, `<BrandSvg>`), turning the kit's fixed colours into theme variables so one file works on red, cream and dark.
 - `src/integrations/brand-files.mjs` serves `web/` at the site root (favicons, manifest, app icons) and `social/` at `/social/`, plus the old addresses (`/share.png`, `/logo.svg`, `/spinner.svg`).
 - Home: the painted Vadey Loop mark paints itself on (`motion/paint-on`). Nav: the mark shrinks into the prajwalkk ∞ as you scroll (`src/scripts/logo-morph.ts`, thresholds from the brand README). Blog bar: the Vadey Loop horizontal lockup. About: the prajwalkk stacked lockup. Footer: the prajwalkk horizontal lockup. Loader and 404: the vada ring (`motion/vada-ring`).
-- Share cards: `og-prajwalkk.png` for the site, `og-vadey-loop.png` for the blog, unless a post has its own cover.
+- Share cards: `og-prajwalkk.png` for the site, `og-vadey-loop.png` for the blog, unless a post has its own cover (`npm run cover -- <section>/<slug>` makes one from the title).
 
 ## Deploying
 

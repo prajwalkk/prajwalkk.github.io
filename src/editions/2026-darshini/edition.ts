@@ -1,9 +1,11 @@
 // The 2026 edition: a Bangalore darshini, the small stand-and-eat tiffin place.
 // Everything that changes when the yearly theme changes lives in this folder:
-// fonts.css, tokens.css (palette and scales), edition.css (decoration), code-theme.mjs (code colours) and this file (flavour text).
+// fonts.css, tokens.css (palette and scales), edition.css (decoration), code-theme.mjs (code colours),
+// cover.mjs (share pictures), kitchen.mjs (section nicknames) and this file (flavour text).
 import './fonts.css';
 import './tokens.css';
 import './edition.css';
+import { kitchen } from './kitchen.mjs';
 
 export const edition = {
   year: 2026,
@@ -13,13 +15,7 @@ export const edition = {
   preload: ['/fonts/inter-latin.woff2', '/fonts/unbounded-latin.woff2'],
   themeColor: { light: '#7A2215', dark: '#4A160D' },
 
-  // Kitchen names sit under the plain section names. Plain names always lead.
-  kitchen: {
-    'system-design': { name: 'The Batter', why: "what goes in before anything gets fried" },
-    'tech-escapades': { name: 'Deep Fried', why: 'things go into hot oil; some come out crisp' },
-    gaming: { name: 'Extra Chutney', why: "not the main dish, but you’d miss it" },
-    life: { name: 'Horlicks', why: "I don’t drink coffee" },
-  } as Record<string, { name: string; why: string }>,
+  kitchen: kitchen as Record<string, { name: string; why: string }>,
 
   // A post’s `status` in its front matter. The long label always travels with the kitchen word.
   status: {
