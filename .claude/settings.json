@@ -18,6 +18,14 @@
             "statusMessage": "Preparing build session"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"${VADEY_PRIVATE_NOTES:-}\" ] || printf '%s\\n' \"$VADEY_PRIVATE_NOTES\""
+          }
+        ]
       }
     ],
     "PostToolUse": [
