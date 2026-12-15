@@ -100,16 +100,18 @@ Rules of the system:
 
 | Token | rem | Line height | Use |
 |---|---|---|---|
-| `--text-h1` | 2, and 3 from 64em | 1.15, then 1.1 | Page titles (the home hero keeps `--text-hero`) |
-| `--text-h2` | 1.75 | 1.2 | Section headings |
-| `--text-h3` | 1.375 | 1.25 | Titles of items in a list or timeline |
-| `--text-xl` | 1.25 | 1.5 | The lead paragraph under an h1 |
-| `--text-l` | 1.125 | 1.65 | Body text and descriptions, posts included |
+| `--text-h1` | 2, and 2.5 from 64em | 1.15, then 1.1 | Page titles (the home hero keeps `--text-hero`) |
+| `--text-hero` | 1.75 to 2.25 (2.8vw, capped) | 1.1 | The home headline: a headline, not a poster |
+| `--text-display` | 3 to 4.5 (8vw, capped) | 1 | The 404 only |
+| `--text-h2` | 1.5 | 1.2 | Section headings |
+| `--text-h3` | 1.25 | 1.25 | Titles of items in a list or timeline |
+| `--text-xl` | 1.25, and 1.1875 from 48em | 1.5 | The lead paragraph under an h1 |
+| `--text-l` | 1.125, and 1.0625 from 48em | 1.65 | Body text and descriptions, posts included |
 | `--text-m` | 1 | | Nav, utility links, controls |
 | `--text-s` | 0.875 | | Mono meta, chips, code, captions |
 | `--text-xs` | 0.8125 | | Pills and footer small print |
 
-From 120em, one rule on `html` scales every rem with the window. Prose is at most `--measure-prose` (58ch, about 78 characters in Inter) wide. Mono is for code, labels and slugs, never for item titles.
+**No viewport-scaled root font size.** `html` stays at the reader's own size (16px by default) at every width, and nothing else grows with the window past a phone, except the two capped clamps above. Wide screens get more margin, not bigger type. The page lives in one centred frame, `--container` (66rem); prose is at most `--measure-prose` (58ch, about 78 characters in Inter) wide. Nav and footer links are at body size or smaller. Body text never goes below 1rem. `check:design` fails on any `font-size` that isn't `var(--text-*)` or `inherit` (and a `font` shorthand without a `--text-*` size), and `check:browser` fails if the root isn't 16px at any width. Mono is for code, labels and slugs, never for item titles.
 
 ## 4. Buttons and links
 
@@ -143,7 +145,7 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 ## 7. Layout and accessibility
 
 - **Relative units only:** rem, em, %, ch and vw, never px in CSS, so everything follows the reader's text size. The one exception is SVG geometry.
-- **Breakpoints are a closed list:** `48em` (phone layout below it), `64em` (two-column hero, pinned footer), `68.75em` (the outline rail), `120em` (large screens) and `37.5em` for short windows. Write "below" as `(width<48em)`. `check:design` fails on any other.
+- **Breakpoints are a closed list:** `48em` (phone layout below it), `64em` (two-column hero, pinned footer), `68.75em` (the outline rail) and `37.5em` for short windows. Write "below" as `(width<48em)`. `check:design` fails on any other.
 - **WCAG 2.1 AA:** tap targets of at least 2.75rem (44px), visible focus rings, a skip link, real headings in order, alt text on every picture, and `aria-current` on the active menu item.
 - **Headings:** h1 once, h2 for sections and post cards, h3 for Work projects and Resume roles.
 - **The "On this page" list** is one design in two shapes: a rail from 68.75em (one axis for ring, line and dots; capped to the window and scrolls by itself) and a closed card with a chevron below it.
@@ -153,7 +155,7 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 - **Pictures** are never drawn wider than their file and ship 500, 1000 and 1500px versions; add originals at least 1500px wide where you can.
 - **Phones first:** there's no sideways scroll down to 320px, and on short landscape screens both bars scroll away. The one row that scrolls on its own is the section chips below 48em.
 - **Scrollbar:** `scrollbar-gutter: stable`, so nothing shifts between short and long pages.
-- **Footer:** the floor follows the page in a wrapped row, with the copyright line at every width. From 64em it stays pinned to the bottom.
+- **Footer:** the floor follows the page in a wrapped row, with the copyright line at every width. From 64em it stays pinned to the bottom, one tap target tall (`--foot`, 2.75rem), with links at `--text-s`; it never covers the end of a page, and anchored headings scroll clear of it.
 - **Page titles** are the same size on every page. Section pages put the kitchen name on its own line under the title. Tag pages are titled "Tag: android".
 - **Dividers:** `--rule-strong` under a list page's header, `--rule-soft` between items.
 - **Work and Resume** share one grid (`.row`): dates, or status and place, in a 10rem column on the left; one column below 48em with that line first.

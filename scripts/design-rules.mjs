@@ -105,7 +105,7 @@ export function badFonts(text) {
 
 // ---- the design system ------------------------------------------------------
 // Component styles read tokens only (DESIGN.md §3). The edition folder is where the values live.
-export const BREAKPOINTS = ['37.5em', '48em', '64em', '68.75em', '120em'];
+export const BREAKPOINTS = ['37.5em', '48em', '64em', '68.75em'];
 // The palette's own names. Components use the semantic aliases (--surface-page, --text-body, --link ...).
 export const PALETTE = ['theme', 'entry', 'primary', 'content', 'secondary', 'accent', 'border', 'dot', 'slip', 'board', 'board-line', 'paint', 'chalk', 'chalk-dim', 'raw', 'vada', 'code-bg', 'tertiary'];
 const MEDIA = /@(?:media|container)([^{]*)\{/g;
@@ -122,6 +122,25 @@ export function rawValues(text) {
   find(/\brgba?\(\s*\d[^)]*\)/gi);
   find(new RegExp(`var\\(--(?:${PALETTE.join('|')})(?=[),])`, 'g'));
   return out.sort((a, b) => a.line - b.line);
+}
+
+/**
+ * Font sizes that are not a type token. `font-size` must be var(--text-*) or inherit, and the `font` shorthand
+ * must carry a var(--text-*) size, so no component invents a size and nothing scales with the window.
+ * Returns [{ line, value }].
+ */
+export function badFontSizes(text) {
+  const src = stripComments(text);
+  const out = [];
+  for (const m of src.matchAll(/(?<![\w-])font-size\s*:\s*([^;}]+)/g)) {
+    const v = m[1].replace(/!important/i, '').trim();
+    if (!/^(var\(--text-[\w-]+\)|inherit)$/.test(v)) out.push({ line: lineOf(src, m.index), value: `font-size:${v}` });
+  }
+  for (const m of src.matchAll(/(?<![\w-])font\s*:\s*([^;}]+)/g)) {
+    const v = m[1].replace(/!important/i, '').trim();
+    if (v !== 'inherit' && !/var\(--text-[\w-]+\)/.test(v)) out.push({ line: lineOf(src, m.index), value: `font:${v}` });
+  }
+  return out;
 }
 
 /** Media query widths and heights outside the closed list. Returns [{ line, value }]. */
