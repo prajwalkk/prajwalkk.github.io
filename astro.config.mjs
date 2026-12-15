@@ -20,6 +20,8 @@ export default defineConfig({
   site,
   // The screenshot tests (tests/visual/) build elsewhere, with their own content cache
   ...(process.env.VL_CONTENT && { outDir: './dist-visual', cacheDir: './node_modules/.astro-visual' }),
+  // `npm run vet` builds apart from dist/, since its post may be a draft
+  ...(process.env.VL_VET && { outDir: './dist-vet' }),
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [vue(), mdx(), copyPostFiles(), brandFiles()],

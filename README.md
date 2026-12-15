@@ -23,10 +23,11 @@ npm run verify     # every check below, in order: run this before every pull req
 | `check:design` | Source against DESIGN.md: tokens only (no raw colours, sizes, spaces or times, and no unlisted breakpoints, outside the edition), no cool greys, the three fonts, brand files only through `src/lib/brand.ts`, AA contrast for every token pair, British spelling in posts, no email, no ads |
 | `check:tokens` | Every edition defines every token the first one does |
 | `build:checks` | `astro check` and the build, with scheduled (future-dated) posts included. `dist/` is then not the live site: `npm run build` leaves them out |
-| `test` | Unit tests for the rules and the rehype plugins, the whole repo, and the built pages |
+| `test` | Unit tests for the rules and the rehype plugins, the whole repo, the built pages, and a passing critique record for every finished post (`vetting/`) |
 | `check:site` | Built pages: British spelling of visible text, one h1, `lang`, alt text, named buttons and links, no mailto, no ads |
 | `check:impeccable` | [Impeccable](https://impeccable.style) detector: AI tells and design anti-patterns, with element rules on `.astro`, `.vue` and HTML. Settings are in `.impeccable/config.json` |
-| `check:browser` | Chromium on every page in the sitemap at seven widths from 320 to 3840, light and dark, plus motion on, forced colours, 200% zoom, a 2x screen and print: nothing scrolls sideways (only code blocks may), tap targets 2.75rem+, the jump menu opens and fits |
+| `check:rendered` | Impeccable on the built HTML of every page and finished post (390 and 1360 wide, light and dark, motion off): the tells a source scan can't see. Fails closed: a missing page, a detector that errors or scans nothing, or one that misses a planted side stripe all fail |
+| `check:browser` | Chromium on every page in the sitemap at seven widths from 320 to 3840, light and dark, plus motion on, forced colours, 200% zoom, a 2x screen and print: nothing scrolls sideways (only code blocks may), tap targets 2.75rem+, no side stripe on a rounded, tinted box (computed), the jump menu opens and fits |
 | `check:visual` | Screenshots of made-up pages against the approved set in `tests/visual/approved/`. After an intended change: `npm run visual:approve` |
 
 - Same result on any machine: Node is pinned in `.nvmrc`, tools are exact in `package.json` and `package-lock.json`, and the browser check fetches nothing from the internet.
@@ -42,8 +43,11 @@ Copy `templates/post.mdx` to `src/content/blog/<section>/<slug>/index.mdx` and p
 - A picture on its own line becomes a figure; the text in quotes is the caption, and links work in it.
 - `<Shelf>` lines up several pictures at one height.
 - Code blocks: `title="file.py"` names the tab, `{3}` or `// [!code highlight]` highlights a line, `// [!code ++]` and `// [!code --]` mark changes.
-- `> [!NOTE]`, `> [!TIP]` and `> [!WARNING]` make note boxes.
+- `> [!NOTE]`, `> [!TIP]` and `> [!WARNING]` make callouts (rules for notes, a painted notice for warnings).
+- `<Flow>` draws a diagram from Markdown lists (`import Flow from '~/components/Flow.astro'`; see DESIGN.md §7). No ASCII art.
 - `status` is `batter`, `frying` or `crisp`. Drafts and future-dated posts stay off the live site; a daily build publishes them on their date.
+
+**Vet before publishing.** A finished post needs a passing critique of its current content: write it, `npm run vet -- <section>/<slug>` (builds the page, runs the detector, takes screenshots, writes `vetting/<section>/<slug>.md`), run the Impeccable critique on that page, fix, set `verdict: pass` with the findings written down, then `./publish.sh`. `publish.sh` and `npm test` refuse a post with no record, a stale one (the text or pictures changed after the critique), or a verdict that isn't `pass`. DESIGN.md §10 has the steps.
 
 Every post also gets a plain Markdown copy (`/<section>/<slug>/index.md`), and there are RSS feeds for the whole blog (`/index.xml`) and each section (`/<section>/index.xml`), plus `/sitemap.xml`. URLs match the old Hugo site.
 

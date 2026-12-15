@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkTokens } from '../scripts/check-tokens.mjs';
-import { americanisms, badBreakpoints, badFonts, contrast, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues } from '../scripts/design-rules.mjs';
+import { americanisms, asciiDiagrams, badBreakpoints, badFonts, contrast, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues, sideStripes } from '../scripts/design-rules.mjs';
 
 test('raw colours are found, neutral black/white with alpha is allowed', () => {
   assert.deepEqual(rawColours('a{color:#8A1C0C}').map((c) => c.value), ['#8A1C0C']);
@@ -84,4 +84,25 @@ test('every edition defines every token of the first one', () => {
   }
   assert.deepEqual(checkTokens(dir), ['src/editions/2027-b: missing --y']);
   rmSync(dir, { recursive: true });
+});
+
+test('the side-stripe card is caught, however it is spelled', () => {
+  const found = (css) => sideStripes(css).length;
+  assert.equal(found('.a{border-radius:var(--radius-m);background:var(--surface-raised);border-left:var(--stroke-3) solid var(--highlight)}'), 1);
+  assert.equal(found('.a{border-radius:1rem;background-color:var(--x)} @media print{.a{border-inline-start:var(--stripe)}}'), 1);
+  assert.equal(found('.a,.b{border-radius:1rem;background:var(--x)}\n.b{border-right-width:.25rem}'), 1);
+  assert.equal(found('.a{border-radius:1rem;background:var(--x);border-width:0 0 0 .25rem;border-style:solid}'), 1);
+  assert.equal(found('.a{border-radius:1rem;background:var(--x);box-shadow:inset .25rem 0 0 var(--y)}'), 1);
+  // A quote's rule, a full border and a highlighted code line are fine
+  assert.equal(found('blockquote{border-left:.25rem solid var(--x)}'), 0);
+  assert.equal(found('.a{border-radius:1rem;background:var(--x);border:.0625rem solid var(--y)}'), 0);
+  assert.equal(found('.a{background:var(--x);box-shadow:inset .25rem 0 0 var(--y)}'), 0);
+  assert.equal(found('.a{border-radius:1rem;background:none;border-left:.25rem solid}'), 0);
+});
+
+test('a diagram typed as text is caught, a folder tree is not', () => {
+  assert.equal(asciiDiagrams("```text\n.----.\n| Pi |\n'----'\n```\n").length, 1);
+  assert.equal(asciiDiagrams('```\n┌────┐\n│ Pi │\n└────┘\n```\n').length, 1);
+  assert.equal(asciiDiagrams('```text\nsrc/\n├── a\n└── b\n```\n').length, 0);
+  assert.equal(asciiDiagrams('```console\n+-----+\n| id  |\n+-----+\n```\n').length, 0);
 });

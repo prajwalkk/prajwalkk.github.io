@@ -7,7 +7,8 @@ export type Post = CollectionEntry<'blog'>;
 // The checks build with `--mode checks`, which includes scheduled posts, so they are checked before
 // their date and the result doesn't depend on the day it runs.
 const due = (p: Post) => import.meta.env.MODE === 'checks' || p.data.date.getTime() <= Date.now();
-const live = (p: Post) => import.meta.env.DEV || (!p.data.draft && due(p));
+// `npm run vet` builds one post, draft or not, into dist-vet/ to have it critiqued
+const live = (p: Post) => import.meta.env.DEV || p.id === process.env.VL_VET || (!p.data.draft && due(p));
 
 export async function getPosts(section?: string) {
   const all = (await getCollection('blog', live)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id, 'en'));

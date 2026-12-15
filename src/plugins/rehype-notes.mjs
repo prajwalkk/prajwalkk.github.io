@@ -12,8 +12,11 @@ export default function rehypeNotes() {
     if (!m) return;
     const kind = m[1].toLowerCase();
     first.value = first.value.slice(m[0].length);
-    const title = m[2].trim() || kind[0].toUpperCase() + kind.slice(1);
-    parent.children[i] = el('div', { className: ['note-box', `note-${kind}`], role: 'note' }, [el('p', { className: ['note-title'] }, [text(title)]), ...n.children]);
+    const name = kind[0].toUpperCase() + kind.slice(1);
+    const own = m[2].trim();
+    // A custom title keeps the kind in words too, so a warning never depends on colour alone
+    const title = own ? [el('span', { className: ['note-kind'] }, [text(name)]), text(` ${own}`)] : [text(name)];
+    parent.children[i] = el('div', { className: ['note-box', `note-${kind}`], role: 'note' }, [el('p', { className: ['note-title'] }, title), ...n.children]);
     return false;
   });
 }

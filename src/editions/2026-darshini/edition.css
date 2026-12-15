@@ -25,6 +25,18 @@
 /* Steam over the terminal, three puffs then it stops */
 .steam{position:absolute;left:50%;top:-3.75rem;width:7.5rem;height:3.75rem;translate:-50% 0;fill:none;stroke:var(--chalk);stroke-width:3;stroke-linecap:round;opacity:0;pointer-events:none}
 
+/* Warnings are a painted notice: the board, gold lettering and a painted inner frame */
+.note-warning,.note-caution{background:var(--board);color:var(--chalk);border:0;border-radius:var(--radius-s);outline:var(--stroke-1) solid var(--paint);outline-offset:calc(-1 * var(--space-2xs))}
+.note-box:is(.note-warning,.note-caution) .note-title,.note-box:is(.note-warning,.note-caution) a{color:var(--paint)}
+.note-box:is(.note-warning,.note-caution) :not(pre)>code{background:var(--board-line);color:var(--chalk)}
+.note-box:is(.note-warning,.note-caution) :focus-visible{outline-color:var(--paint)}
+
+/* Diagrams: each machine is a small painted board, each thing inside one a paper slip */
+.flow li:has(>strong){background:var(--board);color:var(--chalk);border:var(--stroke-1) solid var(--board-line);border-radius:var(--radius-s)}
+.flow li>strong{color:var(--paint)}
+.flow ul li:has(>strong){background:var(--slip);color:var(--slip-ink)}
+.flow ul li>strong{color:var(--slip-ink)}
+
 /* Pictures sit on paper */
 .text figure.photo img{background:var(--slip);padding:var(--shot-pad);box-shadow:0 0.25rem 0.75rem rgb(var(--shadow)/.15)}
 

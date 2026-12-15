@@ -12,6 +12,7 @@ cover: ./cover.png
 comments: false
 ---
 
+import Flow from '~/components/Flow.astro';
 import Shelf from '~/components/Shelf.astro';
 
 This paragraph has a [link](https://example.com/), some `inline code` and enough words to wrap over a few lines at every width the screenshots use.
@@ -23,8 +24,19 @@ This paragraph has a [link](https://example.com/), some `inline code` and enough
 > [!NOTE]
 > A note box.
 
-> [!WARNING]
-> A warning box.
+> [!WARNING] A warning with its own title
+> A warning box with `some code` and a [link](https://example.com/).
+
+<Flow label="A made-up flow">
+
+1. **First box** a short note
+2. *A label, port 22*
+3. **Second box**
+
+- **One branch pane**
+- **Another pane**
+
+</Flow>
 
 ### A smaller heading
 

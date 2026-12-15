@@ -5,15 +5,15 @@
 // The same result everywhere: nothing is fetched from the internet, the locale and time zone are fixed,
 // and each page is measured only after its fonts have loaded.
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { serve } from './serve.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
 // Every page in the sitemap, plus the 404 and the empty section pages it leaves out
-function sitePages() {
+export function sitePages() {
   const map = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const listed = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   return [...new Set([...listed, '/system-design/', '/tech-escapades/', '/gaming/', '/life/', '/404.html'])];
@@ -33,19 +33,6 @@ const THEMES = ['light', 'dark'];
 const MAY_SCROLL_X = '.code pre, .code, .term pre, .term-out, pre, .filters ul';
 // The smallest tap target, in CSS pixels (DESIGN.md §7: 2.75rem, 44px).
 const MIN_TAP = 44;
-
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.json': 'application/json', '.ico': 'image/x-icon', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
-
-function serve() {
-  const server = createServer((req, res) => {
-    let p = join(dist, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-    if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
-    if (!existsSync(p)) { res.writeHead(404, { 'content-type': 'text/html' }); return res.end(readFileSync(join(dist, '404.html'))); }
-    res.writeHead(200, { 'content-type': TYPES[extname(p)] ?? 'application/octet-stream' });
-    res.end(readFileSync(p));
-  });
-  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
-}
 
 async function launch() {
   const executablePath = process.env.CHROMIUM_PATH || undefined;
@@ -75,6 +62,18 @@ function inspect({ MAY_SCROLL_X, MIN_TAP }) {
     if (!r.width || !r.height || getComputedStyle(el).visibility === 'hidden') continue;
     if (el.closest('p, .text li, td, figcaption, .jump-list')) continue; // inline links in text are exempt (WCAG 2.5.8)
     if (r.width < MIN_TAP || r.height < MIN_TAP) out.push(`tap target ${Math.round(r.width)}x${Math.round(r.height)}: <${el.tagName.toLowerCase()} class="${el.className}"> "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30)}"`);
+  }
+  // A side stripe on a rounded, tinted box (DESIGN.md §9), as computed, so variables and shorthand count too
+  const clear = (c) => c === 'transparent' || /[,/]\s*0\)$/.test(c);
+  for (const el of document.querySelectorAll('body *')) {
+    const s = getComputedStyle(el);
+    if (!el.getClientRects().length || ![s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomLeftRadius, s.borderBottomRightRadius].some((r) => parseFloat(r))) continue;
+    if (clear(s.backgroundColor) && s.backgroundImage === 'none') continue;
+    const width = (side) => (s[`border${side}Style`] === 'none' || clear(s[`border${side}Color`]) ? 0 : parseFloat(s[`border${side}Width`]));
+    const rest = Math.max(width('Top'), width('Bottom'));
+    const stripe = ['Left', 'Right'].some((side) => width(side) >= 2 && width(side) > rest && width(side) > width(side === 'Left' ? 'Right' : 'Left'))
+      || /(^|\) |, )-?[1-9][\d.]*px 0px 0px 0px inset|inset -?[1-9][\d.]*px 0px 0px 0px/.test(s.boxShadow);
+    if (stripe) out.push(`side stripe on a rounded, tinted box: <${el.tagName.toLowerCase()} class="${el.className}">`);
   }
   return out;
 }
@@ -119,8 +118,7 @@ async function jumpMenu(page, base, width, label, problems) {
 }
 
 export async function checkBrowser({ pages = sitePages(), widths = WIDTHS, themes = THEMES, passes = PASSES } = {}) {
-  const server = await serve();
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const { base, close } = await serve(dist);
   const browser = await launch();
   const problems = [];
   try {
@@ -131,7 +129,7 @@ export async function checkBrowser({ pages = sitePages(), widths = WIDTHS, theme
     }));
   } finally {
     await browser.close();
-    server.close();
+    close();
   }
   return problems.sort();
 }

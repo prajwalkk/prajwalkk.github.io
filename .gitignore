@@ -1,6 +1,7 @@
 # Build output
 dist/
 dist-visual/
+dist-vet/
 tests/visual/diff/
 .astro/
 node_modules/

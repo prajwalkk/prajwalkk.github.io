@@ -44,6 +44,9 @@ if [ -n "$left" ]; then stop $'leftover [OWNER or TODO notes in:\n'"$left"$'\n';
 # Finished posts with no cover get one made from their title, before the checks look at it
 npm run --silent cover -- --missing || stop "a cover could not be made (see above)."
 
+# Every finished post needs a passing critique of its current content. Said early, before the slow checks.
+node scripts/vetting.mjs || stop "a post is not vetted (see above)."
+
 # Every check: design rules, build, tests, built pages, Impeccable, browser
 if ! npm run verify 2>&1 | tee "$tmp/verify.log"; then
   # npm prints "> name@version script" before each step, so the last one is the step that failed
@@ -58,6 +61,10 @@ stage() {
   { grep -rlE '^draft: *true' src/content --include='*.md*' || true; } | while read -r f; do
     case "$(basename "$f")" in index.md|index.mdx) f=$(dirname "$f");; esac
     git reset -q -- "$f"
+    # Its critique record stays here too
+    id=${f#src/content/blog/}
+    id=${id%.md*}
+    git reset -q -- "vetting/$id.md"
   done
 }
 

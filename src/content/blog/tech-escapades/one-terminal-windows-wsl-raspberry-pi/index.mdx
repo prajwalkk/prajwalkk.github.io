@@ -14,6 +14,8 @@ cover: ./cover.png
 coverImage: ./rex-one-window.png
 ---
 
+import Flow from '~/components/Flow.astro';
+
 I was working on my Pi, and every time I had to SSH in and enter a password. I also wanted to connect to the Pi's Claude and have it control my Claude in WSL and Windows, since the Pi is purely acting as a serving layer and WSL has my assets. (I know, weird. But I am kinda experimenting with non-acceptable or whacky AI setups just for my learning.) I found Rex was smooth. tmux was great and all, but I am someone who remembers the commands I type, and they were a bit much, so I figured why not let the agent do my work. Great product, by the way. Big fan.
 
 I wanted one terminal app where I could hop between Windows, WSL and a Raspberry Pi on my Wi-Fi without typing a password each time. This is how I set it up with [Rex](https://superlogical.com), a terminal multiplexer, how the Pi can hand work to AI agents running in WSL, and what tripped me up along the way.
@@ -177,29 +179,18 @@ The service should now say `active (running)`, and `rex hosts check` on the PC s
 
 I run Claude Code and OpenCode in WSL, where there's enough power for real work. Claude Code on the Pi is slow, so I made it a thin controller: it sends tasks to the WSL agents and reads back the results.
 
-```text
-.--------------------.
-| Raspberry Pi       |
-| thin Claude Code   |
-'---------+----------'
-          |
-          |  SSH, port 22
-          v
-.--------------------.
-| Windows            |
-| Rex hub            |
-'---------+----------'
-          |
-          |  SSH, localhost:2222
-          v
-.--------------------.        .--------------------.
-| WSL                +---+--->| Claude Code pane   |
-| Rex server         |   |    '--------------------'
-'--------------------'   |
-                         |    .--------------------.
-                         '--->| OpenCode pane      |
-                              '--------------------'
-```
+<Flow label="How the Pi reaches the agents in WSL">
+
+1. **Raspberry Pi** thin Claude Code
+2. *SSH, port 22*
+3. **Windows** Rex hub
+4. *SSH, localhost:2222*
+5. **WSL** Rex server
+
+- **Claude Code pane**
+- **OpenCode pane**
+
+</Flow>
 
 Windows sits in the middle because it can already reach WSL on `localhost`. The Pi only needs one SSH connection, and WSL isn't exposed to the network.
 

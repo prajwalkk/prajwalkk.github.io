@@ -1,0 +1,11 @@
+---
+// A small top-to-bottom flow diagram (DESIGN.md §7), for posts. The content is plain Markdown, so it is
+// real text, and the Markdown copy of the post keeps it. No script. Styles: core.css and the edition.
+//   1. **A box** and a short note
+//   2. *A label on the arrow*
+//   3. **The next box**
+//   - **A branch** (a bulleted list after the numbered one forks from the last box)
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="flow" role="group" aria-label={label}><slot /></div>

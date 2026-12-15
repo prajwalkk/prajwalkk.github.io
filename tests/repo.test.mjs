@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { checkAll } from '../scripts/check-design.mjs';
 import { checkHtml, checkSite } from '../scripts/check-site.mjs';
 import { staleCovers } from '../scripts/covers.mjs';
+import { vetProblems } from '../scripts/vetting.mjs';
 
 test('every source file follows DESIGN.md', () => {
   assert.deepEqual(checkAll(), []);
@@ -24,4 +25,8 @@ test('the built site passes the page checks', { skip: !existsSync(new URL('../di
 
 test('every committed cover matches its post (title, section and look)', () => {
   assert.deepEqual(staleCovers(), []);
+});
+
+test('every finished post has a passing critique of its current content', () => {
+  assert.deepEqual(vetProblems(), []);
 });
