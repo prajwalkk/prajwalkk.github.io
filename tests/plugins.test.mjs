@@ -11,10 +11,13 @@ test('code blocks get a frame with the language, file name and a Copy button', (
   rehypeCodeFrame()(tree);
   const frame = tree.children[0];
   assert.deepEqual(frame.properties.className, ['code', 'has-file']);
-  const [tab, copy] = frame.children;
+  const [tab, copy, status] = frame.children;
   assert.equal(tab.children[0].children[0].value, 'main.ts');
   assert.equal(tab.children[1].children[0].value, 'ts');
   assert.equal(copy.tagName, 'button');
+  assert.equal(copy.properties.ariaLabel, 'Copy code');
+  assert.equal(copy.children[0].tagName, 'svg');
+  assert.equal(status.properties.ariaLive, 'polite');
 });
 
 test('plain text blocks show no language', () => {
