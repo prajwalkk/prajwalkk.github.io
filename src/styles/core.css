@@ -33,7 +33,7 @@ code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface
 .logo{display:flex;align-items:center;gap:var(--space-3xs)}
 .logo a{display:inline-flex;align-items:center;column-gap:var(--space-2xs);min-height:var(--tap);font:700 var(--text-h3)/1 var(--sign);letter-spacing:var(--track-tight);color:var(--text-on-board);text-decoration:none}
 .logo .mark{height:auto;aspect-ratio:344/252;overflow:visible;flex:none}
-.toggle{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap);min-height:var(--tap);border:0;background:none;color:var(--text-on-board);cursor:pointer;border-radius:var(--radius-m)}
+.toggle{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap);min-height:var(--tap);border:0;background:none;color:var(--text-on-board);cursor:pointer;border-radius:var(--radius-m);user-select:none}
 .toggle svg{width:var(--icon);height:var(--icon)}
 .toggle .sun{display:none}:root[data-theme=dark] .toggle .sun{display:block}:root[data-theme=dark] .toggle .moon{display:none}
 .kbd{display:none;align-items:center;gap:var(--space-2xs);min-height:var(--tap);margin-left:var(--space-2xs);padding:0 var(--space-2xs) 0 var(--space-xs);border:var(--stroke-1) solid var(--text-on-board-muted);border-radius:var(--radius-s);background:var(--shade-1);box-shadow:var(--elev-key);color:var(--text-on-board);font:400 var(--text-s)/1 var(--mono);cursor:pointer}
@@ -429,6 +429,7 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
 }
 
 /* Theme switch: the new theme spreads out from the button */
+.vt{user-select:none}
 .vt::view-transition-old(root),.vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .vt::view-transition-new(root){animation:vt-in var(--dur-2) var(--ease)}
 @keyframes vt-in{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0))}}

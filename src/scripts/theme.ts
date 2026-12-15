@@ -21,6 +21,8 @@ export function toggleTheme(from?: Element | null) {
 }
 
 document.getElementById('toggle')?.addEventListener('click', (e) => toggleTheme(e.currentTarget as Element));
+// While the circle spreads, the page is a picture and a press lands on the page itself: it would drop focus and select the word underneath ("Work"). Click events still fire.
+addEventListener('mousedown', (e) => { if (root.classList.contains('vt')) e.preventDefault(); });
 addEventListener('vl:theme', () => toggleTheme());
 
 // Paper is white, so print in the light theme and switch back afterwards
