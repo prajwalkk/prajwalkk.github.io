@@ -10,10 +10,10 @@ Like Lynn Fisher's site, the look changes once a year and everything else stays 
 
 | Layer | Where | Changes |
 |---|---|---|
-| **Core** | `src/styles/core.css`, `src/components/`, `src/pages/`, `src/lib/`, `src/scripts/` | Never per edition. It never hard-codes a colour: only edition tokens. |
-| **Edition** | `src/editions/<year>-<name>/` | Swapped once a year: `tokens.css` (palette), `edition.css` (decoration), `code-theme.mjs` (code colours), `edition.ts` (flavour text). |
+| **Core** | `src/styles/core.css`, `src/components/`, `src/pages/`, `src/lib/`, `src/scripts/` | Never per edition. It never hard-codes a colour, size, space or time: only edition tokens. |
+| **Edition** | `src/editions/<year>-<name>/` | Swapped once a year: `fonts.css` (typefaces), `tokens.css` (palette and scales), `edition.css` (decoration), `code-theme.mjs` (code colours), `edition.ts` (flavour text and font preloads). |
 
-`src/editions/current.ts` and the `codeTheme` import in `astro.config.mjs` pick the edition. A new edition is a new folder; don't edit an old edition into a new one.
+`src/editions/current.ts` and the `codeTheme` import in `astro.config.mjs` pick the edition. A new edition is a new folder; don't edit an old edition into a new one. It must define every token the first edition defines (`check:tokens`), and its palette must pass the contrast and no-cool-grey rules.
 
 The core always contains: Work, Resume, Blog and About in the menu; posts in Markdown/MDX; RSS, sitemap and SEO; URLs that never change; the hero terminal; the jump-to menu (`/` or Ctrl+K); code blocks; the reading outline; and these rules.
 
@@ -28,6 +28,19 @@ A Bangalore darshini, the small stand-and-eat tiffin place: a red-oxide floor, a
 ## 2. Colour
 
 Use tokens only (`var(--name)`), never a hex value in core code. Light and dark are designed separately, never inverted. No cool greys anywhere.
+
+There are two layers of names. The **palette** (table below) is what an edition paints with. **Components read the aliases**, which say what a colour is for, and `check:design` rejects a palette name in component CSS:
+
+| Alias | Palette |
+|---|---|
+| `--surface-page`, `--surface-raised`, `--surface-paper`, `--surface-tint`, `--surface-board` | theme, entry, slip, code-bg, board |
+| `--text-strong`, `--text-body`, `--text-muted`, `--link` | primary, content, secondary, accent |
+| `--border-subtle`, `--border-strong`, `--border-board` | border, dot, board-line |
+| `--focus-ring`, `--focus-ring-on-board` | accent, paint |
+| `--text-on-board`, `--text-on-board-muted`, `--accent-on-board` | chalk, chalk-dim, paint |
+| `--highlight`, `--track` | vada, raw |
+
+The bill, the terminal and code blocks keep their own names (`--slip-*`, `--term-*`, `--code-*`).
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -63,7 +76,27 @@ No other fonts. Don't bring back Atkinson Hyperlegible or Anek Latin.
 
 ### Type scale
 
-Sizes come from the edition's `tokens.css`. Don't add one-off sizes.
+Every size, space, radius, stroke, shadow and time comes from the edition's `tokens.css`. `check:design` fails on a raw value in `src/styles/`, or in a `<style>` in components, pages or layouts (`0`, percentages and viewport units are fine). If nothing fits, add a token and say why in the pull request.
+
+| Family | Tokens |
+|---|---|
+| Space | `--space-3xs` .25, `2xs` .5, `xs` .75, `s` 1, `m` 1.25, `l` 1.5, `xl` 2, `2xl` 3, `3xl` 4.5rem |
+| Corners | `--radius-s` .25, `--radius-m` .5, `--radius-l` .75rem, `--radius-round` |
+| Lines | `--stroke-1` .0625, `--stroke-2` .125, `--stroke-3` .25rem; `--rule-strong`, `--rule-soft` |
+| Depth | `--elev-2`, `--elev-3`, `--elev-key`; shades `--shade-1` to `--shade-3`, `--sheen` |
+| Motion | `--dur-0` .2s, `--dur-1` .35s, `--dur-2` .6s, `--dur-blink`, `--ease` |
+| Layers | `--z-sticky`, `--z-overlay` |
+| Layout | `--container`, `--container-pad`, `--measure-prose`, `--measure-ui`, `--tap` (2.75rem), and the component sizes listed after them |
+
+Fonts are the three roles `--sign`, `--sans` and `--mono`, declared with their files in the edition's `fonts.css`.
+
+Rules of the system:
+
+- Light and dark differ in token values only. A component doesn't restyle itself under `[data-theme=dark]` (swapping the toggle's icon is the one exception).
+- One component per job: `PostCard`, `Chip` (chips and pills), `BlogHeader`, the outline. A page picks a variant; it doesn't restyle one.
+- Decoration (shadows, textures, mask edges, gradients) belongs in the edition's `edition.css`, so next year can drop it.
+- The brand tokens `--ring-ink`, `--ring-dot`, `--lockup-word` and `--paint` colour the brand SVGs. Every edition needs them.
+- Anything that needs a rule broken is asked first and written down here in the same pull request.
 
 | Token | rem | Line height | Use |
 |---|---|---|---|
@@ -110,6 +143,7 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 ## 7. Layout and accessibility
 
 - **Relative units only:** rem, em, %, ch and vw, never px in CSS, so everything follows the reader's text size. The one exception is SVG geometry.
+- **Breakpoints are a closed list:** `48em` (phone layout below it), `64em` (two-column hero, pinned footer), `68.75em` (the outline rail), `120em` (large screens) and `37.5em` for short windows. Write "below" as `(width<48em)`. `check:design` fails on any other.
 - **WCAG 2.1 AA:** tap targets of at least 2.75rem (44px), visible focus rings, a skip link, real headings in order, alt text on every picture, and `aria-current` on the active menu item.
 - **Headings:** h1 once, h2 for sections and post cards, h3 for Work projects and Resume roles.
 - **The "On this page" list** is one design in two shapes: a rail from 68.75em (one axis for ring, line and dots; capped to the window and scrolls by itself) and a closed card with a chevron below it.
@@ -149,7 +183,8 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 
 ## 10. Before every pull request
 
-1. Run one command: `npm run verify`. In order: design rules, build (with `astro check`, scheduled posts included), tests, built-page checks, Impeccable and the browser checks. All must pass.
+1. Run one command: `npm run verify`. In order: design rules, edition tokens, build (with `astro check`, scheduled posts included), tests, built-page checks, Impeccable, the browser checks and the screenshot tests. All must pass.
+   - **Screenshot tests** (`tests/visual/`): made-up posts, every kind of page, five widths, light and dark. If you meant to change the look, run `npm run visual:approve`, look at the changed pictures, and commit them with the change.
    - **On a fresh clone:** use the Node version in `.nvmrc`, then `npm ci` and `npx playwright install chromium` (add `--with-deps` on Linux without the system libraries).
    - **CI:** the `verify` job runs the same command on every pull request, every push to `main` and the daily build. Nothing deploys unless it passes.
    - **Also:** the pre-commit hook runs the design rules and fast tests, and Claude Code checks each edit (`.claude/settings.json`). `publish.sh` runs `verify` itself.

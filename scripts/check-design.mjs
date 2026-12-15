@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { americanisms, badFonts, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours } from './design-rules.mjs';
+import { americanisms, badBreakpoints, badFonts, contrastFailures, emails, isCoolGrey, monetisation, parseTokens, pxUnits, rawColours, rawValues } from './design-rules.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const rel = (f) => relative(root, f).split(sep).join('/');
@@ -25,6 +25,8 @@ const BRAND_READERS = new Set(['src/lib/brand.ts', 'src/integrations/brand-files
 // public/ holds only these; every logo and icon comes from src/assets/brand/
 const PUBLIC_ALLOWED = [/^public\/fonts\/[\w.-]+\.(woff2|txt)$/, /^public\/sw\.js$/, /^public\/[0-9a-f]{32}\.txt$/];
 const CODE = /\.(css|astro|vue|ts|mjs|js)$/;
+// The component styles that must read tokens only
+const SYSTEM = /^src\/(styles\/.*\.css|(components|pages|layouts)\/.*\.(astro|vue))$/;
 const PROSE = /^src\/content\/.*\.mdx?$/;
 
 export function checkFile(f) {
@@ -50,6 +52,10 @@ export function checkFile(f) {
       const css = f.endsWith('.css') ? text : [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"|style=\{`([^`]*)`\}/g)].map((m) => m[1] ?? m[2] ?? m[3]).join('\n');
       for (const p of pxUnits(css)) say(0, `${p.value} in CSS: use rem, em, %, ch or vw (DESIGN.md §7).`);
       for (const b of badFonts(css)) say(b.line, `font "${b.value}": only Unbounded, Inter, JetBrains Mono, and Anek for Kannada (DESIGN.md §3).`);
+      if (SYSTEM.test(f)) {
+        for (const v of rawValues(css)) say(v.line, `${v.value}: use a token from the edition, not a raw value or a palette name (DESIGN.md §3).`);
+        for (const v of badBreakpoints(css)) say(v.line, `breakpoint ${v.value}: use one of the listed widths (DESIGN.md §7).`);
+      }
     }
     if (/assets\/brand\//.test(stripComments(text)) && !BRAND_READERS.has(f)) say(0, 'read brand files through src/lib/brand.ts (<BrandSvg>), not directly (DESIGN.md §5).');
   }

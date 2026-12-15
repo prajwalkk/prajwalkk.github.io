@@ -62,8 +62,7 @@ const jumps = [
   <link rel="alternate" type="application/rss+xml" title={`${site.blog} (all posts)`} href="/index.xml">
   {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href}>}
   <link rel="sitemap" href="/sitemap.xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {edition.preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin>)}
   <meta property="og:type" content={type}>
   <meta property="og:site_name" content={site.name}>
   <meta property="og:title" content={title ?? site.name}>

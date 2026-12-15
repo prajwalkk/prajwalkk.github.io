@@ -2,14 +2,14 @@
 // as the Hugo site served them. Old links keep working and the Markdown copy can point at them.
 import { cp, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 
 export default function copyPostFiles() {
   return {
     name: 'vl-copy-post-files',
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
-        const src = fileURLToPath(new URL('../content/blog/', import.meta.url));
+        const src = resolve(process.env.VL_CONTENT ?? fileURLToPath(new URL('../content', import.meta.url)), 'blog');
         const out = fileURLToPath(dir);
         let n = 0;
         for (const e of await readdir(src, { recursive: true, withFileTypes: true })) {

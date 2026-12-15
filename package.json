@@ -13,10 +13,13 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "check:design": "node scripts/check-design.mjs",
     "brand:lockups": "node scripts/build-lockups.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check:browser": "node scripts/check-browser.mjs",
+    "check:visual": "node tests/visual/visual.spec.mjs",
+    "visual:approve": "node tests/visual/visual.spec.mjs --approve",
     "check:impeccable": "impeccable detect src/ dist/ --no-advisory",
-    "verify": "npm run check:design && npm run build:checks && npm test && npm run check:site && npm run check:impeccable && npm run check:browser",
+    "verify": "npm run check:design && npm run check:tokens && npm run build:checks && npm test && npm run check:site && npm run check:impeccable && npm run check:browser && npm run check:visual",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "engines": {
@@ -35,8 +38,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
     "impeccable": "4.13.14",
+    "pixelmatch": "8.0.0",
     "playwright": "1.63.0",
+    "sharp": "0.35.6",
     "typescript": "6.0.3"
   }
 }

@@ -1,0 +1,12 @@
+/* The edition's typefaces: the files (self-hosted, SIL OFL, in public/fonts/) and the three roles
+   components use (DESIGN.md §3). */
+@font-face{font-family:"Unbounded";font-weight:400 800;font-display:swap;src:url("/fonts/unbounded-latin.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400 800;font-display:swap;src:url("/fonts/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400 800;font-display:swap;src:url("/fonts/jetbrains-mono-latin.woff2") format("woff2")}
+@font-face{font-family:"Anek";font-weight:400 800;font-display:swap;src:url("/fonts/anek-kannada.woff2") format("woff2");unicode-range:U+0C80-0CF3,U+200C-200D}
+
+:root{
+  --sans:"Inter","Anek","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Anek",ui-monospace,Consolas,monospace;
+  --sign:"Unbounded","Anek","Inter",sans-serif;
+}

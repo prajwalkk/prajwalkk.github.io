@@ -1,0 +1,8 @@
+---
+// One component for both small labels (DESIGN.md §4): a chip is a link you can press, a pill is a fixed fact.
+// Give it an href for a chip; without one it is a pill, unless `chip` asks for the chip's look.
+interface Props { href?: string; as?: 'span' | 'li'; chip?: boolean; class?: string; [attr: string]: unknown }
+const { href, as = 'span', chip = false, class: extra, ...attrs } = Astro.props;
+const Tag = href ? 'a' : as;
+---
+<Tag class:list={[href || chip ? 'chip' : 'pill', extra]} href={href} {...attrs}><slot /></Tag>

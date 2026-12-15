@@ -2,6 +2,7 @@
 // Section chips, for the sections that have posts. Plain links; /blog/ also filters its list in place with them.
 import { getSections } from '~/lib/posts';
 import { edition } from '~/editions/current';
+import Chip from '~/components/Chip.astro';
 interface Props { current?: string }
 // No current means "All", on /blog/
 const { current } = Astro.props;
@@ -10,8 +11,8 @@ const sections = await getSections();
 ---
 <nav class="filters" aria-label={current ? 'Blog sections' : 'Filter posts by section'}>
   <ul>
-    <li><a class="chip" href="/blog/" data-filter="all" aria-current={current ? undefined : here}>All</a></li>
-    {sections.map((s) => <li><a class="chip" href={`/${s.slug}/`} data-filter={s.slug} title={edition.kitchen[s.slug]?.why} aria-current={current === s.slug ? here : undefined}>{s.title} · {edition.kitchen[s.slug]?.name}</a></li>)}
+    <li><Chip href="/blog/" data-filter="all" aria-current={current ? undefined : here}>All</Chip></li>
+    {sections.map((s) => <li><Chip href={`/${s.slug}/`} data-filter={s.slug} title={edition.kitchen[s.slug]?.why} aria-current={current === s.slug ? here : undefined}>{s.title} · {edition.kitchen[s.slug]?.name}</Chip></li>)}
   </ul>
 </nav>
 

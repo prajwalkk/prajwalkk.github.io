@@ -43,6 +43,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Every check (npm run verify)
         run: npm run verify
+      # What the screenshot tests saw, to look at when they fail
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-diff
+          path: tests/visual/diff/
+          if-no-files-found: ignore
       # verify builds scheduled posts too, so build again without them for the live site
       - name: Build the site to deploy
         if: github.event_name != 'pull_request'

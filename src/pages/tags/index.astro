@@ -3,6 +3,7 @@ import { og } from '~/lib/brand';
 import Base from '~/layouts/Base.astro';
 import BlogHeader from '~/components/BlogHeader.astro';
 import { getPosts, getTags, href } from '~/lib/posts';
+import Chip from '~/components/Chip.astro';
 const tags = await getTags();
 const posts = await getPosts();
 ---
@@ -12,7 +13,7 @@ const posts = await getPosts();
     <ul class="tagindex">
       {tags.map(([t, n]) => (
         <li>
-          <a class="chip" href={`/tags/${t}/`}><span>#<b>{t}</b></span><span class="n">({n})</span></a>
+          <Chip href={`/tags/${t}/`}><span>#<b>{t}</b></span><span class="n">({n})</span></Chip>
           <ul>{posts.filter((p) => p.data.tags.includes(t)).map((p) => <li><a href={href(p)}>{p.data.title}</a></li>)}</ul>
         </li>
       ))}

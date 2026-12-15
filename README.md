@@ -20,12 +20,14 @@ npm run verify     # every check below, in order: run this before every pull req
 
 | Step | What it checks |
 |---|---|
-| `check:design` | Source against DESIGN.md: tokens only (no raw colours or px outside the edition), no cool greys, the three fonts, brand files only through `src/lib/brand.ts`, AA contrast for every token pair, British spelling in posts, no email, no ads |
+| `check:design` | Source against DESIGN.md: tokens only (no raw colours, sizes, spaces or times, and no unlisted breakpoints, outside the edition), no cool greys, the three fonts, brand files only through `src/lib/brand.ts`, AA contrast for every token pair, British spelling in posts, no email, no ads |
+| `check:tokens` | Every edition defines every token the first one does |
 | `build:checks` | `astro check` and the build, with scheduled (future-dated) posts included. `dist/` is then not the live site: `npm run build` leaves them out |
 | `test` | Unit tests for the rules and the rehype plugins, the whole repo, and the built pages |
 | `check:site` | Built pages: British spelling of visible text, one h1, `lang`, alt text, named buttons and links, no mailto, no ads |
 | `check:impeccable` | [Impeccable](https://impeccable.style) detector: AI tells and design anti-patterns, with element rules on `.astro`, `.vue` and HTML. Settings are in `.impeccable/config.json` |
-| `check:browser` | Chromium at 320, 390 and 1360 wide, light and dark, offline: nothing scrolls sideways (only code blocks may), tap targets 2.75rem+, the jump menu opens and fits |
+| `check:browser` | Chromium on every page in the sitemap at seven widths from 320 to 3840, light and dark, plus motion on, forced colours, 200% zoom, a 2x screen and print: nothing scrolls sideways (only code blocks may), tap targets 2.75rem+, the jump menu opens and fits |
+| `check:visual` | Screenshots of made-up pages against the approved set in `tests/visual/approved/`. After an intended change: `npm run visual:approve` |
 
 - Same result on any machine: Node is pinned in `.nvmrc`, tools are exact in `package.json` and `package-lock.json`, and the browser check fetches nothing from the internet.
 - `npm install` and `npm ci` point git at `.githooks/`, so the pre-commit hook (design rules on staged files, fast tests) runs on every commit. Skip it once with `git commit --no-verify`.
@@ -50,7 +52,7 @@ Every post also gets a plain Markdown copy (`/<section>/<slug>/index.md`), and t
 Like Lynn Fisher's site, the look changes once a year and everything else stays put.
 
 - **Core** (`src/styles/core.css`, `src/components`, `src/pages`): structure, menu, Markdown, feeds, SEO, terminal, jump-to menu (`/` or Ctrl+K), code blocks, outline, house rules.
-- **Edition** (`src/editions/<year>-<name>/`): `tokens.css` (palette), `edition.css` (decoration), `code-theme.mjs` (code colours) and `edition.ts` (kitchen names, status labels, 404 and About wording).
+- **Edition** (`src/editions/<year>-<name>/`): `fonts.css` (typefaces), `tokens.css` (palette and scales), `edition.css` (decoration), `code-theme.mjs` (code colours) and `edition.ts` (kitchen names, status labels, 404 and About wording).
 
 2026 is **Darshini**: red oxide, sign-painter gold, the printed bill and a tiled floor. For 2027, copy the folder, change it, and point `src/editions/current.ts` and the `codeTheme` import in `astro.config.mjs` at it.
 

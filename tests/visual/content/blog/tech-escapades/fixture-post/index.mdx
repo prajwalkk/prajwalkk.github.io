@@ -1,0 +1,55 @@
+---
+title: "A fixture post with a title long enough to wrap onto a second line"
+date: 2026-01-15
+updated: 2026-02-01
+description: "A made-up post that uses every block a real post can, so the screenshots cover them."
+tags: [one, two]
+status: frying
+audience: "Whoever changes the styles"
+tested:
+  - { name: "Fixture", value: "1.0" }
+cover: ./cover.png
+comments: false
+---
+
+import Shelf from '~/components/Shelf.astro';
+
+This paragraph has a [link](https://example.com/), some `inline code` and enough words to wrap over a few lines at every width the screenshots use.
+
+## A first heading
+
+> A quotation, kept exactly as written.
+
+> [!NOTE]
+> A note box.
+
+> [!WARNING]
+> A warning box.
+
+### A smaller heading
+
+- One
+- Two
+
+![A tall grey shape](./tall.png "A tall picture. Source: [fixture](https://example.com/).")
+
+Text beside the tall picture.
+
+## Code
+
+```ts title="example.ts"
+const vada = 'crisp'; // [!code highlight]
+const dosa = 'also crisp'; // [!code ++]
+```
+
+## Pictures
+
+![A wide grey shape](./wide.png "A wide picture.")
+
+<Shelf>
+
+![A tall grey shape](./tall.png "Left.")
+
+![A wide grey shape](./wide.png "Right.")
+
+</Shelf>
