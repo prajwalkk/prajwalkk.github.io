@@ -121,7 +121,7 @@ html:not(.js) .vl-paint .btns{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){.card h2 a:hover{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}}
 .card p{max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .shot{display:block;max-width:var(--measure-ui)}
-.shot img{display:block;width:100%;height:auto;object-fit:cover;object-position:left center;border-radius:var(--radius-s)}
+.shot img{display:block;width:100%;height:auto;object-fit:cover;object-position:center;border-radius:var(--radius-s)}
 @media (min-width:64em){
   .card.pictured{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;align-content:center}
   .card .shot{order:1}

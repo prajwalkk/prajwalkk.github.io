@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import pixelmatch from 'pixelmatch';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { launchOptions, renderCover } from '../../scripts/cover-render.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -34,11 +35,13 @@ const server = createServer((req, res) => {
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  env: { ...process.env, FONTCONFIG_FILE: join(here, 'fonts.conf') },
-  args: ['--font-render-hinting=none', '--disable-font-subpixel-positioning', '--disable-lcd-antialiasing', '--force-color-profile=srgb'],
-});
+const browser = await chromium.launch(launchOptions);
+
+// The cover template: a short title, and one as long as they get (with an apostrophe to curl)
+const COVERS = {
+  'cover-short': { section: 'gaming', title: 'A fixture post' },
+  'cover-long': { section: 'tech-escapades', title: "The one in twenty: a fixture's very long title, to prove that long titles wrap and never get cut" },
+};
 
 // Wide screenshots are saved smaller: the layout still shows, and the files stay light
 const shrink = (png, width) => sharp(png).resize({ width: width > 768 ? width / 2 : width }).png({ palette: true, compressionLevel: 9 }).toBuffer();
@@ -69,6 +72,10 @@ mkdirSync(approved, { recursive: true });
 
 const problems = [];
 try {
+  for (const [name, post] of Object.entries(COVERS)) {
+    const problem = await compare(`${name}.png`, await renderCover(browser, post));
+    if (problem) problems.push(problem);
+  }
   const jobs = THEMES.flatMap((theme) => WIDTHS.map((width) => ({ theme, width })));
   // A few at a time: quicker than one by one, without starving any page
   await Promise.all(Array.from({ length: 4 }, async () => {
@@ -102,7 +109,7 @@ try {
 }
 
 for (const p of problems.sort()) console.error(p);
-const count = PAGES.length * WIDTHS.length * THEMES.length;
+const count = PAGES.length * WIDTHS.length * THEMES.length + Object.keys(COVERS).length;
 if (approve) console.log(`Visual: ${count} pictures approved in tests/visual/approved/. Look at them before you commit.`);
 else console.log(problems.length ? `\nVisual: ${problems.length} picture(s) changed; see tests/visual/diff/. If the change is meant, run: npm run visual:approve` : `Visual: ${count} pictures OK`);
 process.exit(problems.length ? 1 : 0);

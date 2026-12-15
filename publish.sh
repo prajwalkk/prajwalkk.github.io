@@ -41,6 +41,9 @@ fi
 left=$(grep -rlE '\[OWNER|TODO' src/content --include='*.md*' | xargs -r grep -LE '^draft: *true' || true)
 if [ -n "$left" ]; then stop $'leftover [OWNER or TODO notes in:\n'"$left"$'\n'; fi
 
+# Finished posts with no cover get one made from their title, before the checks look at it
+npm run --silent cover -- --missing || stop "a cover could not be made (see above)."
+
 # Every check: design rules, build, tests, built pages, Impeccable, browser
 if ! npm run verify 2>&1 | tee "$tmp/verify.log"; then
   # npm prints "> name@version script" before each step, so the last one is the step that failed

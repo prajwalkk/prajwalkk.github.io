@@ -11,7 +11,7 @@ Like Lynn Fisher's site, the look changes once a year and everything else stays 
 | Layer | Where | Changes |
 |---|---|---|
 | **Core** | `src/styles/core.css`, `src/components/`, `src/pages/`, `src/lib/`, `src/scripts/` | Never per edition. It never hard-codes a colour, size, space or time: only edition tokens. |
-| **Edition** | `src/editions/<year>-<name>/` | Swapped once a year: `fonts.css` (typefaces), `tokens.css` (palette and scales), `edition.css` (decoration), `code-theme.mjs` (code colours), `edition.ts` (flavour text and font preloads). |
+| **Edition** | `src/editions/<year>-<name>/` | Swapped once a year: `fonts.css` (typefaces), `tokens.css` (palette and scales), `edition.css` (decoration), `code-theme.mjs` (code colours), `cover.mjs` (share pictures), `kitchen.mjs` (section nicknames), `edition.ts` (flavour text and font preloads). |
 
 `src/editions/current.ts` and the `codeTheme` import in `astro.config.mjs` pick the edition. A new edition is a new folder; don't edit an old edition into a new one. It must define every token the first edition defines (`check:tokens`), and its palette must pass the contrast and no-cool-grey rules.
 
@@ -162,6 +162,11 @@ Buttons are terminal prompts with labels in words: `> See my work _`. Mono, a `>
 - **Post facts** sit in one wrapping line, in cards and under a post's description: date and read time in muted mono, then a section chip and a status pill.
 - **A post page:** a quiet "« All posts" link, title, description, facts, the cover, a two-line bill strip (status and who it's written for), the text, then the full bill (status, audience, what it was tested with, when it was updated and the Markdown link). The closed contents card shows the reading ring.
 - **Pictures on paper:** a picture on its own line becomes a figure, with the caption below giving author, licence and source. A tall picture floats beside its text from 64em. `<Shelf>` lines several up at one height.
+- **Covers and share images:** a post’s `cover.png` (1200 by 630, also its `og:image`) is generated, never drawn by hand: `npm run cover -- <section>/<slug>`. The template is the edition’s `cover.mjs`: the Vadey Loop horizontal lockup, the title exactly as the post has it, the section’s plain and kitchen names, and the plate, on `--board`. It is drawn with the pinned Playwright, fonts from the repo and no network.
+  - Everything stays inside the centre square, so square previews and the card never cut it. The renderer fails if something leaves it, or if a title can’t fit.
+  - `cover.json` beside the picture records what it was made from. `npm test` fails if a finished post’s cover is stale (title, section, template, colours, fonts or lockup). Commit both files; a draft’s stay untracked.
+  - `publish.sh` makes the cover for a finished post that has none. A cover with any other file name (a photo) is yours and is left alone, and so is a `cover.png` that neither the generator nor git can bring back.
+- **Drafts are untracked and stay that way.** The pre-commit hook refuses new files from a draft post (`scripts/check-drafts.mjs`): a committed draft is deleted from disk when that commit is dropped. No script, hook or workflow runs `git clean`, `stash`, `checkout`, `restore` or a hard reset (`npm test` checks). Don’t skip the hook with `--no-verify`.
 - **Code blocks:** a file tab (`title="…"`), the language, line numbers that never get copied, highlighted and diff lines, and a Copy button.
 
 ## 8. Writing

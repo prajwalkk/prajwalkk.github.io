@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { checkAll } from '../scripts/check-design.mjs';
 import { checkHtml, checkSite } from '../scripts/check-site.mjs';
+import { staleCovers } from '../scripts/covers.mjs';
 
 test('every source file follows DESIGN.md', () => {
   assert.deepEqual(checkAll(), []);
@@ -19,4 +20,8 @@ test('page checks catch the common slips', () => {
 
 test('the built site passes the page checks', { skip: !existsSync(new URL('../dist', import.meta.url)) && 'no dist/ (run npm run build)' }, () => {
   assert.deepEqual(checkSite(), []);
+});
+
+test('every committed cover matches its post (title, section and look)', () => {
+  assert.deepEqual(staleCovers(), []);
 });

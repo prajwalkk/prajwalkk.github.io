@@ -7,6 +7,8 @@ if ! command -v node >/dev/null 2>&1; then
   [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 fi
 set -e
+# Drafts stay untracked: once committed, a git reset or checkout can delete them
+node scripts/check-drafts.mjs
 node scripts/check-design.mjs --staged
 node --test "tests/design-rules.test.mjs" "tests/plugins.test.mjs" >/dev/null 2>&1 || {
   echo "Unit tests failed. Run: npm test" >&2

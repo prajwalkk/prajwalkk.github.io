@@ -13,7 +13,7 @@ export default function copyPostFiles() {
         const out = fileURLToPath(dir);
         let n = 0;
         for (const e of await readdir(src, { recursive: true, withFileTypes: true })) {
-          if (!e.isFile() || /\.(md|mdx)$/.test(e.name)) continue;
+          if (!e.isFile() || /\.(md|mdx)$/.test(e.name) || e.name === 'cover.json') continue; // cover.json is the cover’s build stamp
           const from = join(e.parentPath, e.name);
           await cp(from, join(out, relative(src, from)));
           n++;
