@@ -18,8 +18,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       .from('.hero p:not(.cta)', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, '-=0.8')
       // the buttons only fade, so they never move under a pointer
       .from('.hero .cta', { opacity: 0, duration: 0.6 }, '-=0.6')
-      .from('.term', { x: 60, opacity: 0, rotateY: -12, transformPerspective: 900, duration: 1.2 }, '-=1.1')
-      .from('.board .sections li', { y: 16, opacity: 0, duration: 0.7, stagger: 0.06 }, '-=0.7');
+      .from('.term', { x: 60, opacity: 0, rotateY: -12, transformPerspective: 900, duration: 1.2 }, '-=1.1');
     if (has('.steam')) {
       gsap.fromTo('.steam path', { y: 14, opacity: 0 }, {
         y: -10, opacity: 0.55, duration: 1.6, ease: 'sine.inOut', stagger: 0.35, repeat: 5, yoyo: true, delay: 1.2,

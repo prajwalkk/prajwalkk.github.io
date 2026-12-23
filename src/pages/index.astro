@@ -27,14 +27,6 @@ const ld = {
         </div>
         <Terminal client:idle host="vadey-pi" posts={posts.slice(0, 5).map((p) => ({ title: p.data.title, href: href(p) }))} />
       </div>
-      <nav aria-label="Site sections">
-        <ul class="sections">
-          <li><a href="/blog/">Blog<span>Vadey Loop: tech, ideas, life and opinions</span></a></li>
-          <li><a href="/work/">Work<span>Things I’ve built</span></a></li>
-          <li><a href="/resume/">Resume<span>Experience</span></a></li>
-          <li><a href="/about/">About<span>The story behind the name</span></a></li>
-        </ul>
-      </nav>
     </div>
   </section>
   <section class="wide counter" aria-labelledby="fresh">

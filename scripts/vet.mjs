@@ -8,7 +8,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { chromium } from 'playwright';
 import { THEMES, VIEWPORTS, scanRendered } from './check-rendered.mjs';
-import { COVER, content, postFiles, readPost, root } from './covers.mjs';
+import { COVER, idOf, postFiles, readPost, root } from './covers.mjs';
+import { astro } from './run.mjs';
 import { serve } from './serve.mjs';
 import { PLACEHOLDER, postHash, records } from './vetting.mjs';
 
@@ -16,21 +17,21 @@ const name = process.argv[2];
 const stop = (msg) => { console.error(msg); process.exit(1); };
 if (!name) stop('Usage: npm run vet -- <section>/<slug>');
 const hits = postFiles().map(readPost).filter((p) => {
-  const id = relative(content, p.dir);
+  const id = idOf(p.dir);
   return name === id || name === id.split('/')[1] || [p.dir, p.file].includes(resolve(name));
 });
 if (hits.length !== 1) stop(hits.length ? `"${name}" matches more than one post: use section/slug.` : `No post "${name}" in src/content/blog/.`);
 const post = hits[0];
-const id = relative(content, post.dir);
+const id = idOf(post.dir);
 
 // The cover first: it adds a line to the front matter, which is part of what gets vetted
 if ((!post.cover || post.cover === COVER) && !existsSync(join(post.dir, 'cover.png'))) {
-  execFileSync('node', ['scripts/make-cover.mjs', id], { cwd: root, stdio: 'inherit' });
+  execFileSync(process.execPath, ['scripts/make-cover.mjs', id], { cwd: root, stdio: 'inherit' });
 }
 const hash = postHash(post.dir);
 
 const dist = join(root, 'dist-vet');
-execFileSync('npx', ['--no-install', 'astro', 'build', '--mode', 'checks'], { cwd: root, env: { ...process.env, VL_VET: id }, stdio: ['ignore', 'ignore', 'inherit'] });
+astro(['build', '--mode', 'checks'], { VL_VET: id });
 const path = `/${id}/`;
 const problems = await scanRendered(dist, [path]);
 

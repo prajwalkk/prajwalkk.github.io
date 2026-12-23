@@ -12,7 +12,9 @@ const cmd = ref('');
 const out = ref<HTMLElement>();
 
 const scroll = () => nextTick(() => { if (out.value) out.value.scrollTop = out.value.scrollHeight; });
-const say = (l: Line) => { lines.value.push(l); scroll(); };
+// The intro stays at its first line, however many posts there are; what you type is followed to the end
+let intro = true;
+const say = (l: Line) => { lines.value.push(l); if (!intro) scroll(); };
 
 const help = [
   ['whoami', 'who I am'], ['ls posts', 'my blog posts'], ['ls work', 'things I have built'], ['resume', 'open the resume'],
@@ -43,16 +45,17 @@ const run = (raw: string) => {
   const r = f ? f() : { kind: 'muted' as const, text: `${c.split(' ')[0]}: command not found. Try help.` };
   if (r) say(r);
 };
-const submit = () => { run(cmd.value); cmd.value = ''; };
+const ask = (raw: string) => { intro = false; run(raw); };
+const submit = () => { ask(cmd.value); cmd.value = ''; };
 
 onMounted(() => {
-  const intro = ['whoami', 'ls posts'];
+  const first = ['whoami', 'ls posts'];
   const done = () => say({ kind: 'muted', text: 'Type help to see what else works.' });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.forEach(run); done(); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { first.forEach(run); done(); return; }
   let k = 0;
   const step = () => {
-    if (k >= intro.length) return done();
-    const c = intro[k++]; let n = 0;
+    if (k >= first.length) return done();
+    const c = first[k++]; let n = 0;
     const tick = () => {
       typing.value = c.slice(0, ++n);
       if (n < c.length) setTimeout(tick, 45);
@@ -83,6 +86,6 @@ onMounted(() => {
       <label for="tcmd">$</label>
       <input id="tcmd" v-model="cmd" spellcheck="false" autocapitalize="off" placeholder="type help" aria-label="Command">
     </form>
-    <button class="try" type="button" @click="run('help')">type help</button>
+    <button class="try" type="button" @click="ask('help')">type help</button>
   </div>
 </template>

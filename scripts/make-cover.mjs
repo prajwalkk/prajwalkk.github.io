@@ -8,12 +8,12 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { COVER, canReplace, content, postFiles, readPost, stampOf } from './covers.mjs';
+import { COVER, canReplace, idOf, postFiles, readPost, stampOf } from './covers.mjs';
 import { launchOptions, renderCover } from './cover-render.mjs';
 
 function find(name) {
   const hits = postFiles().map(readPost).filter((p) => {
-    const id = relative(content, p.dir);
+    const id = idOf(p.dir);
     return name === id || name === id.split('/')[1] || [p.dir, p.file].includes(resolve(name));
   });
   if (hits.length !== 1) throw new Error(hits.length ? `"${name}" matches more than one post: use section/slug.` : `No post "${name}" in src/content/blog/.`);
@@ -30,8 +30,8 @@ if (!args.length) {
 const all = () => postFiles().map(readPost);
 const posts = args[0] === '--all' ? all().filter((p) => !p.draft && p.cover === COVER) : args[0] === '--missing' ? all().filter(missing) : args.map(find);
 
-for (const p of posts) if (p.cover && p.cover !== COVER) throw new Error(`${relative(content, p.dir)} uses ${p.cover} as its cover. Remove that line to use a generated one.`);
-for (const p of posts) if (!canReplace(p)) throw new Error(`${relative(content, p.dir)}/cover.png was not made by this script and is not in git. Move it away first.`);
+for (const p of posts) if (p.cover && p.cover !== COVER) throw new Error(`${idOf(p.dir)} uses ${p.cover} as its cover. Remove that line to use a generated one.`);
+for (const p of posts) if (!canReplace(p)) throw new Error(`${idOf(p.dir)}/cover.png was not made by this script and is not in git. Move it away first.`);
 if (posts.length) {
   const browser = await chromium.launch(launchOptions);
   try {

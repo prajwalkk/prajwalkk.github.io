@@ -24,6 +24,7 @@ npm run verify     # every check below, in order: run this before every pull req
 | `check:tokens` | Every edition defines every token the first one does |
 | `build:checks` | `astro check` and the build, with scheduled (future-dated) posts included. `dist/` is then not the live site: `npm run build` leaves them out |
 | `test` | Unit tests for the rules and the rehype plugins, the whole repo, the built pages, and a passing critique record for every finished post (`vetting/`) |
+| `check:posts` | Runs inside every build: each post folder can be dropped in as it is |
 | `check:site` | Built pages: British spelling of visible text, one h1, `lang`, alt text, named buttons and links, no mailto, no ads |
 | `check:impeccable` | [Impeccable](https://impeccable.style) detector: AI tells and design anti-patterns, with element rules on `.astro`, `.vue` and HTML. Settings are in `.impeccable/config.json` |
 | `check:rendered` | Impeccable on the built HTML of every page and finished post (390 and 1360 wide, light and dark, motion off): the tells a source scan can't see. Fails closed: a missing page, a detector that errors or scans nothing, or one that misses a planted side stripe all fail |
@@ -38,7 +39,22 @@ npm run verify     # every check below, in order: run this before every pull req
 
 ## Writing a post
 
-Copy `templates/post.mdx` to `src/content/blog/<section>/<slug>/index.mdx` and put its pictures in the same folder. Sections: `system-design`, `tech-escapades`, `gaming`, `life`. The URL is `/<section>/<slug>/`.
+```sh
+npm run new -- gaming "Why I still play Age of Empires"   # makes the folder and a draft, dated today
+```
+
+Or drop in a folder of your own: `src/content/blog/<section>/<slug>/index.md` (or `.mdx`), with its pictures beside it. Sections: `system-design`, `tech-escapades`, `gaming`, `life`. The URL is `/<section>/<slug>/`. It needs only this:
+
+```yaml
+---
+title: "Why I still play Age of Empires"
+date: 2026-12-31
+description: "One sentence for lists, feeds and link previews."
+draft: true
+---
+```
+
+Lists, tags, feeds, the sitemap and the older/newer links update by themselves. `npm run check:posts` says what to fix if something is off (a wrong section, a missing picture, a tag that can't be an address); every build runs it first. `templates/post.mdx` shows every field and block. These commands work in Windows, WSL, macOS and Linux; `publish.sh` and the screenshot tests need WSL, macOS or Linux.
 
 - A picture on its own line becomes a figure; the text in quotes is the caption, and links work in it.
 - `<Shelf>` lines up several pictures at one height.

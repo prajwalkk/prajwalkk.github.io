@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { kitchen } from '../src/editions/2026-darshini/kitchen.mjs';
@@ -18,11 +18,16 @@ export const markFile = join(root, 'src/assets/brand/vadey-loop/vadey-loop-paint
 export const COVER = './cover.png';
 const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 
+/** A path with forward slashes, as in URLs and git, on Windows too. */
+export const slashed = (path) => path.split(sep).join('/');
+/** A post folder’s "<section>/<slug>". */
+export const idOf = (dir, blog = content) => slashed(relative(blog, dir));
+
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 
 /** Every post’s index file under a content folder. */
 export function postFiles(dir = content) {
-  return readdirSync(dir, { recursive: true }).filter((f) => /^[^/]+\/[^/]+\/index\.mdx?$/.test(f)).sort().map((f) => join(dir, f));
+  return readdirSync(dir, { recursive: true }).map(slashed).filter((f) => /^[^/]+\/[^/]+\/index\.mdx?$/.test(f)).sort().map((f) => join(dir, f));
 }
 
 export function readPost(file) {
@@ -96,7 +101,7 @@ export function coverProblem(post) {
 export function staleCovers(dir = content) {
   return postFiles(dir).map(readPost).filter((p) => !p.draft).flatMap((p) => {
     const why = coverProblem(p);
-    const id = relative(dir, p.dir);
+    const id = idOf(p.dir, dir);
     return why ? [`${id}: ${why}. Run: npm run cover -- ${id}`] : [];
   });
 }
