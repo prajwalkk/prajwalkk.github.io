@@ -12,7 +12,7 @@ const sections = await getSections();
 <nav class="filters" aria-label={current ? 'Blog sections' : 'Filter posts by section'}>
   <ul>
     <li><Chip href="/blog/" data-filter="all" aria-current={current ? undefined : here}>All</Chip></li>
-    {sections.map((s) => <li><Chip href={`/${s.slug}/`} data-filter={s.slug} title={edition.kitchen[s.slug]?.why} aria-current={current === s.slug ? here : undefined}>{s.title} · {edition.kitchen[s.slug]?.name}</Chip></li>)}
+    {sections.map((s) => <li><Chip href={`/${s.slug}/`} data-filter={s.slug} title={edition.kitchen[s.slug]?.why} aria-current={current === s.slug ? here : undefined}><b>{s.title}</b> {edition.kitchen[s.slug]?.name}</Chip></li>)}
   </ul>
 </nav>
 

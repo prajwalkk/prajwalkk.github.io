@@ -1,14 +1,15 @@
 ---
-// A post's facts on one line: date and read time, then section and status chips.
+// A post's facts on one line: date and read time, then its section. The status shows only while a post isn't
+// finished: a label that is on every post says nothing. The bill at the end always has it.
 import Ring from './Ring.astro';
 import { edition } from '~/editions/current';
 import { type Post, section, sectionSlug, longDate, minutes } from '~/lib/posts';
 import Chip from '~/components/Chip.astro';
-interface Props { post: Post }
-const { post } = Astro.props;
+interface Props { post: Post; date?: boolean }
+const { post, date = true } = Astro.props;
 ---
 <ul class="meta">
-  <li class="when"><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time> · {minutes(post)} min read</li>
-  <li><a href={`/${sectionSlug(post)}/`}><Chip chip>{section(post)?.title} · {edition.kitchen[sectionSlug(post)]?.name}</Chip></a></li>
-  <li><Chip><Ring status={post.data.status} /></Chip></li>
+  {date && <li class="when"><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time>, {minutes(post)} min read</li>}
+  <li><a href={`/${sectionSlug(post)}/`}><Chip chip><b>{section(post)?.title}</b> {edition.kitchen[sectionSlug(post)]?.name}</Chip></a></li>
+  {post.data.status !== 'crisp' && <li><Chip><Ring status={post.data.status} /></Chip></li>}
 </ul>
