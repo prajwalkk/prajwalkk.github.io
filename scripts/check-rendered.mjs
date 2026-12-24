@@ -10,19 +10,23 @@ import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { sitePages } from './check-browser.mjs';
-import { content, postFiles, readPost, root } from './covers.mjs';
+import { content, idOf, postFiles, readPost, root } from './covers.mjs';
+import { impeccable } from './run.mjs';
 import { serve } from './serve.mjs';
 
 export const VIEWPORTS = ['390x844', '1360x900'];
 export const THEMES = ['light', 'dark'];
+// Windows can't start chromium-still.sh, so there the pages themselves are served with motion off
+const WINDOWS = process.platform === 'win32';
 // A page with a tell the detector must find. If it doesn't, the element rules aren't running.
 const CANARY = '<!DOCTYPE html><html lang="en-IN"><head><title>Canary</title><style>div{margin:2rem;padding:1rem;width:20rem;border-radius:.5rem;background:#f4e4d8;border-left:.25rem solid #b8610e}</style></head><body><h1>Canary</h1><div><p>A planted side stripe.</p></div></body></html>';
 
 /** Runs `impeccable detect` on some URLs. Returns { status, stdout, stderr }. */
 function detect(urls, viewport) {
   return new Promise((done) => {
-    const env = { ...process.env, REAL_CHROMIUM: process.env.CHROMIUM_PATH || chromium.executablePath(), IMPECCABLE_BROWSER: join(root, 'scripts/chromium-still.sh') };
-    const child = spawn(join(root, 'node_modules/.bin/impeccable'), ['detect', '--json', '--no-advisory', '--viewport', viewport, ...urls], { cwd: root, env, timeout: 600_000 });
+    const real = process.env.CHROMIUM_PATH || chromium.executablePath();
+    const env = { ...process.env, REAL_CHROMIUM: real, IMPECCABLE_BROWSER: WINDOWS ? real : join(root, 'scripts/chromium-still.sh') };
+    const child = spawn(process.execPath, [impeccable, 'detect', '--json', '--no-advisory', '--viewport', viewport, ...urls], { cwd: root, env, timeout: 600_000 });
     let stdout = '', stderr = '';
     child.stdout.on('data', (d) => { stdout += d; });
     child.stderr.on('data', (d) => { stderr += d; });
@@ -46,7 +50,7 @@ export function judge({ status, stdout, stderr }) {
 /** Scans these paths of a built site. Returns a list of problems; empty means every page was scanned and clean. */
 export async function scanRendered(dir, paths) {
   if (!paths.length) return ['no pages to scan.'];
-  const server = await serve(dir, { '/__canary.html': CANARY });
+  const server = await serve(dir, { '/__canary.html': CANARY }, { still: WINDOWS });
   try {
     const problems = [];
     for (const path of paths) {
@@ -74,7 +78,7 @@ export async function scanRendered(dir, paths) {
 /** Every page to scan: the site's pages plus every finished post, which must be in the build. */
 export function renderedPages(dir) {
   if (!existsSync(join(dir, 'sitemap.xml'))) throw new Error(`${relative(root, dir)}/ has no sitemap.xml. Run: npm run build:checks`);
-  const posts = postFiles(content).map(readPost).filter((p) => !p.draft).map((p) => `${relative(content, p.dir)}`);
+  const posts = postFiles(content).map(readPost).filter((p) => !p.draft).map((p) => idOf(p.dir));
   if (!posts.length) throw new Error('found no finished posts, which cannot be right.');
   const missing = posts.filter((id) => !existsSync(join(dir, id, 'index.html')));
   if (missing.length) throw new Error(`post page(s) missing from ${relative(root, dir)}/: ${missing.join(', ')}. Run: npm run build:checks`);

@@ -62,7 +62,7 @@
   --lockup-width:15rem;--lockup-width-narrow:11rem;
   --ring-loading:2.5rem;--ring-outline:2rem;--ring-card:1.75rem;--dot-size:.8125rem;
   --side-column:10rem;--rail-width:15.625rem;--rail-gap:4.375rem;--post-column:46rem;--about-column:48rem;
-  --measure-ui:30rem;--bill-width:37.5rem;--bill-label:8.5rem;--bill-label-narrow:6.5rem;--story-column:24rem;
+  --measure-ui:30rem;--bill-width:var(--post-column);--bill-label:8.5rem;--bill-label-narrow:6.5rem;--story-column:24rem;
   --photo-height:26.25rem;--shelf-height:15.625rem;--shelf-height-narrow:11.875rem;--file-px:.0625rem;
   --jump-width:38rem;--jump-list-height:22rem;--jump-label:14rem;--help-column:10ch;--code-gutter:3rem;
   --loading-height:4rem;

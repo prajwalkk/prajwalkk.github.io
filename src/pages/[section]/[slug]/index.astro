@@ -53,10 +53,7 @@ const ld = {
         <p class="desc">{d.description}</p>
         <PostMeta post={post} />
       </header>
-      <div class="bill"><div class="slip strip"><dl>
-        <div><dt>Status</dt><dd>{edition.status[d.status].label}</dd></div>
-        {d.audience && <div><dt>Written for</dt><dd>{d.audience}</dd></div>}
-      </dl></div></div>
+      {d.audience && <div class="bill"><div class="slip strip"><dl><div><dt>Written for</dt><dd>{d.audience}</dd></div></dl></div></div>}
       {toc.length > 1 && <details class="toc"><summary>On this page<span class="fry"><ReadRing /><span class="fried">{edition.ring(0)}</span></span></summary><ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>}
       <div class="text"><Content /></div>
       <div class="bill"><section class="slip" aria-label="About this post">
@@ -72,8 +69,8 @@ const ld = {
       {d.tags.length > 0 && <ul class="tags" aria-label="Tags">{d.tags.map((t) => <li><Chip href={`/tags/${t}/`} class="tag">{t}</Chip></li>)}</ul>}
       {(newer || older) && (
         <nav class="pn" aria-label="More posts">
-          {older && <a class="prev" href={href(older)}><span>« Older</span>{older.data.title}</a>}
-          {newer && <a class="next" href={href(newer)}><span>Newer »</span>{newer.data.title}</a>}
+          {older && <a class="prev" href={href(older)}><span>« Older</span><b>{older.data.title}</b></a>}
+          {newer && <a class="next" href={href(newer)}><span>Newer »</span><b>{newer.data.title}</b></a>}
         </nav>
       )}
       {d.comments && (

@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
-import { content, root } from './covers.mjs';
+import { content, idOf, root, slashed } from './covers.mjs';
 
 export const records = join(root, 'vetting');
 export const PLACEHOLDER = '[CRITIQUE';
@@ -21,7 +21,7 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
 export function postHash(dir) {
   const generated = existsSync(join(dir, 'cover.json')) ? new Set(['cover.json', 'cover.png']) : new Set();
   const hash = createHash('sha256');
-  for (const file of walk(dir).map((f) => relative(dir, f)).filter((f) => !generated.has(f) && !basename(f).startsWith('.')).sort()) {
+  for (const file of walk(dir).map((f) => slashed(relative(dir, f))).filter((f) => !generated.has(f) && !basename(f).startsWith('.')).sort()) {
     let data = readFileSync(join(dir, file));
     if (/\.mdx?$/.test(file)) data = data.toString().replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---/, (head) => head.replace(/^draft:.*\n/m, ''));
     hash.update(`${file}\0${createHash('sha256').update(data).digest('hex')}\n`);
@@ -35,8 +35,8 @@ export function vetProblems(blog = content, vetting = records) {
   const files = existsSync(blog) ? walk(blog).filter((f) => /\.mdx?$/.test(f)) : [];
   if (!files.length) return ['found no posts, which cannot be right.'];
   for (const file of files.sort()) {
-    const id = relative(blog, dirname(file));
-    if (!/^[^/]+\/[^/]+\/index\.mdx?$/.test(relative(blog, file))) {
+    const id = idOf(dirname(file), blog);
+    if (!/^[^/]+\/[^/]+\/index\.mdx?$/.test(slashed(relative(blog, file)))) {
       out.push(`${relative(blog, file)}: a post is <section>/<slug>/index.md(x); this file would slip past vetting.`);
       continue;
     }

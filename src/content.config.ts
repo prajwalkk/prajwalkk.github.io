@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { tagsOf } from './lib/tags.mjs';
 import { curl } from './plugins/curl.mjs';
 
 // The screenshot tests build from made-up content instead, so writing a post never changes them
@@ -19,12 +20,13 @@ const blog = defineCollection({
   }),
   schema: ({ image }) =>
     z.object({
-      title: words,
+      title: words.default(''),
       date: z.coerce.date(),
       updated: z.coerce.date().optional(),
       draft: z.boolean().default(false),
-      description: words,
-      tags: z.array(z.string()).default([]),
+      description: words.default(''),
+      // "Raspberry Pi" and "raspberry-pi" are one tag; scripts/posts.mjs explains the ones that can’t be
+      tags: z.array(z.coerce.string()).nullish().transform((t) => tagsOf(t ?? [])),
       status: z.enum(['batter', 'frying', 'crisp']).default('crisp'),
       audience: words.optional(),
       tested: z.array(z.object({ name: z.string(), value: z.string() })).optional(),

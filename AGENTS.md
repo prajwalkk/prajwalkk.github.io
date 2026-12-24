@@ -30,7 +30,7 @@ Prajwal's site: **prajwalkk** (portfolio, resume, About) and its blog, **Vadey L
 
 ## Posts
 Claude Code: use the `vadey-post` skill. Other agents: follow this section.
-- Each post is a folder: `src/content/blog/<section>/<slug>/index.mdx` (or `.md`) with its pictures beside it. Start from `templates/post.mdx`; the schema is `src/content.config.ts`. The URL is `/<section>/<slug>/`.
+- Each post is a folder: `src/content/blog/<section>/<slug>/index.mdx` (or `.md`) with its pictures beside it. Start one with `npm run new -- <section> "Title"` (blocks to copy are in `templates/post.mdx`); the schema is `src/content.config.ts`. The URL is `/<section>/<slug>/`.
 - Sections: `system-design` (Prajwal's own notes; never draft these unless he asks), `tech-escapades` (builds, breakages, fixes), `gaming`, `life` (travel, memories, yapping).
 - Front matter: `title`, `date`, `draft`, `description` (one sentence), `tags`, `status` (`batter`, `frying` or `crisp`; always set it), optional `audience`, `tested` (list of `{ name, value }`), `updated`, `cover` (`./cover.png`, 1200 by 630) with `coverAlt`, `comments`.
 - New posts start with `draft: true` and `status: batter`. A post is `crisp` only when Prajwal says it is finished.

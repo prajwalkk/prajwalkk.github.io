@@ -3,7 +3,6 @@
 //   npm run visual:approve   after an intended change to the look: save the new pictures, look at them, commit them
 // The same result on any machine: made-up content (content/), no network, reduced motion, fixed locale,
 // time zone and font rendering, and the copyright year pinned.
-import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
@@ -12,18 +11,19 @@ import pixelmatch from 'pixelmatch';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { launchOptions, renderCover } from '../../scripts/cover-render.mjs';
+import { astro } from '../../scripts/run.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const here = fileURLToPath(new URL('.', import.meta.url));
 const dist = join(root, 'dist-visual');
 const approved = join(here, 'approved'), diff = join(here, 'diff');
 const approve = process.argv.includes('--approve');
-const PAGES = ['/', '/blog/', '/tech-escapades/fixture-post/', '/tech-escapades/', '/system-design/', '/gaming/', '/life/', '/tags/', '/tags/one/', '/work/', '/resume/', '/about/', '/404.html'];
+const PAGES = ['/', '/blog/', '/tech-escapades/fixture-post/', '/tech-escapades/plain-post/', '/tech-escapades/long-names/', '/tech-escapades/', '/system-design/', '/gaming/', '/life/', '/tags/', '/tags/one/', '/work/', '/resume/', '/about/', '/404.html'];
 const WIDTHS = [390, 768, 1440, 1920, 2560, 3840];
 const THEMES = ['light', 'dark'];
 const TOLERANCE = 0.001; // share of pixels that may differ
 
-execFileSync('npx', ['--no-install', 'astro', 'build'], { cwd: root, env: { ...process.env, VL_CONTENT: './tests/visual/content' }, stdio: ['ignore', 'ignore', 'inherit'] });
+astro(['build'], { VL_CONTENT: './tests/visual/content' });
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const server = createServer((req, res) => {

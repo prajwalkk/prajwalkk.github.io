@@ -7,7 +7,7 @@
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--head) + var(--space-s));scroll-padding-bottom:var(--foot);-webkit-text-size-adjust:100%}
 /* The root stays at the reader's own size at every width: wide screens get more margin, never bigger type (DESIGN.md §3). */
-body{margin:0;background:var(--surface-page);color:var(--text-body);font:400 var(--text-m)/var(--lh-body) var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100dvh}
+body{margin:0;background:var(--surface-page);color:var(--text-body);font:400 var(--text-m)/var(--lh-body) var(--sans);overflow-x:clip;overflow-wrap:break-word;display:flex;flex-direction:column;min-height:100dvh}
 main{flex:1 0 auto}
 h1,h2,h3{font-family:var(--sign);font-weight:700;letter-spacing:var(--track-heading);color:var(--text-strong);text-wrap:balance;margin:0}
 h1{font-size:var(--text-h1);line-height:var(--lh-h1)}
@@ -50,7 +50,7 @@ code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface
 @media (hover:hover) and (pointer:fine){.menu a:hover{color:var(--accent-on-board);text-decoration:underline var(--stroke-2) var(--accent-on-board);text-underline-offset:var(--underline-offset)}}
 
 /* Home: the hero board */
-.board{padding:var(--space-xl) 0 var(--space-s);overflow-x:clip}
+.board{padding:var(--space-2xl) 0;overflow-x:clip}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--measure-ui));gap:var(--space-2xl);align-items:center}
 .hero h1{color:var(--accent-on-board);font-size:var(--text-hero);line-height:var(--lh-tight);letter-spacing:var(--track-tight);margin-bottom:var(--space-xs)}
 .hero h1 .w{display:inline-block}
@@ -61,9 +61,6 @@ code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface
 .floor .lockup{display:inline-block;height:var(--mark-footer);width:auto;vertical-align:calc(-1 * var(--stroke-2))}
 .hero p{margin-top:var(--space-l);max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .hero .subline{margin-top:var(--space-2xs);font:600 var(--text-l)/1.5 var(--mono);color:var(--accent-on-board)}
-.sections{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-2xl);margin:var(--space-xl) 0 0;padding:var(--space-xs) 0 var(--space-xl);border-top:var(--stroke-2) solid var(--border-board)}
-.sections a{display:block;min-height:var(--tap);line-height:1.35;font-weight:700;color:var(--text-on-board);text-decoration:none}
-.sections span{display:block;font-size:var(--text-s);font-weight:400;color:var(--accent-on-board)}
 
 /* No single word left on a last line */
 .hero p,.story p,.story dd,.comments>p{text-wrap:pretty}
@@ -85,7 +82,7 @@ code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface
 .tbar{display:flex;justify-content:space-between;gap:var(--space-s);padding:var(--space-xs) var(--space-s);border-bottom:var(--stroke-1) solid var(--term-line);color:var(--term-dim);font-size:var(--text-s)}
 .tout{flex:1;overflow-y:auto;padding:var(--space-s) var(--space-s) var(--space-3xs);white-space:pre-wrap;overflow-wrap:anywhere}
 .tout .p{color:var(--accent-on-board)}.tout .m{color:var(--term-dim)}.tout .a{color:var(--term-accent)}
-.tout a{color:var(--term-link);display:inline-block;padding-block:var(--space-xs)}
+.tout a{color:var(--term-link);display:block;width:fit-content;padding-block:var(--space-xs)}
 .help{display:grid;grid-template-columns:var(--help-column) minmax(0,1fr);gap:0 var(--space-s);margin:0}
 .help dt{color:var(--term-accent)}.help dd{margin:0;color:var(--term-dim)}
 /* Without scripts the terminal shows its first two commands as plain text, and takes no input */
@@ -112,12 +109,21 @@ html:not(.js) .vl-paint .btns{opacity:1;transform:none}
 
 /* Post card: one for Home (compact, no cover), the blog, section and tag pages */
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-s)}
-.card{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-m) var(--space-xl);align-content:start;padding:var(--space-xl);border:var(--rule-soft);border-radius:var(--radius-l);background:var(--surface-raised)}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-m) var(--space-xl);align-content:start;padding:var(--space-xl);border:var(--rule-soft);border-radius:var(--radius-l);background:var(--surface-raised)}
 .card.compact{padding:var(--space-l)}
 .card[hidden]{display:none}
 .card h2{font-size:var(--text-h3);line-height:var(--lh-h3);margin-bottom:var(--space-2xs)}
 .card h2 a{color:var(--text-strong);text-decoration:none;padding-block:var(--space-xs)}
-@media (hover:hover) and (pointer:fine){.card h2 a:hover{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}}
+/* The whole card opens the post: the title link covers it, and the section chip stays on top */
+.card h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius-l)}
+.card h2 a:focus-visible{outline:none}
+.card h2 a:focus-visible::after{outline:var(--stroke-2) solid var(--focus-ring);outline-offset:var(--focus-offset)}
+.card .meta a{position:relative;z-index:1}
+@media (hover:hover) and (pointer:fine){
+  .card:hover,.pn a:hover{border-color:var(--border-strong)}
+  .card h2 a:hover,.pn a:hover b{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}
+}
+@media (prefers-reduced-motion:no-preference){.card,.pn a{transition:border-color var(--dur-0) var(--ease)}}
 .card p{max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .shot{display:block;max-width:var(--measure-ui)}
 .shot img{display:block;width:100%;height:auto;object-fit:cover;object-position:center;border-radius:var(--radius-s)}
@@ -155,6 +161,8 @@ a.chip{min-width:var(--tap);min-height:var(--tap);padding:0 var(--space-xs)}
 }
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-xs);list-style:none;margin:var(--space-xs) 0 0;padding:0;color:var(--text-muted)}
 .meta .when{font:400 var(--text-s)/1.4 var(--mono)}
+/* In a card the date has its own line, so the status pill never drops alone */
+.card .when{flex-basis:100%}
 .meta a{display:inline-flex;align-items:center;min-height:var(--tap);text-decoration:none}
 .meta .chip{padding:var(--space-3xs) var(--space-2xs)}
 .fresh{padding-top:var(--space-2xs)}
@@ -173,6 +181,8 @@ a.chip{min-width:var(--tap);min-height:var(--tap);padding:0 var(--space-xs)}
 .layout{display:grid;grid-template-columns:minmax(0,var(--post-column));justify-content:center}
 .post-title{letter-spacing:var(--track-tight)}
 .desc{max-width:var(--measure-prose);margin-top:var(--space-xs);font-size:var(--text-xl);line-height:var(--lh-lead)}
+/* Without a bill strip, the header leaves the space above the text */
+.layout>header:not(:has(+.bill)){margin-bottom:var(--space-l)}
 .outline{display:none}
 details.toc{margin:0 0 var(--space-l);background:var(--surface-raised);border:var(--rule-soft);border-radius:var(--radius-m)}
 details.toc summary{min-height:var(--tap);display:flex;align-items:center;gap:var(--space-xs);padding:0 var(--space-s);list-style:none;cursor:pointer}
@@ -330,10 +340,11 @@ figcaption a{padding-block:var(--space-s)}
 .tagindex b{font-weight:600}
 .tagindex .n{color:var(--text-muted)}
 .tagindex ul{list-style:none;margin:0;padding:0}
-.tagindex ul a{display:inline-flex;align-items:center;min-height:var(--tap)}
+.tagindex ul a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:var(--tap)}
 @media (max-width:37.5em){.tagindex>li{grid-template-columns:minmax(0,1fr)}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-s);margin-top:var(--space-2xl)}
 .pn a{display:block;padding:var(--space-s) var(--space-m);border-radius:var(--radius-m);background:var(--surface-raised);border:var(--rule-soft);color:var(--text-strong);text-decoration:none;font-weight:700}
+.pn a b{font-weight:inherit}
 .pn a span{display:block;font:400 var(--text-s)/1.4 var(--mono);color:var(--text-muted)}
 .pn .next{grid-column:2;text-align:right}
 .comments{margin-top:var(--space-2xl);padding-top:var(--space-l);border-top:var(--stroke-2) solid var(--border-subtle)}
@@ -363,22 +374,27 @@ figcaption a{padding-block:var(--space-s)}
 
 /* Work and Resume share one grid: dates or status on the left, the work on the right */
 .group{margin:var(--space-2xl) 0 var(--space-s)}
+:is(.sub,.actions)+.group{margin-top:var(--space-xl)}
 .rows{margin-top:0}
-.row{display:grid;grid-template-columns:var(--side-column) minmax(0,1fr);gap:var(--space-2xs) var(--space-xl);padding:var(--space-l) 0;border-top:var(--rule-soft)}
+.row{position:relative;display:grid;align-items:baseline;grid-template-columns:var(--side-column) minmax(0,1fr);gap:var(--space-2xs) var(--space-xl);padding:var(--space-l) 0;border-top:var(--rule-soft)}
 .row:first-child{border-top:var(--rule-strong)}
-.row .when{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3xs);font:600 var(--text-s)/1.6 var(--mono);color:var(--text-muted)}
+.row .when{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2xs);font:400 var(--text-s)/1.4 var(--mono);color:var(--text-muted)}
 .row h3{font-size:var(--text-h3);line-height:var(--lh-h3)}
-.row.edu h3{font-size:var(--text-l);font-weight:600}
 .row p,.row ul:not(.pills){max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
+.row :is(p,li){text-wrap:pretty}
 .row p{margin-top:var(--space-2xs)}
 .job .org{color:var(--text-muted)}
-.job ul{margin:var(--space-2xs) 0 0;padding-left:var(--space-m)}
-.job li{padding:var(--stroke-2) 0}
+.job ul{margin:var(--space-xs) 0 0;padding-left:var(--space-m)}
+.job li+li{margin-top:var(--space-2xs)}
+.job li::marker{color:var(--border-strong)}
 .pills{display:flex;flex-wrap:wrap;gap:var(--space-2xs);list-style:none;margin:var(--space-xs) 0 0;padding:0}
 .row .links{display:flex;flex-wrap:wrap;gap:0 var(--space-m);margin-top:0}
+/* A project with a link opens from anywhere in its row, like a post card. One without does nothing on hover. */
+.proj .links a::after{content:"";position:absolute;inset:0}
+@media (hover:hover) and (pointer:fine){.proj:has(.links):hover h3{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}}
 @media (width<48em){
   .row{grid-template-columns:minmax(0,1fr)}
-  .row .when{flex-direction:row;flex-wrap:wrap;gap:0 var(--space-s)}
+  .row .when{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--space-3xs) var(--space-xs)}
 }
 .actions{margin-top:0!important}
 
@@ -438,12 +454,6 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
 .vt::view-transition-new(root){animation:vt-in var(--dur-2) var(--ease)}
 @keyframes vt-in{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0))}}
 
-/* Pointer niceties, mice only */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .proj{transition:transform var(--dur-1) var(--ease),background-color var(--dur-1)}
-  .proj:hover{transform:translateX(var(--space-2xs));background:linear-gradient(90deg,var(--surface-raised),transparent 70%)}
-}
-
 @media (width<64em){
   .hero{grid-template-columns:1fr;gap:var(--space-xl)}
   .menu{flex-basis:100%}
@@ -453,14 +463,13 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
   .wide{padding-inline:max(var(--space-s),env(safe-area-inset-left))}
   .menu{flex-wrap:nowrap;justify-content:space-between;overflow-x:auto;scrollbar-width:none;column-gap:var(--space-2xs)}
   .menu li{flex:none}
-  .board{padding:var(--space-s) 0}
+  .board{padding:var(--space-s) 0 var(--space-l)}
   .hero{display:block}
   .hero p{margin-top:var(--space-xs)}
   .hero-mark{width:var(--mark-hero-narrow);margin:var(--space-2xs) 0 var(--space-s)}
   .term{margin-top:var(--space-m);height:var(--term-min)}
   .flow{padding:var(--space-s)}
-  .sections{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3xs) var(--space-s);margin-top:var(--space-xs);padding-top:var(--space-2xs);padding-bottom:var(--space-2xs)}
-  .counter{padding-top:var(--space-m)}
+  .counter,.page:has(.rows){padding-top:var(--space-m)}
   .card,.card.compact{padding:var(--space-s)}
   .post{padding-top:var(--space-xs)}
   .slip{padding:var(--space-l) var(--space-s) var(--space-l)}
@@ -483,8 +492,6 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
 
 /* Pressed: everything you can press answers */
 a:active,summary:active{opacity:.7}
-.sections a:active{transform:translateY(var(--stroke-1))}
-@media (hover:hover) and (pointer:fine){.sections a:hover{color:var(--accent-on-board);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}}
 
 /* The 404 message sits in the middle of the page */
 main:has(.oops){display:grid;align-content:center}
@@ -498,11 +505,12 @@ main:has(.oops){display:grid;align-content:center}
 /* Print: no bars or controls, nothing left hidden by an animation, and addresses after outside links */
 @media print{
   .header,.floor,.skip,.pn,.comments,.copy,.term,.try,.hero-mark,.filters,.outline{display:none!important}
-  :is(.counter>h2,.band h2,.sub,.proj,.card,.job,.story dl>div,.slip,.hero h1 .w,.hero p,.sections li,.pills li,.text .line){opacity:1!important;translate:none!important;transform:none!important;clip-path:none!important}
+  :is(.counter>h2,.band h2,.sub,.proj,.card,.job,.story dl>div,.slip,.hero h1 .w,.hero p,.pills li,.text .line){opacity:1!important;translate:none!important;transform:none!important;clip-path:none!important}
   .board,.code,.pill,.note-warning,.note-caution,.flow li:has(>strong){print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .layout{display:block}
   details.toc summary::after,summary .fry{display:none}
   details.toc::details-content{content-visibility:visible;display:block}
   .text a[href^="http"]:not(.chip)::after{content:" (" attr(href) ")";font-size:var(--text-print);overflow-wrap:anywhere}
-  img,figure,pre{break-inside:avoid}
+  img,figure,pre,.row{break-inside:avoid}
+  .group{break-after:avoid}
 }

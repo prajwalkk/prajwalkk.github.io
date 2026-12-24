@@ -5,6 +5,7 @@ import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import { transformerMetaHighlight, transformerNotationDiff, transformerNotationHighlight } from '@shikijs/transformers';
 import brandFiles from './src/integrations/brand-files.mjs';
+import checkPosts from './src/integrations/check-posts.mjs';
 import copyPostFiles from './src/integrations/copy-post-files.mjs';
 import rehypeFigures from './src/plugins/rehype-figures.mjs';
 import rehypeLinks from './src/plugins/rehype-links.mjs';
@@ -24,7 +25,7 @@ export default defineConfig({
   ...(process.env.VL_VET && { outDir: './dist-vet' }),
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [vue(), mdx(), copyPostFiles(), brandFiles()],
+  integrations: [checkPosts(), vue(), mdx(), copyPostFiles(), brandFiles()],
   markdown: {
     processor: unified({
       rehypePlugins: [rehypeFigures, [rehypeLinks, { site }], rehypeNotes, rehypeCodeFrame],
