@@ -374,22 +374,27 @@ figcaption a{padding-block:var(--space-s)}
 
 /* Work and Resume share one grid: dates or status on the left, the work on the right */
 .group{margin:var(--space-2xl) 0 var(--space-s)}
+:is(.sub,.actions)+.group{margin-top:var(--space-xl)}
 .rows{margin-top:0}
-.row{display:grid;grid-template-columns:var(--side-column) minmax(0,1fr);gap:var(--space-2xs) var(--space-xl);padding:var(--space-l) 0;border-top:var(--rule-soft)}
+.row{position:relative;display:grid;align-items:baseline;grid-template-columns:var(--side-column) minmax(0,1fr);gap:var(--space-2xs) var(--space-xl);padding:var(--space-l) 0;border-top:var(--rule-soft)}
 .row:first-child{border-top:var(--rule-strong)}
-.row .when{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3xs);font:600 var(--text-s)/1.6 var(--mono);color:var(--text-muted)}
+.row .when{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2xs);font:400 var(--text-s)/1.4 var(--mono);color:var(--text-muted)}
 .row h3{font-size:var(--text-h3);line-height:var(--lh-h3)}
-.row.edu h3{font-size:var(--text-l);font-weight:600}
 .row p,.row ul:not(.pills){max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
+.row :is(p,li){text-wrap:pretty}
 .row p{margin-top:var(--space-2xs)}
 .job .org{color:var(--text-muted)}
-.job ul{margin:var(--space-2xs) 0 0;padding-left:var(--space-m)}
-.job li{padding:var(--stroke-2) 0}
+.job ul{margin:var(--space-xs) 0 0;padding-left:var(--space-m)}
+.job li+li{margin-top:var(--space-2xs)}
+.job li::marker{color:var(--border-strong)}
 .pills{display:flex;flex-wrap:wrap;gap:var(--space-2xs);list-style:none;margin:var(--space-xs) 0 0;padding:0}
 .row .links{display:flex;flex-wrap:wrap;gap:0 var(--space-m);margin-top:0}
+/* A project with a link opens from anywhere in its row, like a post card. One without does nothing on hover. */
+.proj .links a::after{content:"";position:absolute;inset:0}
+@media (hover:hover) and (pointer:fine){.proj:has(.links):hover h3{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}}
 @media (width<48em){
   .row{grid-template-columns:minmax(0,1fr)}
-  .row .when{flex-direction:row;flex-wrap:wrap;gap:0 var(--space-s)}
+  .row .when{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--space-3xs) var(--space-xs)}
 }
 .actions{margin-top:0!important}
 
@@ -449,12 +454,6 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
 .vt::view-transition-new(root){animation:vt-in var(--dur-2) var(--ease)}
 @keyframes vt-in{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0))}}
 
-/* Pointer niceties, mice only */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .proj{transition:transform var(--dur-1) var(--ease),background-color var(--dur-1)}
-  .proj:hover{transform:translateX(var(--space-2xs));background:linear-gradient(90deg,var(--surface-raised),transparent 70%)}
-}
-
 @media (width<64em){
   .hero{grid-template-columns:1fr;gap:var(--space-xl)}
   .menu{flex-basis:100%}
@@ -470,7 +469,7 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
   .hero-mark{width:var(--mark-hero-narrow);margin:var(--space-2xs) 0 var(--space-s)}
   .term{margin-top:var(--space-m);height:var(--term-min)}
   .flow{padding:var(--space-s)}
-  .counter{padding-top:var(--space-m)}
+  .counter,.page:has(.rows){padding-top:var(--space-m)}
   .card,.card.compact{padding:var(--space-s)}
   .post{padding-top:var(--space-xs)}
   .slip{padding:var(--space-l) var(--space-s) var(--space-l)}
@@ -512,5 +511,6 @@ main:has(.oops){display:grid;align-content:center}
   details.toc summary::after,summary .fry{display:none}
   details.toc::details-content{content-visibility:visible;display:block}
   .text a[href^="http"]:not(.chip)::after{content:" (" attr(href) ")";font-size:var(--text-print);overflow-wrap:anywhere}
-  img,figure,pre{break-inside:avoid}
+  img,figure,pre,.row{break-inside:avoid}
+  .group{break-after:avoid}
 }

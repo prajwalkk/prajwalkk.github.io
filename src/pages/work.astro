@@ -4,31 +4,40 @@ import Ring from '~/components/Ring.astro';
 import type { StatusKey } from '~/editions/current';
 import Chip from '~/components/Chip.astro';
 
-const projects: { name: string; text: string; chips: string[]; status: StatusKey; at: string; source?: string }[] = [
+const projects: { name: string; text: string; chips: string[]; status: StatusKey; at?: string; source?: string }[] = [
   { name: 'multi-tenant-lora', text: 'Thousands of fine-tuned LoRA adapters served from one SageMaker endpoint, with atomic adapter operations.', chips: ['SageMaker', 'LoRA', 'Inference', 'Distributed systems'], status: 'crisp', at: 'AWS' },
   { name: 'sticky-routing', text: 'Session-aware routing for stateful inference on SageMaker, so repeat requests reuse cached content and come back faster.', chips: ['Routing', 'Caching', 'Latency'], status: 'crisp', at: 'AWS' },
   { name: 'big-file-ingest', text: 'A secure framework for publishers to hand large game files to Prime Gaming: two work-days of effort down to 20 minutes.', chips: ['Ingestion', 'Security', 'Alarms'], status: 'crisp', at: 'Amazon Games' },
-  { name: 'vadey-loop', text: 'This site. Astro, Vue islands and GSAP, with a yearly theme, RSS, IndexNow pings and a GitHub Actions deploy. Built for a Raspberry Pi.', chips: ['Astro', 'Vue', 'GSAP', 'Raspberry Pi'], status: 'frying', at: 'Side project', source: 'https://github.com/prajwalkk/prajwalkk.github.io' },
+  { name: 'vadey-loop', text: 'This site. Astro, Vue islands and GSAP, with a yearly theme, RSS, IndexNow pings and a GitHub Actions deploy. Built for a Raspberry Pi.', chips: ['Astro', 'Vue', 'GSAP', 'Raspberry Pi'], status: 'frying', source: 'https://github.com/prajwalkk/prajwalkk.github.io' },
+];
+// `at` is where a work project was built; without it, it is a side project
+const groups = [
+  { title: 'At Amazon', list: projects.filter((p) => p.at), note: 'Work projects link to no code, since it belongs to Amazon.' },
+  { title: 'Side projects', list: projects.filter((p) => !p.at) },
 ];
 ---
 <Base title="Work" description="Things Prajwal has built, at work and for fun.">
   <section class="wide page" aria-labelledby="h">
     <h1 id="h">Work</h1>
     <p class="sub">Things I’ve built, at work and for fun. Side projects are coming; write-ups will follow on the blog.</p>
-    <h2 class="group">Projects</h2>
-    <div class="rows">
-      {projects.map((p) => (
-        <article class="row proj">
-          <div class="when"><Ring status={p.status} project /><span>{p.at}</span></div>
-          <div>
-            <h3>{p.name}</h3>
-            <p>{p.text}</p>
-            <ul class="pills" aria-label="Built with">{p.chips.map((c) => <Chip as="li">{c}</Chip>)}</ul>
-            {p.source && <p class="links"><a class="util" href={p.source} target="_blank" rel="noopener">Source</a></p>}
-          </div>
-        </article>
-      ))}
-    </div>
-    <p class="note">Work projects link to no code, since it belongs to Amazon.</p>
+    {groups.map((group) => (
+      <>
+        <h2 class="group">{group.title}</h2>
+        <div class="rows">
+          {group.list.map((p) => (
+            <article class="row proj">
+              <div class="when"><Chip><Ring status={p.status} project /></Chip>{p.at && <span>{p.at}</span>}</div>
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.text}</p>
+                <ul class="pills" aria-label="Built with">{p.chips.map((c) => <Chip as="li">{c}</Chip>)}</ul>
+                {p.source && <p class="links"><a class="util" href={p.source} target="_blank" rel="noopener">Source</a></p>}
+              </div>
+            </article>
+          ))}
+        </div>
+        {group.note && <p class="note">{group.note}</p>}
+      </>
+    ))}
   </section>
 </Base>
