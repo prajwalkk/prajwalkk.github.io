@@ -3,7 +3,7 @@
 // pointer-only link; keyboards and screen readers get the title link.
 import { Image } from 'astro:assets';
 import PostMeta from './PostMeta.astro';
-import { type Post, href, sectionSlug, vtName } from '~/lib/posts';
+import { type Post, href, longDate, minutes, sectionSlug, vtName } from '~/lib/posts';
 interface Props { post: Post; compact?: boolean; cover?: boolean; eager?: boolean }
 const { post, compact = false, cover = !compact, eager = false } = Astro.props;
 const picture = cover ? post.data.cover : undefined;
@@ -14,9 +14,10 @@ const picture = cover ? post.data.cover : undefined;
       <Image src={picture} alt={post.data.coverAlt ?? post.data.title} widths={[400, 800, 1200]} sizes="(max-width: 64em) 100vw, 30rem" loading={eager ? 'eager' : 'lazy'} />
     </a>
   )}
+  {compact && <p class="when"><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time><span>{minutes(post)} min read</span></p>}
   <div>
     <h2><a href={href(post)} style={`view-transition-name:${vtName(post)}`}>{post.data.title}</a></h2>
     <p>{post.data.description}</p>
-    <PostMeta post={post} />
+    <PostMeta post={post} date={!compact} />
   </div>
 </article>

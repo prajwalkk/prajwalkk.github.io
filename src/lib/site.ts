@@ -8,7 +8,7 @@ export const site = {
   description: 'Prajwal (prajwalkk) keeps AI models answering fast on Amazon SageMaker. Portfolio, resume and Vadey Loop, a blog about systems, side quests, games and life.',
   blogDescription: 'Vadey Loop: fairly technical posts about system design, tech escapades and games, plus travel, memories and some yapping.',
   hero: 'Prajwal. I keep AI models answering fast, in far too many regions.',
-  subline: 'Linux, distributed systems, and too many regions. Also games.',
+  subline: 'Linux and distributed systems. Also games.',
   googleVerification: '4bM3KGd7dbcbYmEpS5eC_MB3lZZldzUoJ91u6nAW6Lg',
   goatcounter: 'prajwalkk',
   giscus: { repo: 'prajwalkk/prajwalkk.github.io', repoId: 'MDEwOlJlcG9zaXRvcnkzMjg3NzAxODM=', category: 'Announcements', categoryId: 'DIC_kwDOE5iih84DNVad' },

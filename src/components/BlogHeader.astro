@@ -3,14 +3,12 @@
 import BrandSvg from './BrandSvg.astro';
 import { brand } from '~/lib/brand';
 import { site } from '~/lib/site';
-// `nick` is the section's kitchen name, on its own line under the plain name
-interface Props { title: string; id: string; nick?: string }
-const { title, id, nick } = Astro.props;
+interface Props { title: string; id: string }
+const { title, id } = Astro.props;
 ---
 <header class="masthead">
   <div>
     <h1 id={id}>{title}</h1>
-    {nick && <p class="nick">{nick}</p>}
     <p class="sub"><slot /></p>
   </div>
   <a class="home" href="/blog/" aria-label={site.blog} aria-current={Astro.url.pathname === '/blog/' ? 'page' : undefined}><BrandSvg svg={brand.vlHorizontal} class="lockup" /></a>

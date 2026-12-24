@@ -14,7 +14,7 @@ const related = [...new Set(posts.flatMap((p) => p.data.tags))].filter((t) => t 
 ---
 <Base title={`Tag: ${tag}`} description={`Posts tagged ${tag} on Vadey Loop.`} image={og.blog}>
   <section class="wide counter" aria-labelledby="h">
-    <BlogHeader id="h" title={`Tag: ${tag}`}>Posts tagged {tag}. <a class="util" href="/blog/">All posts</a> · <a class="util" href="/tags/">All tags</a></BlogHeader>
+    <BlogHeader id="h" title={`Tag: ${tag}`}>Posts tagged {tag}. See <a class="util" href="/blog/">all posts</a> or <a class="util" href="/tags/">all tags</a>.</BlogHeader>
     <div class="ruled">
       <BlogList posts={posts} />
     </div>

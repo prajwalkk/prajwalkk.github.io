@@ -1,4 +1,5 @@
 // Motion, with GSAP and ScrollTrigger. Everything plays once, and none of it runs with reduced motion.
+// Text and lists don't animate in as you scroll: they are simply there (DESIGN.md §6).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -14,11 +15,11 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   // Hero: words rise, the lines follow, the terminal slides in, steam rises three times then stops
   if (has('.hero')) {
     const tl = gsap.timeline({ defaults: { ease } });
-    tl.from('.hero h1 .w', { yPercent: 110, opacity: 0, rotate: 4, duration: 1.1, stagger: 0.07 })
+    tl.from('.hero h1 .w', { yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.07 })
       .from('.hero p:not(.cta)', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, '-=0.8')
       // the buttons only fade, so they never move under a pointer
       .from('.hero .cta', { opacity: 0, duration: 0.6 }, '-=0.6')
-      .from('.term', { x: 60, opacity: 0, rotateY: -12, transformPerspective: 900, duration: 1.2 }, '-=1.1');
+      .from('.term', { x: 60, opacity: 0, duration: 1.2 }, '-=1.1');
     if (has('.steam')) {
       gsap.fromTo('.steam path', { y: 14, opacity: 0 }, {
         y: -10, opacity: 0.55, duration: 1.6, ease: 'sine.inOut', stagger: 0.35, repeat: 5, yoyo: true, delay: 1.2,
@@ -34,35 +35,12 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.to('.floor .gloss', { xPercent: 200, duration: 1.6, ease: 'power2.inOut', delay: 1.4 });
   }
 
-  // Headings and rows come up as they scroll in, once
-  all('.counter > h2, .band h2, .sub').forEach((el) => {
-    gsap.from(el, { y: 32, opacity: 0, duration: 1, ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-  });
-  if (has('.proj, .card, .job, .story dl > div')) {
-    ScrollTrigger.batch('.proj, .card, .job, .story dl > div', {
-      start: 'top 92%', once: true,
-      onEnter: (els) => { gsap.from(els, { y: 28, opacity: 0, duration: 0.9, ease, stagger: 0.06, overwrite: true }); },
-    });
-  }
-  all('.proj .pills').forEach((el) => gsap.from(el.children, { scale: 0.6, opacity: 0, duration: 0.5, ease, stagger: 0.04, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
-
   // The bill prints out of the till
   all('.slip').forEach((el) => gsap.from(el, { clipPath: 'inset(0 0 100% 0)', y: -12, duration: 1.4, ease: 'steps(14)', delay: 0.2, scrollTrigger: { trigger: el.parentElement, start: 'top 95%', once: true } }));
 
-  // Code: lines slide in from the left, highlighted lines glow once
+  // Highlighted code lines glow once, when you reach them
   all('.text .code').forEach((block) => {
-    const st = { trigger: block, start: 'top 85%', once: true };
-    gsap.from(block.querySelectorAll('.line'), { x: -16, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.03, scrollTrigger: st });
     const hl = block.querySelectorAll('.highlighted');
-    if (hl.length) gsap.from(hl, { backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--hl-flash').trim(), duration: 1.6, delay: 0.6, scrollTrigger: st });
+    if (hl.length) gsap.from(hl, { backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--hl-flash').trim(), duration: 1.6, delay: 0.3, scrollTrigger: { trigger: block, start: 'top 85%', once: true } });
   });
-
-  // Prompt buttons lean towards a mouse pointer
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    all('.cta a').forEach((a) => {
-      const x = gsap.quickTo(a, 'x', { duration: 0.4, ease: 'power3' }), y = gsap.quickTo(a, 'y', { duration: 0.4, ease: 'power3' });
-      a.addEventListener('pointermove', (e) => { const r = a.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.25); y((e.clientY - r.top - r.height / 2) * 0.35); });
-      a.addEventListener('pointerleave', () => { x(0); y(0); });
-    });
-  }
 });

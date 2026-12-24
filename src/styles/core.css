@@ -82,7 +82,7 @@ code{font-family:var(--mono);font-size:var(--text-code);background:var(--surface
 .tbar{display:flex;justify-content:space-between;gap:var(--space-s);padding:var(--space-xs) var(--space-s);border-bottom:var(--stroke-1) solid var(--term-line);color:var(--term-dim);font-size:var(--text-s)}
 .tout{flex:1;overflow-y:auto;padding:var(--space-s) var(--space-s) var(--space-3xs);white-space:pre-wrap;overflow-wrap:anywhere}
 .tout .p{color:var(--accent-on-board)}.tout .m{color:var(--term-dim)}.tout .a{color:var(--term-accent)}
-.tout a{color:var(--term-link);display:block;width:fit-content;padding-block:var(--space-xs)}
+.tout a{white-space:normal;color:var(--term-link);display:block;width:fit-content;padding-block:var(--space-xs)}
 .help{display:grid;grid-template-columns:var(--help-column) minmax(0,1fr);gap:0 var(--space-s);margin:0}
 .help dt{color:var(--term-accent)}.help dd{margin:0;color:var(--term-dim)}
 /* Without scripts the terminal shows its first two commands as plain text, and takes no input */
@@ -107,26 +107,33 @@ html:not(.js) .vl-paint .btns{opacity:1;transform:none}
 .note{font-size:var(--text-s);color:var(--text-muted);margin-top:var(--space-s);max-width:var(--measure-prose)}
 .empty{padding:var(--space-l) 0;font-size:var(--text-l);line-height:var(--lh-body);color:var(--text-muted)}
 
-/* Post card: one for Home (compact, no cover), the blog, section and tag pages */
-.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-s)}
-.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-m) var(--space-xl);align-content:start;padding:var(--space-xl);border:var(--rule-soft);border-radius:var(--radius-l);background:var(--surface-raised)}
-.card.compact{padding:var(--space-l)}
+/* Post card: one for Home (compact, no cover), the blog, section and tag pages. A ruled row, like Work and Resume, not a box. */
+.cards{display:grid;grid-template-columns:minmax(0,1fr)}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-m) var(--space-xl);align-content:start;padding:var(--space-l) 0}
+/* Only between the ones that show, so filtering never leaves a stray rule */
+.card:not([hidden])~.card,.empty~.card{border-top:var(--rule-soft)}
+.counter>.cards{border-top:var(--rule-strong)}
+.ruled .card{padding-block:var(--space-xl)}
+.ruled .cards{margin-top:calc(-1 * var(--space-l))}
+.card.compact{row-gap:var(--space-2xs)}
 .card[hidden]{display:none}
 .card h2{font-size:var(--text-h3);line-height:var(--lh-h3);margin-bottom:var(--space-2xs)}
 .card h2 a{color:var(--text-strong);text-decoration:none;padding-block:var(--space-xs)}
 /* The whole card opens the post: the title link covers it, and the section chip stays on top */
-.card h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius-l)}
+.card h2 a::after{content:"";position:absolute;inset:0}
 .card h2 a:focus-visible{outline:none}
 .card h2 a:focus-visible::after{outline:var(--stroke-2) solid var(--focus-ring);outline-offset:var(--focus-offset)}
 .card .meta a{position:relative;z-index:1}
 @media (hover:hover) and (pointer:fine){
-  .card:hover,.pn a:hover{border-color:var(--border-strong)}
-  .card h2 a:hover,.pn a:hover b{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}
+  .pn a:hover{border-color:var(--border-strong)}
+  .card:hover h2 a,.pn a:hover b{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}
 }
-@media (prefers-reduced-motion:no-preference){.card,.pn a{transition:border-color var(--dur-0) var(--ease)}}
+@media (prefers-reduced-motion:no-preference){.pn a{transition:border-color var(--dur-0) var(--ease)}}
 .card p{max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .shot{display:block;max-width:var(--measure-ui)}
 .shot img{display:block;width:100%;height:auto;object-fit:cover;object-position:center;border-radius:var(--radius-s)}
+/* Without a cover, the date sits where Work and Resume keep theirs */
+@media (min-width:48em){.card.compact{align-items:baseline;grid-template-columns:var(--side-column) minmax(0,1fr)}}
 @media (min-width:64em){
   .card.pictured{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;align-content:center}
   .card .shot{order:1}
@@ -136,7 +143,6 @@ html:not(.js) .vl-paint .btns{opacity:1;transform:none}
 .masthead{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:var(--space-2xs) var(--space-xl);margin-bottom:0}
 .masthead .home{order:-1;display:inline-flex;align-items:center;min-height:var(--tap)}
 .masthead h1{margin-bottom:var(--space-xs)}
-.masthead .nick{margin:calc(-1 * var(--space-2xs)) 0 var(--space-xs);font-size:var(--text-l);color:var(--text-muted)}
 .masthead .lockup{width:var(--lockup-width-narrow)} /* keeps the controller mark at 24px or more (brand size ladder) */
 @media (min-width:64em){
   .masthead{grid-template-columns:minmax(0,1fr) auto;align-items:start}
@@ -149,6 +155,8 @@ html:not(.js) .vl-paint .btns{opacity:1;transform:none}
 /* Chips are interactive (bordered); pills are static (filled) */
 .chip,.pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2xs);border-radius:var(--radius-s)}
 .chip{border:var(--stroke-1) solid var(--border-chip);background:var(--surface-raised);color:var(--text-strong);font:400 var(--text-s)/1.3 var(--mono);text-decoration:none}
+/* A section's plain name leads by weight; its kitchen name follows */
+.chip b{font-weight:600}
 .pill{padding:var(--space-3xs) var(--space-2xs);background:var(--surface-tint);color:var(--text-strong);font:600 var(--text-xs)/1.4 var(--sans)}
 a.chip{min-width:var(--tap);min-height:var(--tap);padding:0 var(--space-xs)}
 @media (hover:hover) and (pointer:fine){a.chip:not([aria-current]):hover,.meta a:hover .chip{border-color:var(--link);background:var(--surface-tint)}}
@@ -161,8 +169,8 @@ a.chip{min-width:var(--tap);min-height:var(--tap);padding:0 var(--space-xs)}
 }
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-xs);list-style:none;margin:var(--space-xs) 0 0;padding:0;color:var(--text-muted)}
 .meta .when{font:400 var(--text-s)/1.4 var(--mono)}
-/* In a card the date has its own line, so the status pill never drops alone */
-.card .when{flex-basis:100%}
+/* In a card with a cover the date has its own line */
+.card .meta .when{flex-basis:100%}
 .meta a{display:inline-flex;align-items:center;min-height:var(--tap);text-decoration:none}
 .meta .chip{padding:var(--space-3xs) var(--space-2xs)}
 .fresh{padding-top:var(--space-2xs)}
@@ -305,9 +313,9 @@ figcaption a{padding-block:var(--space-s)}
 
 /* Code */
 .code{position:relative;margin:var(--space-l) 0;background:var(--code-block-bg);border:var(--stroke-1) solid var(--code-edge);border-radius:var(--radius-m);color:var(--code-ink)}
-.code-tab{display:flex;justify-content:flex-start;gap:var(--space-xs);min-height:var(--tap);align-items:center;padding:var(--space-2xs) var(--tap) var(--space-2xs) var(--space-m);font:600 var(--text-xs)/1.4 var(--mono);text-transform:uppercase;color:var(--code-dim);border-bottom:var(--stroke-1) solid var(--sheen);user-select:none}
+.code-tab{display:flex;justify-content:flex-start;gap:var(--space-xs);min-height:var(--tap);align-items:center;padding:var(--space-2xs) var(--tap) var(--space-2xs) var(--space-m);font:600 var(--text-xs)/1.4 var(--mono);color:var(--code-dim);border-bottom:var(--stroke-1) solid var(--sheen);user-select:none}
 .code-file:empty{display:none}
-.code-file{font-weight:600;color:var(--code-ink);text-transform:none}
+.code-file{font-weight:600;color:var(--code-ink)}
 .code pre{margin:0;padding:var(--space-2xs) 0 var(--space-s);overflow-x:auto;font:400 var(--text-s)/1.6 var(--mono);background:transparent!important;counter-reset:ln;tab-size:2}
 .code pre:focus-visible{outline-offset:calc(-1 * var(--stroke-2))}
 .code pre code{background:none;padding:0;font-size:inherit;display:block;min-width:max-content}
@@ -338,7 +346,7 @@ figcaption a{padding-block:var(--space-s)}
 .tagindex>li:first-child{border-top:var(--rule-strong)}
 .tagindex .chip{justify-self:start}
 .tagindex b{font-weight:600}
-.tagindex .n{color:var(--text-muted)}
+.tagindex .n{flex:none;color:var(--text-muted)}
 .tagindex ul{list-style:none;margin:0;padding:0}
 .tagindex ul a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:var(--tap)}
 @media (max-width:37.5em){.tagindex>li{grid-template-columns:minmax(0,1fr)}}
@@ -382,23 +390,23 @@ figcaption a{padding-block:var(--space-s)}
 .rows{margin-top:0}
 .row{position:relative;display:grid;align-items:baseline;grid-template-columns:var(--side-column) minmax(0,1fr);gap:var(--space-2xs) var(--space-xl);padding:var(--space-l) 0;border-top:var(--rule-soft)}
 .row:first-child{border-top:var(--rule-strong)}
-.row .when{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2xs);font:400 var(--text-s)/1.4 var(--mono);color:var(--text-muted)}
+:is(.row,.compact)>.when{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2xs);font:400 var(--text-s)/1.4 var(--mono);color:var(--text-muted)}
 .row h3{font-size:var(--text-h3);line-height:var(--lh-h3)}
-.row p,.row ul:not(.pills){max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
+.row p,.row ul{max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body)}
 .row :is(p,li){text-wrap:pretty}
 .row p{margin-top:var(--space-2xs)}
 .job .org{color:var(--text-muted)}
 .job ul{margin:var(--space-xs) 0 0;padding-left:var(--space-m)}
 .job li+li{margin-top:var(--space-2xs)}
 .job li::marker{color:var(--border-strong)}
-.pills{display:flex;flex-wrap:wrap;gap:var(--space-2xs);list-style:none;margin:var(--space-xs) 0 0;padding:0}
+.row .tools{font-size:var(--text-s);color:var(--text-muted)}
 .row .links{display:flex;flex-wrap:wrap;gap:0 var(--space-m);margin-top:0}
 /* A project with a link opens from anywhere in its row, like a post card. One without does nothing on hover. */
 .proj .links a::after{content:"";position:absolute;inset:0}
 @media (hover:hover) and (pointer:fine){.proj:has(.links):hover h3{color:var(--link);text-decoration:underline var(--stroke-2);text-underline-offset:var(--underline-offset)}}
 @media (width<48em){
   .row{grid-template-columns:minmax(0,1fr)}
-  .row .when{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--space-3xs) var(--space-xs)}
+  :is(.row,.compact)>.when{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--space-3xs) var(--space-xs)}
 }
 .actions{margin-top:0!important}
 
@@ -474,7 +482,6 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
   .term{margin-top:var(--space-m);height:var(--term-min)}
   .flow{padding:var(--space-s)}
   .counter,.page{padding-top:var(--space-m)}
-  .card,.card.compact{padding:var(--space-s)}
   .post{padding-top:var(--space-xs)}
   .slip{padding:var(--space-l) var(--space-s) var(--space-l)}
   .slip.strip{padding:var(--space-s) var(--space-s)}
@@ -509,12 +516,12 @@ main:has(.oops){display:grid;align-content:center}
 /* Print: no bars or controls, nothing left hidden by an animation, and addresses after outside links */
 @media print{
   .header,.floor,.skip,.pn,.comments,.copy,.term,.try,.hero-mark,.filters,.outline{display:none!important}
-  :is(.counter>h2,.band h2,.sub,.proj,.card,.job,.story dl>div,.slip,.hero h1 .w,.hero p,.pills li,.text .line){opacity:1!important;translate:none!important;transform:none!important;clip-path:none!important}
+  :is(.slip,.hero h1 .w,.hero p){opacity:1!important;translate:none!important;transform:none!important;clip-path:none!important}
   .board,.code,.pill,.note-warning,.note-caution,.flow li:has(>strong){print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .layout{display:block}
   details.toc summary::after,summary .fry{display:none}
   details.toc::details-content{content-visibility:visible;display:block}
   .text a[href^="http"]:not(.chip)::after{content:" (" attr(href) ")";font-size:var(--text-print);overflow-wrap:anywhere}
-  img,figure,pre,.row{break-inside:avoid}
+  img,figure,pre,.row,.card{break-inside:avoid}
   .group{break-after:avoid}
 }
