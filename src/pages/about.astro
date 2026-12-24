@@ -3,11 +3,12 @@ import { getEntry, render } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import BrandSvg from '~/components/BrandSvg.astro';
 import { brand } from '~/lib/brand';
-import { icons } from '~/lib/icons';
-import { sections, site } from '~/lib/site';
+import { getSections } from '~/lib/posts';
+import { sections } from '~/lib/site';
 import { edition } from '~/editions/current';
-import Chip from '~/components/Chip.astro';
 const about = (await getEntry('pages', 'about'))!;
+// A section is a link once it has a post, as in the blog's chips
+const used = new Set((await getSections()).map((s) => s.slug));
 const { Content } = await render(about);
 ---
 <Base title="About" description={about.data.summary}>
@@ -15,9 +16,6 @@ const { Content } = await render(about);
     <h1>About</h1>
     <div class="text">
       <Content />
-      <ul class="say-hi" aria-label="Say hi">
-        {site.social.map((s) => <li><Chip href={s.url} target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.name]} /></svg>{s.label}</Chip></li>)}
-      </ul>
     </div>
     <BrandSvg svg={brand.pkStacked} class="lockup about-mark" />
   </article>
@@ -27,7 +25,7 @@ const { Content } = await render(about);
       <p class="sub">This site gets a new look every year. The writing, the URLs and the working parts stay put; only the theme changes.</p>
       <div class="story">
         <div>{edition.aboutNote.map((p) => <p>{p}</p>)}</div>
-        <dl id="categories">{sections.map((s) => edition.kitchen[s.slug] && <div><dt>{s.title}</dt><dd>{edition.kitchen[s.slug].name}: {edition.kitchen[s.slug].why}</dd></div>)}</dl>
+        <dl id="categories">{sections.map((s) => edition.kitchen[s.slug] && <div><dt>{used.has(s.slug) ? <a href={`/${s.slug}/`}>{s.title}</a> : s.title}</dt><dd>{edition.kitchen[s.slug].name}: {edition.kitchen[s.slug].why}</dd></div>)}</dl>
       </div>
     </div>
   </section>

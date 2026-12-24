@@ -354,9 +354,8 @@ figcaption a{padding-block:var(--space-s)}
 /* Plain pages: About, Work, Resume */
 .page{padding-block:var(--space-2xl) var(--space-3xl)}
 .page h1{margin-bottom:var(--space-xs)}
-.about .say-hi{list-style:none;display:flex;flex-wrap:wrap;gap:var(--space-2xs);margin:0;padding:0}
-.say-hi a{gap:var(--space-2xs)}
-.say-hi svg{width:var(--icon);height:var(--icon);fill:currentColor}
+/* The first paragraph is the standfirst, like the .sub on every other page */
+.about .text>p:first-child{color:var(--text-muted);font-size:var(--text-xl);line-height:var(--lh-lead)}
 .about>.lockup{margin-top:var(--space-xl)}
 @media (min-width:64em){
   .about{display:grid;grid-template-columns:minmax(0,var(--about-column)) minmax(0,1fr);column-gap:var(--space-2xl);align-content:start}
@@ -367,9 +366,14 @@ figcaption a{padding-block:var(--space-s)}
 .band .sub{font-size:var(--text-l);line-height:var(--lh-body)}
 .story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--story-column)),1fr));gap:var(--space-l) var(--space-2xl)}
 .story p{max-width:var(--measure-prose);font-size:var(--text-l);line-height:var(--lh-body);margin-bottom:var(--space-s)}
-.story dl{margin:0}
-.story dl>div{padding:var(--space-xs) 0;border-top:var(--rule-soft)}
+.story dl{margin:0;font-size:var(--text-l);line-height:var(--lh-body)}
+.story dl>div{position:relative;padding:var(--space-xs) 0;border-top:var(--rule-soft)}
+.story dl>div:first-child{border-top:var(--rule-strong)}
 .story dt{font-weight:700;color:var(--text-strong)}
+/* A section with posts opens from anywhere in its row. The padding is tap room that doesn't move the text. */
+.story dt a{display:inline-block;min-width:var(--tap);padding-block:var(--space-xs);margin-block:calc(-1 * var(--space-xs));text-underline-offset:var(--underline-offset)}
+.story dt a::after{content:"";position:absolute;inset:0}
+@media (hover:hover) and (pointer:fine){.story dl>div:hover a{text-decoration-thickness:var(--stroke-2)}}
 .story dd{margin:0;color:var(--text-muted)}
 
 /* Work and Resume share one grid: dates or status on the left, the work on the right */
@@ -469,7 +473,7 @@ html{scrollbar-color:var(--border-strong) var(--surface-page)}
   .hero-mark{width:var(--mark-hero-narrow);margin:var(--space-2xs) 0 var(--space-s)}
   .term{margin-top:var(--space-m);height:var(--term-min)}
   .flow{padding:var(--space-s)}
-  .counter,.page:has(.rows){padding-top:var(--space-m)}
+  .counter,.page{padding-top:var(--space-m)}
   .card,.card.compact{padding:var(--space-s)}
   .post{padding-top:var(--space-xs)}
   .slip{padding:var(--space-l) var(--space-s) var(--space-l)}
